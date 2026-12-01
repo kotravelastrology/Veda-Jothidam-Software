@@ -250,6 +250,23 @@ const SOURCES = [
     },
   },
   {
+    id: 'PVR_TITHI_PRAVESHA_2014',
+    title: 'Re-defining Tithi Pravesha Chart (Annual Soli-lunar Return Chart)',
+    titleTa: 'திதி பிரவேச ஜாதகத்தை மறுவரையறை செய்தல் (ஆண்டு சாந்திர-சௌர பிரவேசம்)',
+    author: 'P.V.R. Narasimha Rao',
+    file: 'Re-defining Tithi Pravesha Chart.pdf',
+    tradition: 'Modern Parashari research paper (2014)',
+    rights: {
+      status: 'RESTRICTED',
+      mayShip: false,
+      mayQuoteShort: true,
+      note: 'A 2014 paper; the author reserves all rights and forbids reproduction without permission. Cited by the scan\'s pages (it prints none); '
+        + 'the definition is summarised in our own words, and its worked examples are used only as test values. The PDF must not be bundled or redistributed.',
+      verified: false,
+      toConfirm: 'No permission from the author has been asked for.',
+    },
+  },
+  {
     id: 'HORA_RATNAM_SANTHANAM',
     title: 'Hora Ratnam',
     titleTa: 'ஹோரா ரத்னம்',

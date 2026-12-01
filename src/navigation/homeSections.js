@@ -71,6 +71,7 @@ const HOME_SECTIONS = [
     links: [
       link('/varshaphala', '🎂', 'வருஷபலன்', 'Varshaphala'),
       link('/solar-returns', '☀️', 'வருஷ · மாத · தின பிரவேசம்', 'Solar returns'),
+      link('/tithi-pravesha', '🌗', 'திதி பிரவேசம்', 'Tithi Pravesha'),
     ],
   },
   {

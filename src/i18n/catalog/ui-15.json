@@ -45,5 +45,18 @@
  "முகப்பு உரை ஜோதிடர் விவரத்தின் கீழே வரும்; அடிக்குறிப்பு அச்சின் ஒவ்வொரு பக்கத்தின் கீழும் வரும்.": "The cover text comes under the astrologer's details; the footer comes at the foot of every printed page.",
  "ஒவ்வொரு கிரகத்துக்கும் நூல்கள் சொல்லும் தேவதைகள், நூல் வாரியாகத் தனித்தனியே. அதிகம் விளக்கும் நூல் முதலில். இது ஒரு குறிப்பு அட்டவணை; எந்த ஜாதகத்துக்கும் எந்தத் தேவதையையும் பரிந்துரைக்கவில்லை.": "The deities each book gives for every planet, book by book. The book that explains most comes first. This is a reference table; it recommends no deity for any chart.",
  "{0}, ப.{1}": "{0}, p.{1}",
- "பிருஹத் பராசரரும் ஹோரா ரத்னமும் சூரியன் முதல் சனி வரை ஏழு கிரகங்களுக்கு ஒரே தேவதைகளைச் சொல்கின்றன. அண்ணாமலை நூலின் \"அதி தேவதை\" நிரல் சூரியன், சந்திரன், புதன், குரு, சுக்கிரன் ஆகிய ஐந்துக்கும் அவற்றோடு ஒத்துப்போகிறது. சனிக்கு அது பிரஜாபதி என்கிறது (பராசரர்: பிரம்மா). செவ்வாய்க்கு அது பூமி என்கிறது; பராசரரின் சுப்பிரமணியர் அந்நூலின் \"தேவதை\" நிரலில் உள்ளார்.": "BPHS and Hora Ratnam give the same deities for the seven planets from the Sun to Saturn. The Annamalai book's \"Adhi devata\" column agrees with them for five: the Sun, Moon, Mercury, Jupiter and Venus. For Saturn it has Prajapati (Parashara: Brahma). For Mars it has the Earth; Parashara's Subrahmanya is in that book's \"Deity\" column."
+ "பிருஹத் பராசரரும் ஹோரா ரத்னமும் சூரியன் முதல் சனி வரை ஏழு கிரகங்களுக்கு ஒரே தேவதைகளைச் சொல்கின்றன. அண்ணாமலை நூலின் \"அதி தேவதை\" நிரல் சூரியன், சந்திரன், புதன், குரு, சுக்கிரன் ஆகிய ஐந்துக்கும் அவற்றோடு ஒத்துப்போகிறது. சனிக்கு அது பிரஜாபதி என்கிறது (பராசரர்: பிரம்மா). செவ்வாய்க்கு அது பூமி என்கிறது; பராசரரின் சுப்பிரமணியர் அந்நூலின் \"தேவதை\" நிரலில் உள்ளார்.": "BPHS and Hora Ratnam give the same deities for the seven planets from the Sun to Saturn. The Annamalai book's \"Adhi devata\" column agrees with them for five: the Sun, Moon, Mercury, Jupiter and Venus. For Saturn it has Prajapati (Parashara: Brahma). For Mars it has the Earth; Parashara's Subrahmanya is in that book's \"Deity\" column.",
+ "ஆண்டு பிறந்த ஆண்டுக்குப் பின் 1 முதல் 120 ஆண்டுகளுக்குள் இருக்க வேண்டும்.": "The year must be 1 to 120 years after the year of birth.",
+ "ஆண்டு அதிபதி (ஹோரை அதிபதி):": "Year lord (hora lord):",
+ "· நாள் அதிபதி {0} · மாதம் {1}": "· day lord {0} · month {1}",
+ "இந்த ஆண்டுக்கு இந்த வரையறையில் நேரம் கிடைக்கவில்லை.": "No moment found for this year by this definition.",
+ "பிறந்த மாதம் இந்த ஆண்டில் இரு முறை வருகிறது (அதிக மாதம்); இரண்டு நேரங்களும் காட்டப்படுகின்றன. எதை எடுப்பது என்று நூல் சொல்லவில்லை.": "The birth month comes twice this year (an adhika month); both moments are shown. The paper does not say which to take.",
+ "ஆண்டுதோறும், பிறந்த சாந்திரமான மாதத்திலேயே, சூரியனிலிருந்து சந்திரன் பிறந்த நேரத்தின் அதே கோணத்தில் மீண்டும் அமையும் நேரத்தின் ஜாதகம். அந்த நேரத்து ஹோரை அதிபதியே அந்த ஆண்டின் அதிபதி. ஜாதகம் பிறந்த ஊரில் கணிக்கப்படுகிறது. இது பலன் தீர்ப்பு அல்ல.": "Each year, in the same soli-lunar month as at birth, the chart of the moment the Moon is again at its birth angle from the Sun. The hora lord of that moment is the lord of the year. The chart is cast at the birth place. This is not a reading of results.",
+ "பிறப்பில் சூரியன்–சந்திரன் கோணம்": "Sun–Moon angle at birth",
+ "); பிறந்த மாதம்: சாயன ராசிப்படி": "); birth month: by tropical sign",
+ ", நிராயன ராசிப்படி": ", by sidereal sign",
+ "புதிய வரையறை — மாதம் சாயன (tropical) ராசிப்படி": "New definition — the month by tropical sign",
+ "கட்டுரையாளரின் சொந்த வரையறை (விஷ்ணு புராணத்தின் சூரிய ஆண்டு).": "The author's own definition (Vishnu Purana's solar year).",
+ "பழைய வரையறை — மாதம் நிராயன (sidereal) ராசிப்படி": "Old definition — the month by sidereal sign",
+ "கட்டுரை குறிப்பிடும் மரபு வரையறை.": "The traditional definition the paper sets beside it."
 }

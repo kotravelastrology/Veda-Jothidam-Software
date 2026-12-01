@@ -117,8 +117,8 @@ const CHARTS_MENU = [
   { key: 'chart-rectification', label: 'Rectification', status: 'have', target: { route: '/rectification' } },
   { key: 'chart-tutor', label: 'Chart tutor', status: 'partial', target: { route: '/learning-resources' } },
   {
-    key: 'chart-tithi-pravesh', label: 'Tithi Pravesh', status: 'pending',
-    target: { pending: 'Not built: the user guide names Tithi Pravesh as a chart base but does not define it; it needs a cited definition.' },
+    // P.V.R. Narasimha Rao's definition (both month readings), year lord = hora lord; the four worked examples reproduce to the second
+    key: 'chart-tithi-pravesh', label: 'Tithi Pravesh', status: 'have', target: { route: '/tithi-pravesha' },
   },
   { key: 'chart-graphical-3m', label: 'Graphical ephemeris - 3 month overview', status: 'partial', target: { route: '/graphical-ephemeris' } },
   { key: 'chart-yearly-transit', label: 'Yearly transit overview (South Indian)', status: 'have', target: { route: '/yearly-transit' } },

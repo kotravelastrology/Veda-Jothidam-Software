@@ -275,3 +275,9 @@ Not built, with the reason found: Kota Chakra (111) and Sanghatta Chakra (112) -
   - Hora Ratnam ch.1 v.115, printed p.103: the same seven, quoting Saravali.
 
   Annamalai's "அதி தேவதை" column agrees with BPHS for five planets; Saturn and Mars differ. Both books are added to the registry. The menu entry is 'partial' because PL9's own worksheet is not described. Note: BPHS, Hora Sara and Saravali are held after all (Santhanam translations), so §6's "not held" line is out of date.
+
+- 2026-12-01: Charts menu "Tithi Pravesh" built as `/tithi-pravesha` (src/report/tithiPravesha.js, test-tithi-pravesha.js). The source is P.V.R. Narasimha Rao's paper "Re-defining Tithi Pravesha Chart" (2014, scan pp.2-4), added to the registry. The definition: each year, the moment the Moon is again at its birth angle from the Sun, in the birth soli-lunar month. A month runs from conjunction to conjunction and is named by the Sun's sign at the conjunction.
+  - Both of the paper's month readings are shown: the new one (by tropical sign) and the old one (by sidereal sign, Lahiri).
+  - The year lord is the hora lord of the moment, counted as BPHS counts Hora bala (24 equal horas from sunrise) at the birth place. The chart of the moment is cast there with the chart's own settings.
+  - When the birth month repeats in a year (adhika), both moments are shown and neither is chosen; the paper does not say which to take.
+  - Four of the paper's worked examples reproduce within a second, three of them with their year lords: Ex.1 (both definitions; Jupiter), Ex.9 (Mars), Ex.14 (Mars) and Ex.15 (Sun). The times were read on the page images.
