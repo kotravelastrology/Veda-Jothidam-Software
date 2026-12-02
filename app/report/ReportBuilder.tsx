@@ -18,6 +18,8 @@ import { resolveOpenParty, writeStash } from '@/src/ui/chartParty';
 import { openChart } from '../library/actions';
 import { NATURE_TA, Cites, PhaladeepikaNowCell, BinduTablePicker } from '../gochara-vedha/PhaladeepikaNow';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const ANKA = require('@/src/chart/ankaTable');
 
 const VARGA_KEYS = ['D1', 'D2', 'D3', 'D4', 'D7', 'D9', 'D10', 'D12', 'D16', 'D20', 'D24', 'D27', 'D30', 'D40', 'D45', 'D60'];
 const CHART_POINTS = ['Lagna', 'Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
@@ -1954,9 +1956,28 @@ function NakshatraExtrasSection({ report }: { report: ReportData }) {
   );
 }
 
+/**
+ * The first sound of the name (PL9 Edit menu "Anka value"): the astrologer picks it, since a Tamil letter stands for several sounds; it is kept in
+ * this browser for this chart (birth moment and place) and gives the Shayanadi sub-state (src/chart/ankaTable.js).
+ */
+function useAnkaSound(input: any) {
+  const key = input ? `kotravel-anka:${input.year}-${input.month}-${input.day}-${input.hour}-${input.minute}-${input.latitude}-${input.longitude}` : '';
+  const [sound, setSound] = useState('');
+  useEffect(() => {
+    try { setSound(key ? localStorage.getItem(key) ?? '' : ''); } catch { setSound(''); }
+  }, [key]);
+  const save = (v: string) => {
+    setSound(v);
+    try { if (v) localStorage.setItem(key, v); else localStorage.removeItem(key); } catch { /* kept for this view only */ }
+  };
+  return [sound, save] as const;
+}
+
 function AvasthaSection({ report }: { report: ReportData }) {
   const a = (report as any).avasthas;
+  const [sound, setSound] = useAnkaSound((report as any).input);
   if (!a?.available) return null;
+  const anka = sound ? ANKA.ankaOf(sound) : null;
   return (
     <div className="mb-8">
       <h2 className="font-[family-name:var(--font-tamil-serif)] text-xl font-semibold mb-3 text-ink">கிரக அவஸ்தைகள்</h2>
@@ -1965,7 +1986,7 @@ function AvasthaSection({ report }: { report: ReportData }) {
           <thead><tr className="text-ink-soft border-b border-line">
             <th className="text-left py-1">கிரகம்</th><th className="text-left py-1">ஜாக்ரதாதி</th>
             <th className="text-left py-1">பாலாதி</th><th className="text-left py-1">தீப்தாதி</th>
-            {a.hasFullSet && <><th className="text-left py-1">சயனாதி</th><th className="text-left py-1">லஜ்ஜிதாதி</th></>}
+            {a.hasFullSet && <><th className="text-left py-1">சயனாதி</th>{anka && <th className="text-left py-1">உப நிலை</th>}<th className="text-left py-1">லஜ்ஜிதாதி</th></>}
           </tr></thead>
           <tbody>
             {a.rows.map((r: any) => (
@@ -1974,7 +1995,7 @@ function AvasthaSection({ report }: { report: ReportData }) {
                 <td className="py-1.5">{r.jagradadi}</td>
                 <td className="py-1.5">{r.baladi}</td>
                 <td className="py-1.5">{r.deeptadi}</td>
-                {a.hasFullSet && <><td className="py-1.5">{r.shayanadi}</td><td className="py-1.5">{r.lajjitadi}</td></>}
+                {a.hasFullSet && <><td className="py-1.5">{r.shayanadi}</td>{anka && <td className="py-1.5">{ANKA.shayanadiSubState(r.shayanadiIndex, anka, r.planet)?.ta ?? '—'}</td>}<td className="py-1.5">{r.lajjitadi}</td></>}
               </tr>
             ))}
           </tbody>
@@ -1985,6 +2006,28 @@ function AvasthaSection({ report }: { report: ReportData }) {
         சயனாதி = (S·P·c)+(A+G+R) mod 12; லஜ்ஜிதாதி = வெளிப்படுத்தப்பட்ட synthesis (இணைப்பு/திருஷ்டி/நிலை).
         முந்தைய AstrologicLab avasthas engine-லிருந்து port.
       </p>
+      {a.hasFullSet && (
+        <div id="anka" className="mt-3 text-xs text-ink">
+          <label>
+            பெயரின் முதல் ஒலி (அங்கம்):{' '}
+            <select value={sound} onChange={(e) => setSound(e.target.value)} className="ml-1 px-2 py-1 border border-line rounded bg-bg">
+              <option value="">— தேர்வு செய்யவில்லை —</option>
+              {[1, 2, 3, 4, 5].map((n) => (
+                <optgroup key={n} label={`அங்கம் ${n}`}>
+                  {ANKA.SOUNDS.filter((s: any) => s.anka === n).map((s: any) => (
+                    <option key={s.key} value={s.key}>{s.ta} · {s.deva} · {s.roman}</option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+          <p className="text-[11px] text-ink-soft mt-1">
+            ஒரு தமிழ் எழுத்து பல ஒலிகளைக் குறிக்கும் (க = ka, kha, ga, gha), அதனால் ஒலியை நீங்களே தேர்வு செய்யுங்கள்; இந்த ஜாதகத்துக்கு இந்தக் கணினியில் நினைவில் வைக்கப்படும்.
+            நீண்ட உயிர்கள், ஐ, ஔ, ங, ஞ, ண, ழ, ள, ற ஆகியவற்றுக்கு நூல்கள் எண் தரவில்லை.
+            உப நிலை (திருஷ்டி / சேஷ்டை / விசேஷ்டை): {ANKA.SOURCES.map((s: any) => citeTa(s)).join(' · ')}.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

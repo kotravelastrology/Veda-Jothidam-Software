@@ -184,7 +184,9 @@ function calculateAvasthas(grahaLongitudes, opts = {}) {
         deeptadi: deeptadi(p, grahaLongitudes),
       };
       if (canShayana) {
-        row.shayanadi = shayanadi(p, lon, moonNakSerial, ghatisSinceSunrise, lagnaRasi0 + 1).name;
+        const s = shayanadi(p, lon, moonNakSerial, ghatisSinceSunrise, lagnaRasi0 + 1);
+        row.shayanadi = s.name;
+        row.shayanadiIndex = s.index; // for the sub-state, which needs the name's first sound (src/chart/ankaTable.js)
         row.lajjitadiStates = lajjitaStates;
         row.lajjitadi = lajjitaStates === null ? null : lajjitaStates.join(' · ');
       }

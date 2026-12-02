@@ -281,3 +281,10 @@ Not built, with the reason found: Kota Chakra (111) and Sanghatta Chakra (112) -
   - The year lord is the hora lord of the moment, counted as BPHS counts Hora bala (24 equal horas from sunrise) at the birth place. The chart of the moment is cast there with the chart's own settings.
   - When the birth month repeats in a year (adhika), both moments are shown and neither is chosen; the paper does not say which to take.
   - Four of the paper's worked examples reproduce within a second, three of them with their year lords: Ex.1 (both definitions; Jupiter), Ex.9 (Mars), Ex.14 (Mars) and Ex.15 (Sun). The times were read on the page images.
+
+- 2026-12-02: Edit menu "Anka value" built (src/chart/ankaTable.js, test-anka.js), status 'partial'. BPHS ch.45 vv.30-37 (Santhanam) give the sub-state of each Shayanadi avastha: square the avastha number, add the Anka of the name's first sound, take mod 12, add the planet's additament (Sun 5, Moon 2, Mars 2, Mercury 3, Jupiter 5, Venus 3, Saturn 3, Rahu and Ketu 4), take mod 3. Remainder 1 is Drishti, 2 Cheshta, 0 Vicheshta.
+  - The verses give no table. Hora Ratnam ch.3 notes (printed p.498) and P.V.R. Narasimha Rao's Table 37 (printed p.166) supply the same one: five rows of seven sounds, अ to ह. Read on the page images.
+  - Santhanam's example ("Sa" = 4, Sun in Netrapani, Vicheshta) is the test.
+  - A Tamil letter stands for several sounds, so the astrologer picks the sound in the report's avastha section (/report?section=avasthas, where the menu entry now goes). The choice is kept in this browser for that chart, and a "Sub-state" column appears.
+  - Sounds the table lacks (long vowels, ai, au, ṅa, ña, ṇa, ழ, ள, ற) have no number.
+  - Still to do: PL9 also uses the Anka in Sarvatobhadra, which ours does not yet.

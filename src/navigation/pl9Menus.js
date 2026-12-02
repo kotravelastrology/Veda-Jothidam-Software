@@ -46,8 +46,9 @@ const FILE_MENU = [
 const EDIT_MENU = [
   { key: 'edit-birthdata', label: 'Birth data', status: 'have', target: { route: '/report' } },
   {
-    key: 'edit-anka', label: 'Anka value', status: 'pending',
-    target: { pending: 'Not built: the Anka sound table needs a cited source (user guide ch.2: the first two sounds of the first name, used by Shayanadi Avasthas and Sarvatobhadra).' },
+    // the first sound of the name picked in the report's avastha section (Hora Ratnam p.498 / PVR Table 37); gives the Shayanadi sub-states.
+    // Partial: PL9 also uses it in Sarvatobhadra, which ours does not yet.
+    key: 'edit-anka', label: 'Anka value', status: 'partial', target: { route: '/report?section=avasthas' },
   },
   { key: 'notes', label: 'Chart Notes', status: 'have', target: { action: 'notes' } },
   { key: 'events', label: 'Events', status: 'have', target: { action: 'events' } },
