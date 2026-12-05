@@ -7,6 +7,7 @@ import { useNavigation } from './navigationContext';
 import { useWorkspace } from '../workspace/workspaceContext';
 import { MenuDrawer } from './MenuDrawer';
 import { getChartLibrary } from '../portal/ChartLibraryManager';
+import { copyScreenToClipboard } from '../ui/copyScreen';
 
 /** The last chart calculated on /report, stashed by ReportBuilder for the menu bar. */
 function readCurrentChart(): { birthData: any; selectedChartId?: string; notes?: string; events?: any[]; libraryId?: string } | null {
@@ -424,6 +425,15 @@ export function TopMenuBar() {
         } else {
           alert('Nothing to print yet. Open a chart (File → New Chart or Open…), then Print.');
         }
+        break;
+      }
+      case 'copy-screen': {
+        // started inside the click, so the browser lets the page write the image to the clipboard
+        copyScreenToClipboard()
+          .then((how) => alert(how === 'copied'
+            ? 'The screen is copied to the clipboard as an image. Paste it with Ctrl+V.'
+            : 'This browser cannot put an image on the clipboard here, so the screen was saved as a PNG file instead.'))
+          .catch((err) => alert(`Could not copy the screen: ${err?.message ?? err}`));
         break;
       }
       case 'exit': {

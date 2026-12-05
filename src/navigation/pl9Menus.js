@@ -31,8 +31,8 @@ const FILE_MENU = [
   { key: 'print', label: 'Print screen...', status: 'partial', target: { action: 'print' } },
   { key: 'printer-setup', label: 'Printer Setup', status: 'partial', target: { action: 'printer-setup' } },
   {
-    key: 'file-copy-clipboard', label: 'Copy screen to Clipboard', status: 'pending',
-    target: { pending: 'Not built: copying the screen as an image is not supported yet.' },
+    // the page's content as a PNG on the clipboard (src/ui/copyScreen.ts); saved as a file where the browser cannot
+    key: 'file-copy-clipboard', label: 'Copy screen to Clipboard', status: 'have', target: { action: 'copy-screen' },
   },
   divider(3),
   { key: 'language', label: 'Language', status: 'partial', target: { action: 'language' } },

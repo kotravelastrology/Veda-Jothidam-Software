@@ -295,3 +295,7 @@ Not built, with the reason found: Kota Chakra (111) and Sanghatta Chakra (112) -
   - P.V.R. Narasimha Rao's Tithi Pravesha paper does not say which place to cast for; the page says so.
   - Masa Pravesha now takes the year's entry from the exact instant (it assumed an IST clock before, wrong for a birth outside India). The Varshaphala heading shows the zone (UTC+05:30) in place of a fixed "IST".
   - Still to do: PL9 also localises today's events to this place.
+- 2026-12-05: File menu "Copy screen to Clipboard" built (src/ui/copyScreen.ts), status 'have'. The part of the page's content in view (the <main> area, without the menu bar or phone tabs) goes on the clipboard as a PNG; where the browser cannot (not https, or refused) it is saved as a PNG file and the message says so.
+  - Only the visible part is copied, as PL9's name says: a whole page is often taller than a browser canvas may be (16384 px) and would come out shrunk.
+  - New dependency html-to-image 1.11.13 (MIT, no dependencies, released 2025-02-14, no advisories), pinned exactly.
+  - Checked in the browser on /varshaphala scrolled to 1500 px: a 287x487 image of exactly the visible area, Tamil text drawn.
