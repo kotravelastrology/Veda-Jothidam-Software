@@ -9,10 +9,11 @@ import { computeVarshaphala } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
 import { RASI_TA as SIGN_TA_V } from '@/src/sources/tamilNames';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { NativePlaceRow, useNativePlace } from '@/src/ui/NativePlace';
 
 interface VarshaResult {
   yearsElapsed: number;
-  solarReturn: { date: string; time: string };
+  solarReturn: { date: string; time: string; utcOffsetMinutes?: number; place?: { name: string | null } | null };
   natal: { sunLongitude: number; lagnaRasi: string; moonRasi: string };
   varshaChart: any;
   muntha: { rasi: string; lord: string; house: number };
@@ -34,6 +35,13 @@ const NATURE_STYLE: Record<string, string> = {
   neutral: 'bg-surface-soft text-ink-soft',
 };
 
+/** "UTC+05:30"; the birth chart's zone when an older result carries no offset. */
+function zoneLabel(min: number | undefined) {
+  if (min === undefined) return 'IST';
+  const a = Math.abs(min);
+  return `UTC${min < 0 ? '−' : '+'}${String(Math.floor(a / 60)).padStart(2, '0')}:${String(a % 60).padStart(2, '0')}`;
+}
+
 export default function VarshaphalaView() {
   const [age, setAge] = useState(30);
   const [party, setParty] = useState<Party | null>(null);
@@ -41,6 +49,10 @@ export default function VarshaphalaView() {
   const [result, setResult] = useState<VarshaResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // PL9 Edit > Native's current location: the year's chart cast where the person lives now
+  const [nativePlace, setNativePlace] = useNativePlace(input);
+  const [useCurrent, setUseCurrent] = useState(false); // the birth place unless the current place is chosen
+  const castAt = useCurrent ? nativePlace : null;
 
   // The person chosen (or the open chart, chosen by itself) is computed at once, and again when the year changes
   useEffect(() => {
@@ -49,13 +61,13 @@ export default function VarshaphalaView() {
     const timer = setTimeout(() => {
       setLoading(true);
       setError(null);
-      computeVarshaphala(input, age)
+      computeVarshaphala(input, age, castAt)
         .then((r) => { if (!cancelled) setResult(r); })
         .catch((e) => { if (!cancelled) { setError(e instanceof Error ? e.message : String(e)); setResult(null); } })
         .finally(() => { if (!cancelled) setLoading(false); });
     }, 350); // the year is typed a digit at a time
     return () => { cancelled = true; clearTimeout(timer); };
-  }, [input, age]);
+  }, [input, age, castAt]);
 
   return (
     <div className="min-h-screen p-6 max-w-4xl mx-auto">
@@ -85,6 +97,11 @@ export default function VarshaphalaView() {
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading || inputLoading} />
 
+      {input && (
+        <NativePlaceRow place={nativePlace} setPlace={setNativePlace} useCurrent={useCurrent} setUseCurrent={setUseCurrent}
+          birthPlaceName={(input as any).placeName || undefined} />
+      )}
+
       {error && <p className="text-rose text-sm mb-4">⚠️ {error}</p>}
 
       {result && (
@@ -92,7 +109,7 @@ export default function VarshaphalaView() {
           {/* Summary */}
           <section className="bg-gradient-to-r from-saffron-soft/40 to-indigo-soft/40 rounded-lg p-6 border-l-4 border-saffron">
             <h2 className="text-lg font-bold text-ink mb-3">
-              Year {result.yearsElapsed} · Varsha Pravesha {result.solarReturn.date} at {result.solarReturn.time} IST
+              Year {result.yearsElapsed} · Varsha Pravesha {result.solarReturn.date} at {result.solarReturn.time} {zoneLabel(result.solarReturn.utcOffsetMinutes)}{result.solarReturn.place?.name ? ` · ${result.solarReturn.place.name}` : ''}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
               <div>

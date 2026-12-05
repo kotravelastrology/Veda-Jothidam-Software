@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
 import { computeTithiPravesha } from './actions';
+import { usePartyInput } from '@/src/ui/chartParty';
+import { NativePlaceRow, useNativePlace } from '@/src/ui/NativePlace';
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { citeTa } = require('@/src/sources/citeTa');
 
@@ -56,6 +58,11 @@ export default function TithiPravesaView() {
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // PL9 Edit > Native's current location (the paper does not say where; the birth place unless the current place is chosen)
+  const { input } = usePartyInput(party);
+  const [nativePlace, setNativePlace] = useNativePlace(input);
+  const [useCurrent, setUseCurrent] = useState(false);
+  const castAt = useCurrent ? nativePlace : null;
 
   useEffect(() => {
     const y = parseInt(year, 10);
@@ -63,12 +70,12 @@ export default function TithiPravesaView() {
     let cancelled = false;
     setLoading(true); setError(null);
     const who = party.kind === 'profile' ? { profile: { profileId: party.profileId, revision: party.revision } } : { form: party.input };
-    computeTithiPravesha({ ...who, year: y })
+    computeTithiPravesha({ ...who, year: y, place: castAt })
       .then((r) => { if (!cancelled) setResult(r); })
       .catch((e) => { if (!cancelled) { setError(e instanceof Error ? e.message : String(e)); setResult(null); } })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [party, year]);
+  }, [party, year, castAt]);
 
   return (
     <div className="min-h-screen p-6 max-w-4xl mx-auto">
@@ -76,11 +83,17 @@ export default function TithiPravesaView() {
         <PageEyebrow fallback="Tithi Pravesha" />
         <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">திதி பிரவேசம்</h1>
         <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          ஆண்டுதோறும், பிறந்த சாந்திரமான மாதத்திலேயே, சூரியனிலிருந்து சந்திரன் பிறந்த நேரத்தின் அதே கோணத்தில் மீண்டும் அமையும் நேரத்தின் ஜாதகம். அந்த நேரத்து ஹோரை அதிபதியே அந்த ஆண்டின் அதிபதி. ஜாதகம் பிறந்த ஊரில் கணிக்கப்படுகிறது. இது பலன் தீர்ப்பு அல்ல.
+          ஆண்டுதோறும், பிறந்த சாந்திரமான மாதத்திலேயே, சூரியனிலிருந்து சந்திரன் பிறந்த நேரத்தின் அதே கோணத்தில் மீண்டும் அமையும் நேரத்தின் ஜாதகம். அந்த நேரத்து ஹோரை அதிபதியே அந்த ஆண்டின் அதிபதி. ஜாதகம் பிறந்த ஊரில் கணிக்கப்படுகிறது (தற்போதைய ஊரைத் தேர்ந்தாலன்றி). இது பலன் தீர்ப்பு அல்ல.
         </p>
       </header>
 
       <PartyChooser party={party} setParty={setParty} loading={loading} />
+
+      {input && (
+        <NativePlaceRow place={nativePlace} setPlace={setNativePlace} useCurrent={useCurrent} setUseCurrent={setUseCurrent}
+          birthPlaceName={(input as any).placeName || undefined}
+          note="தற்போதைய ஊரைத் தேர்ந்தால் ஹோரை (ஆண்டு அதிபதி) அங்கே எண்ணப்படும், ஜாதகமும் அங்கே கணிக்கப்படும். எந்த ஊர் என்று கட்டுரை சொல்லவில்லை." />
+      )}
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm">
         <label className="text-ink">ஆண்டு <input className="ml-2 w-24 px-2 py-1 border border-line rounded bg-bg tabular-nums" value={year} onChange={(e) => setYear(e.target.value)} /></label>
@@ -89,6 +102,7 @@ export default function TithiPravesaView() {
 
       {result && (
         <>
+          {result.place && <p className="text-sm text-teal mb-2">📍 {result.place} — தற்போதைய ஊரில் கணிக்கப்பட்டது.</p>}
           <p className="text-sm text-ink mb-3">
             பிறப்பில் சூரியன்–சந்திரன் கோணம் <b className="tabular-nums">{deg(result.angle)}</b> ({result.tithiTa}); பிறந்த மாதம்: சாயன ராசிப்படி <b>{result.natalMonth.tropicalTa}</b>, நிராயன ராசிப்படி <b>{result.natalMonth.siderealTa}</b>.
           </p>

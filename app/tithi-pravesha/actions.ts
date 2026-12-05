@@ -1,6 +1,8 @@
 'use server';
 
 import type { BirthFormInput } from '../report/actions';
+import type { NativePlace } from '@/src/ui/NativePlace';
+import { utcOffsetMinutes } from '@/src/sources/places/timezone';
 import { RASI_TA as SIGN_TA, PLANET_TA as PLANET_NAMES, WEEKDAY_TA } from '@/src/sources/tamilNames';
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { createChartContext } = require('../../src/contracts/chartContext');
@@ -25,6 +27,8 @@ export interface TithiPravesaRequest {
   profile?: { profileId: string; revision?: number };
   form?: BirthFormInput;
   year: number;
+  /** the native's current location: the hora (the year lord) is counted and the chart cast there; the paper does not say which place */
+  place?: NativePlace | null;
 }
 
 /**
@@ -53,11 +57,17 @@ export async function computeTithiPravesha(req: TithiPravesaRequest) {
   const year = Math.round(req.year);
   if (!(year >= input.year + 1 && year <= input.year + 120)) throw new Error('ஆண்டு பிறந்த ஆண்டுக்குப் பின் 1 முதல் 120 ஆண்டுகளுக்குள் இருக்க வேண்டும்.');
   const birth = { ...input, second: (input as any).second ?? 0 };
-  const r = tithiPravesha(birth, year);
+  const pl = req.place && Number.isFinite(req.place.latitude) && Number.isFinite(req.place.longitude) && req.place.timeZone ? req.place : null;
+  // the zone's offset at each moment (summer time may change between the two definitions' moments)
+  const at = pl
+    ? { latitude: pl.latitude, longitude: pl.longitude, offsetAt: (ms: number) => utcOffsetMinutes(pl.timeZone, ms), ianaTimeZone: pl.timeZone }
+    : null;
+  const r = tithiPravesha(birth, year, at);
   const ctxNatal = createChartContext({ ...input, calendarMode: 'tirukanita' });
   const cast = (x: any) => {
     const l = x.local;
-    const ctx = createChartContext({ ...input, year: l.year, month: l.month, day: l.day, hour: l.hour, minute: l.minute, second: l.second, calendarMode: 'tirukanita' });
+    const here = at ? { latitude: at.latitude, longitude: at.longitude, ianaTimeZone: at.ianaTimeZone, utcOffsetMinutes: x.utcOffsetMinutes } : {};
+    const ctx = createChartContext({ ...input, ...here, year: l.year, month: l.month, day: l.day, hour: l.hour, minute: l.minute, second: l.second, calendarMode: 'tirukanita' });
     const chart = calculateParashariChart(ctx);
     return {
       local: l,
@@ -72,6 +82,7 @@ export async function computeTithiPravesha(req: TithiPravesaRequest) {
   };
   return JSON.parse(JSON.stringify({
     year,
+    place: pl ? pl.name : null,
     source: r.source,
     angle: r.angle,
     tithiTa: (({ paksha, name }) => `${paksha} ${name}`)(tithiTa(r.tithiIndex)),

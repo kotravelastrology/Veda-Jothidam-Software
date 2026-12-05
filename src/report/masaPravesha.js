@@ -54,22 +54,26 @@ function whenSunAt(target, guessMs) {
 /**
  * @param birthInput  the chart-context input of the birth (year .. utcOffsetMinutes, latitude, longitude)
  * @param varsha      the object calculateVarshaphala returns (for the year's solar return)
+ * @param {any} [place] the native's current location ({ latitude, longitude, timeZone?, utcOffsetMinutes | offsetAt(ms) }); the birth place if not given
  * @returns { source, months: [{index, utcMs, local, sunSign, lagnaSign, candidates, monthLord, results}], method, strength, notApplied }
  */
-function masaPravesha(birthInput, varsha) {
+function masaPravesha(birthInput, varsha, place = null) {
   const natal = calculateParashariChart({ input: birthInput, ayanamsha: 'Lahiri', houseSystem: 'Placidus' });
   const natalSun = natal.grahas.Sun.longitude;
-  const offset = birthInput.utcOffsetMinutes ?? 0;
-  const returnMs = Date.UTC(Number(varsha.solarReturn.date.slice(0, 4)), Number(varsha.solarReturn.date.slice(5, 7)) - 1, Number(varsha.solarReturn.date.slice(8, 10)),
-    Number(varsha.solarReturn.time.slice(0, 2)), Number(varsha.solarReturn.time.slice(3, 5))) - 330 * 60000; // the varsha result's clock is IST
+  // the month charts are cast where the year's chart is (the native's current location when one is passed, as calculateVarshaphala takes it)
+  const at = place ? { latitude: place.latitude, longitude: place.longitude, ...(place.timeZone ? { ianaTimeZone: place.timeZone } : {}) } : {};
+  const offsetAt = (ms) => (place ? (place.offsetAt ? place.offsetAt(ms) : place.utcOffsetMinutes) : (birthInput.utcOffsetMinutes ?? 0));
+  const returnMs = varsha.solarReturn.utcMs ?? (Date.UTC(Number(varsha.solarReturn.date.slice(0, 4)), Number(varsha.solarReturn.date.slice(5, 7)) - 1, Number(varsha.solarReturn.date.slice(8, 10)),
+    Number(varsha.solarReturn.time.slice(0, 2)), Number(varsha.solarReturn.time.slice(3, 5))) - 330 * 60000); // an older result without the instant: its clock is IST
   const months = [];
   for (let k = 0; k < 12; k += 1) {
     const target = norm(natalSun + 30 * k);
     const ms = k === 0 ? returnMs : whenSunAt(target, returnMs + k * 30.44 * MS_DAY);
+    const offset = offsetAt(ms);
     const d = new Date(ms + offset * 60000);
     const p = (n) => String(n).padStart(2, '0');
     const chart = calculateParashariChart({
-      input: { ...birthInput, year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), hour: d.getUTCHours(), minute: d.getUTCMinutes(), second: d.getUTCSeconds() },
+      input: { ...birthInput, ...at, utcOffsetMinutes: offset, year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), hour: d.getUTCHours(), minute: d.getUTCMinutes(), second: d.getUTCSeconds() },
       ayanamsha: 'Lahiri', houseSystem: 'Placidus',
     });
     const lagnaSign = chart.lagna.rasiIndex;

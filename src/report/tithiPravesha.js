@@ -94,7 +94,8 @@ function horaAt(ms, place) {
  * The Tithi Pravesha of one year.
  * @param birth  { year, month, day, hour, minute, second?, utcOffsetMinutes, latitude, longitude }
  * @param year   the calendar year whose return is wanted (the return falls near the birthday in that year)
- * @param place  where the hora is counted; the birth place if not given ({ latitude, longitude, utcOffsetMinutes })
+ * @param {any} [place]  where the hora is counted; the birth place if not given ({ latitude, longitude, utcOffsetMinutes | offsetAt(ms) };
+ *                offsetAt gives the zone's offset at each moment, so a summer-time change between the two moments is followed)
  */
 function tithiPravesha(birth, year, place = null) {
   const at = place ?? { latitude: birth.latitude, longitude: birth.longitude, utcOffsetMinutes: birth.utcOffsetMinutes };
@@ -106,7 +107,10 @@ function tithiPravesha(birth, year, place = null) {
     .map((ms) => ({ ms, month: monthOf(ms) }));
   const pick = (key) => instants
     .filter((x) => x.month[key] === natalMonth[key])
-    .map((x) => ({ utcMs: x.ms, local: localParts(x.ms, at.utcOffsetMinutes), monthSign: x.month[key], conjunctionMs: x.month.conjunctionMs, ...horaAt(x.ms, at) }));
+    .map((x) => {
+      const here = { latitude: at.latitude, longitude: at.longitude, utcOffsetMinutes: at.offsetAt ? at.offsetAt(x.ms) : at.utcOffsetMinutes };
+      return { utcMs: x.ms, utcOffsetMinutes: here.utcOffsetMinutes, local: localParts(x.ms, here.utcOffsetMinutes), monthSign: x.month[key], conjunctionMs: x.month.conjunctionMs, ...horaAt(x.ms, here) };
+    });
   const definitions = {
     sidereal: pick('siderealSign'),
     tropical: pick('tropicalSign'),

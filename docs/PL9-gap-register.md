@@ -288,3 +288,10 @@ Not built, with the reason found: Kota Chakra (111) and Sanghatta Chakra (112) -
   - A Tamil letter stands for several sounds, so the astrologer picks the sound in the report's avastha section (/report?section=avasthas, where the menu entry now goes). The choice is kept in this browser for that chart, and a "Sub-state" column appears.
   - Sounds the table lacks (long vowels, ai, au, ṅa, ña, ṇa, ழ, ள, ற) have no number.
   - Still to do: PL9 also uses the Anka in Sarvatobhadra, which ours does not yet.
+- 2026-12-05: Edit menu "Native's current location" built (src/ui/NativePlace.tsx, test-native-place.js), status 'partial'. No book source is needed: it is a place, kept per person in this browser (keyed by the birth data, as the Anka sound is).
+  - /varshaphala and /tithi-pravesha show a box to set it and a switch between the birth place and the current place. The default is the birth place; picking a place chooses it.
+  - The moment of the return does not move; the clock, the Ascendant, the houses and (Tithi Pravesha) the hora lord do. The natal chart and the Muntha never move. Masa Pravesha's twelve month charts follow the year's place.
+  - The zone's offset is taken at each moment, so a summer-time change between moments is followed (London 2026: 27 Sep UTC+1, 26 Oct UTC+0).
+  - P.V.R. Narasimha Rao's Tithi Pravesha paper does not say which place to cast for; the page says so.
+  - Masa Pravesha now takes the year's entry from the exact instant (it assumed an IST clock before, wrong for a birth outside India). The Varshaphala heading shows the zone (UTC+05:30) in place of a fixed "IST".
+  - Still to do: PL9 also localises today's events to this place.

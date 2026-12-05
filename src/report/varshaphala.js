@@ -215,8 +215,9 @@ function calculateVarshaNarayanaDasa(natalLagnaRasi0, yearsElapsed, varshaChart,
 /**
  * @param {object} birthInput BirthFormInput (year..minute, latitude, longitude, utcOffsetMinutes, ...)
  * @param {number} age completed years since birth (>=1)
+ * @param {{ varsheshaMethod?: string, strengthMethod?: string, place?: any }} [options] place: the native's current location
  */
-function calculateVarshaphala(birthInput, age, { varsheshaMethod = 'BOOK', strengthMethod = 'BOOK' } = {}) {
+function calculateVarshaphala(birthInput, age, { varsheshaMethod = 'BOOK', strengthMethod = 'BOOK', place = null } = {}) {
   const yearsElapsed = Math.max(1, Math.floor(age));
 
   // Natal chart → natal Sun sidereal longitude + natal Lagna rasi
@@ -233,12 +234,20 @@ function calculateVarshaphala(birthInput, age, { varsheshaMethod = 'BOOK', stren
 
   const returnUtcMs = findSolarReturnUtcMs(natalSunLon, birthUtcMs, yearsElapsed);
   // the return's wall clock at the birth place (the time is shown to the minute, the chart is cast for the second: PL9's Ascendant, to the minute of arc, depends on it)
-  const wallOffset = birthInput.utcOffsetMinutes ?? 330;
+  // `place` (the native's current location: { name, latitude, longitude, utcOffsetMinutes | offsetAt(ms) }) casts the year's chart there;
+  // the moment of the return is the same everywhere, only the clock, the Ascendant and the houses move
+  const at = place
+    ? { latitude: place.latitude, longitude: place.longitude, offset: place.offsetAt ? place.offsetAt(returnUtcMs) : place.utcOffsetMinutes }
+    : { latitude: birthInput.latitude, longitude: birthInput.longitude, offset: birthInput.utcOffsetMinutes ?? 330 };
+  const wallOffset = at.offset;
   const ist = fmtIst(returnUtcMs, wallOffset);
 
-  // Varsha chart: same place, the solar-return date/time (given in IST → convert back with the birth offset)
+  // Varsha chart: the birth place (or the current place), the solar-return date/time (the wall clock there → converted back with its offset)
   const varshaInput = {
     ...birthInput,
+    latitude: at.latitude,
+    longitude: at.longitude,
+    ...(place?.timeZone ? { ianaTimeZone: place.timeZone } : {}),
     year: Number(ist.date.slice(0, 4)),
     month: Number(ist.date.slice(5, 7)),
     day: Number(ist.date.slice(8, 10)),
@@ -259,7 +268,7 @@ function calculateVarshaphala(birthInput, age, { varsheshaMethod = 'BOOK', stren
 
   // Day/night at the solar return (Sun above horizon ≈ 6:00–18:00 local as a cheap proxy)
   const localHour = Number(ist.time.slice(0, 2)) + Number(ist.time.slice(3, 5)) / 60
-    + (birthInput.longitude - (wallOffset / 60) * 15) / 15; // rough LMT correction from the zone's meridian
+    + (at.longitude - (wallOffset / 60) * 15) / 15; // rough LMT correction from the zone's meridian
   const daytime = localHour >= 6 && localHour < 18;
 
   // ── Varshesha (year lord) — classical Panchadhikari + PVB selection ────────
@@ -341,7 +350,10 @@ function calculateVarshaphala(birthInput, age, { varsheshaMethod = 'BOOK', stren
 
   return {
     yearsElapsed,
-    solarReturn: { date: ist.date, time: ist.time },
+    solarReturn: {
+      date: ist.date, time: ist.time, utcMs: returnUtcMs, utcOffsetMinutes: wallOffset,
+      place: place ? { name: place.name ?? null, latitude: at.latitude, longitude: at.longitude } : null,
+    },
     natal: {
       sunLongitude: Math.round(natalSunLon * 100) / 100,
       lagnaRasi: RASI_NAMES[natalLagnaRasi0],

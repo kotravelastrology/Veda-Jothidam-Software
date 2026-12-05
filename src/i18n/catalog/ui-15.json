@@ -51,7 +51,6 @@
  "· நாள் அதிபதி {0} · மாதம் {1}": "· day lord {0} · month {1}",
  "இந்த ஆண்டுக்கு இந்த வரையறையில் நேரம் கிடைக்கவில்லை.": "No moment found for this year by this definition.",
  "பிறந்த மாதம் இந்த ஆண்டில் இரு முறை வருகிறது (அதிக மாதம்); இரண்டு நேரங்களும் காட்டப்படுகின்றன. எதை எடுப்பது என்று நூல் சொல்லவில்லை.": "The birth month comes twice this year (an adhika month); both moments are shown. The paper does not say which to take.",
- "ஆண்டுதோறும், பிறந்த சாந்திரமான மாதத்திலேயே, சூரியனிலிருந்து சந்திரன் பிறந்த நேரத்தின் அதே கோணத்தில் மீண்டும் அமையும் நேரத்தின் ஜாதகம். அந்த நேரத்து ஹோரை அதிபதியே அந்த ஆண்டின் அதிபதி. ஜாதகம் பிறந்த ஊரில் கணிக்கப்படுகிறது. இது பலன் தீர்ப்பு அல்ல.": "Each year, in the same soli-lunar month as at birth, the chart of the moment the Moon is again at its birth angle from the Sun. The hora lord of that moment is the lord of the year. The chart is cast at the birth place. This is not a reading of results.",
  "பிறப்பில் சூரியன்–சந்திரன் கோணம்": "Sun–Moon angle at birth",
  "); பிறந்த மாதம்: சாயன ராசிப்படி": "); birth month: by tropical sign",
  ", நிராயன ராசிப்படி": ", by sidereal sign",
@@ -64,5 +63,14 @@
  "— தேர்வு செய்யவில்லை —": "— not chosen —",
  "அங்கம் {0}": "Anka {0}",
  "ஒரு தமிழ் எழுத்து பல ஒலிகளைக் குறிக்கும் (க = ka, kha, ga, gha), அதனால் ஒலியை நீங்களே தேர்வு செய்யுங்கள்; இந்த ஜாதகத்துக்கு இந்தக் கணினியில் நினைவில் வைக்கப்படும். நீண்ட உயிர்கள், ஐ, ஔ, ங, ஞ, ண, ழ, ள, ற ஆகியவற்றுக்கு நூல்கள் எண் தரவில்லை. உப நிலை (திருஷ்டி / சேஷ்டை / விசேஷ்டை): {0}.": "One Tamil letter stands for several sounds (the Tamil ka may be ka, kha, ga or gha), so pick the sound yourself; it is remembered for this chart on this computer. The books give no number for the long vowels, ai, au, ṅa, ña, ṇa, ḻa, ḷa or ṟa. Sub-state (Drishti / Cheshta / Vicheshta): {0}.",
- "ஒரு தமிழ் எழுத்து பல ஒலிகளைக் குறிக்கும் (க = ka, kha, ga, gha), அதனால் ஒலியை நீங்களே தேர்வு செய்யுங்கள்; இந்த ஜாதகத்துக்கு இந்தக் கணினியில் நினைவில் வைக்கப்படும். நீண்ட உயிர்கள், ஐ, ஔ, ங, ஞ, ண, ழ, ள, ற ஆகியவற்றுக்கு நூல்கள் எண் தரவில்லை. உப நிலை (திருஷ்டி / சேஷ்டை / விசேஷ்டை):": "One Tamil letter stands for several sounds (the Tamil ka may be ka, kha, ga or gha), so pick the sound yourself; it is remembered for this chart on this computer. The books give no number for the long vowels, ai, au, ṅa, ña, ṇa, ḻa, ḷa or ṟa. Sub-state (Drishti / Cheshta / Vicheshta):"
+ "ஒரு தமிழ் எழுத்து பல ஒலிகளைக் குறிக்கும் (க = ka, kha, ga, gha), அதனால் ஒலியை நீங்களே தேர்வு செய்யுங்கள்; இந்த ஜாதகத்துக்கு இந்தக் கணினியில் நினைவில் வைக்கப்படும். நீண்ட உயிர்கள், ஐ, ஔ, ங, ஞ, ண, ழ, ள, ற ஆகியவற்றுக்கு நூல்கள் எண் தரவில்லை. உப நிலை (திருஷ்டி / சேஷ்டை / விசேஷ்டை):": "One Tamil letter stands for several sounds (the Tamil ka may be ka, kha, ga or gha), so pick the sound yourself; it is remembered for this chart on this computer. The books give no number for the long vowels, ai, au, ṅa, ña, ṇa, ḻa, ḷa or ṟa. Sub-state (Drishti / Cheshta / Vicheshta):",
+ "ஆண்டுதோறும், பிறந்த சாந்திரமான மாதத்திலேயே, சூரியனிலிருந்து சந்திரன் பிறந்த நேரத்தின் அதே கோணத்தில் மீண்டும் அமையும் நேரத்தின் ஜாதகம். அந்த நேரத்து ஹோரை அதிபதியே அந்த ஆண்டின் அதிபதி. ஜாதகம் பிறந்த ஊரில் கணிக்கப்படுகிறது (தற்போதைய ஊரைத் தேர்ந்தாலன்றி). இது பலன் தீர்ப்பு அல்ல.": "Each year, in the same soli-lunar month as at birth, the chart of the moment the Moon is again at its birth angle from the Sun. The hora lord of that moment is the lord of the year. The chart is cast at the birth place (unless the current place is chosen). This is not a reading of results.",
+ "தற்போதைய ஊரைத் தேர்ந்தால் ஹோரை (ஆண்டு அதிபதி) அங்கே எண்ணப்படும், ஜாதகமும் அங்கே கணிக்கப்படும். எந்த ஊர் என்று கட்டுரை சொல்லவில்லை.": "If the current place is chosen, the hora (the year lord) is counted there and the chart is cast there. The paper does not say which place.",
+ "📍 {0} — தற்போதைய ஊரில் கணிக்கப்பட்டது.": "📍 {0} — cast at the current place.",
+ "— தற்போதைய ஊரில் கணிக்கப்பட்டது.": "— cast at the current place.",
+ "ஜாதகரின் தற்போதைய ஊர்": "Native's current location",
+ "ஜாதகர் இப்போது வசிக்கும் ஊர். இந்தக் கணினியில் இந்த ஜாதகருக்கு மட்டும் சேமிக்கப்படும். ஜனன ஜாதகம் எப்போதும் பிறந்த ஊரிலேயே கணிக்கப்படும்.": "Where the native lives now. Saved on this computer, for this native only. The birth chart is always cast at the birth place.",
+ "ஊரின் பெயர்": "Place name",
+ "கணிக்கும் ஊர்": "Place the chart is cast for",
+ "தற்போதைய ஊர் (": "Current place ("
 }

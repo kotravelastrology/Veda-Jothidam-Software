@@ -53,8 +53,9 @@ const EDIT_MENU = [
   { key: 'notes', label: 'Chart Notes', status: 'have', target: { action: 'notes' } },
   { key: 'events', label: 'Events', status: 'have', target: { action: 'events' } },
   {
-    key: 'edit-native-location', label: "Native's current location", status: 'pending',
-    target: { pending: "Not built: no stored current location for the localised Varshaphala and today's events yet. Tools > Location Finder gives a place meanwhile." },
+    // kept per person in this browser (src/ui/NativePlace.tsx); Varshaphala (and its months) and Tithi Pravesha can be cast there.
+    // Partial: PL9 also localises today's events, which ours does not yet.
+    key: 'edit-native-location', label: "Native's current location", status: 'partial', target: { route: '/varshaphala' },
   },
   divider(1),
   {
