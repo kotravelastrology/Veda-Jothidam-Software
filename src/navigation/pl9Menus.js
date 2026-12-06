@@ -21,8 +21,8 @@ const FILE_MENU = [
   { key: 'save', label: 'Save', status: 'have', target: { action: 'save' } },
   { key: 'saveas', label: 'Save As...', status: 'have', target: { action: 'saveas' } },
   {
-    key: 'file-saveto', label: 'Save To', status: 'pending',
-    target: { pending: 'Not built: the chart library has no groups yet, so there is nothing to save a chart into.' },
+    key: 'file-saveto', label: 'Save To', status: 'have',
+    target: { action: 'saveto' }, // into a chosen group of the chart library (or a new one); File > Open shows one group at a time
   },
   { key: 'close', label: 'Close', status: 'have', target: { action: 'close' } },
   divider(1),

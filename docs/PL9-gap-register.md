@@ -299,3 +299,6 @@ Not built, with the reason found: Kota Chakra (111) and Sanghatta Chakra (112) -
   - Only the visible part is copied, as PL9's name says: a whole page is often taller than a browser canvas may be (16384 px) and would come out shrunk.
   - New dependency html-to-image 1.11.13 (MIT, no dependencies, released 2025-02-14, no advisories), pinned exactly.
   - Checked in the browser on /varshaphala scrolled to 1500 px: a 287x487 image of exactly the visible area, Tamil text drawn.
+- 2026-12-05: File menu "Save To" built, status 'have'. The open chart is saved into a chosen group of the chart library, or into a new group made in the same box (src/ui/SaveToDialog.tsx). A chart may be in several groups. A chart already in the library is put in the group as it is, not saved twice. File > Open now has a group filter, with "remove from group" and "delete group" (the charts stay).
+  - Groups are the library's existing collections (ChartLibraryManager), which had no screen. Group logic is in src/portal/chartGroups.js (test-chart-groups.js).
+  - Fixed along the way: deleting a collection was not saved, and the Open dialog opened behind the phone menu drawer.

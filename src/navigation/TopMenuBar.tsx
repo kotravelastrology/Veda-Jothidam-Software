@@ -1,23 +1,14 @@
 'use client';
 
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useNavigation } from './navigationContext';
 import { useWorkspace } from '../workspace/workspaceContext';
 import { MenuDrawer } from './MenuDrawer';
-import { getChartLibrary } from '../portal/ChartLibraryManager';
 import { copyScreenToClipboard } from '../ui/copyScreen';
-
-/** The last chart calculated on /report, stashed by ReportBuilder for the menu bar. */
-function readCurrentChart(): { birthData: any; selectedChartId?: string; notes?: string; events?: any[]; libraryId?: string } | null {
-  try {
-    const raw = localStorage.getItem('kotravel_current_chart');
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
+import { readCurrentChart, saveCurrentChart } from '../ui/saveCurrentChart';
+import { SaveToDialog } from '../ui/SaveToDialog';
 
 function downloadJson(filename: string, data: unknown) {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -65,6 +56,7 @@ export function TopMenuBar() {
   const router = useRouter();
   const { setCommandPaletteOpen, setActiveProfile } = useWorkspace();
   const { settings, updateSettings } = useSettings();
+  const [saveToOpen, setSaveToOpen] = useState(false);
 
   // Reports-menu keys → report builder deep links (section anchors or a chart type)
   const REPORT_KEY_TO_PATH: Record<string, string> = {
@@ -369,35 +361,20 @@ export function TopMenuBar() {
           : defaultName;
         if (submenuKey === 'saveas' && !chartName) break; // user cancelled
         try {
-          const saved = getChartLibrary().saveChart({
-            userId: 'local',
-            name: chartName,
-            birthData: {
-              name: bd.name ?? '',
-              dateOfBirth: bd.dateOfBirth ?? '',
-              timeOfBirth: bd.timeOfBirth ?? '',
-              place: bd.place ?? '',
-              latitude: Number(bd.latitude) || 0,
-              longitude: Number(bd.longitude) || 0,
-              utcOffset: Number(bd.utcOffset) || 0,
-            },
-            chartTypes: current.selectedChartId ? [current.selectedChartId] : ['D1-rasi'],
-            tags: [],
-            isFavorite: false,
-            isShared: false,
-            notes: current.notes,
-            events: current.events,
-          });
-          // Link the working chart to its library entry so later Notes/Events edits sync
-          try {
-            localStorage.setItem('kotravel_current_chart', JSON.stringify({ ...current, libraryId: saved.id }));
-          } catch { /* non-fatal */ }
+          saveCurrentChart(current, chartName);
           alert(`Saved "${chartName}" to your chart library.`);
         } catch (e) {
           alert('Could not save chart: ' + (e instanceof Error ? e.message : String(e)));
         }
         break;
       }
+      case 'saveto':
+        if (!readCurrentChart()?.birthData) {
+          alert('No chart to save yet. Open File → New Chart, enter birth details and calculate first.');
+          break;
+        }
+        setSaveToOpen(true);
+        break;
       case 'export_submenu': {
         const current = readCurrentChart();
         if (!current?.birthData) {
@@ -704,6 +681,7 @@ export function TopMenuBar() {
         mode={uiState.chartDialogMode}
         onClose={uiActions.closeChartDialog}
       />
+      <SaveToDialog isOpen={saveToOpen} onClose={() => setSaveToOpen(false)} />
       <ChartAnnotationsDialog
         kind={uiState.annotationDialog}
         onClose={uiActions.closeAnnotations}

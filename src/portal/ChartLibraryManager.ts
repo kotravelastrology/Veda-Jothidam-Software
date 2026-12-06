@@ -296,7 +296,9 @@ export class ChartLibraryManager {
    * Delete collection
    */
   deleteCollection(id: string): boolean {
-    return this.collections.delete(id);
+    const deleted = this.collections.delete(id);
+    if (deleted) this.persistCollections(); // the group goes; its charts stay in the library
+    return deleted;
   }
 
   /**

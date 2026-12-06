@@ -2,9 +2,10 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { getChartLibrary, SavedChart } from '../portal/ChartLibraryManager';
+import { getChartLibrary, SavedChart, type ChartCollection } from '../portal/ChartLibraryManager';
 import { readPrefs } from './screenPrefsStore';
 import { filterSavedCharts } from '../portal/chartSearch';
+import { chartsInGroup, groupCounts } from '../portal/chartGroups';
 import { useRememberParty, inputFromSaved } from './chartParty';
 
 interface OpenChartDialogProps {
@@ -16,13 +17,22 @@ interface OpenChartDialogProps {
 export function OpenChartDialog({ isOpen, mode, onClose }: OpenChartDialogProps) {
   const router = useRouter();
   const rememberParty = useRememberParty();
-  const [charts, setCharts] = useState<SavedChart[]>([]);
+  const [allCharts, setAllCharts] = useState<SavedChart[]>([]);
+  const [groups, setGroups] = useState<ChartCollection[]>([]);
+  const [groupId, setGroupId] = useState(''); // '' = every chart; otherwise one group (File > Save To)
   const [query, setQuery] = useState('');
 
   const refresh = useCallback(() => {
-    const all = getChartLibrary().getAllCharts(); // already sorted newest-first
-    setCharts(mode === 'recent' ? all.slice(0, 5) : all);
+    const lib = getChartLibrary();
+    const all = lib.getAllCharts(); // already sorted newest-first
+    setAllCharts(mode === 'recent' ? all.slice(0, 5) : all);
+    const gs = lib.getAllCollections().slice().sort((a, b) => a.name.localeCompare(b.name));
+    setGroups(gs);
+    setGroupId((id) => (gs.some((g) => g.id === id) ? id : ''));
   }, [mode]);
+  const charts = mode === 'all' ? chartsInGroup(allCharts, groups, groupId) : allCharts;
+  const group = groups.find((g) => g.id === groupId) ?? null;
+  const counts: Record<string, number> = groupCounts(allCharts, groups);
 
   useEffect(() => {
     if (isOpen) refresh();
@@ -44,8 +54,22 @@ export function OpenChartDialog({ isOpen, mode, onClose }: OpenChartDialogProps)
     refresh();
   };
 
+  const takeOutOfGroup = (id: string) => {
+    if (!group) return;
+    getChartLibrary().removeFromCollection(group.id, id);
+    refresh();
+  };
+
+  const deleteGroup = () => {
+    if (!group) return;
+    if (!confirm(`"${group.name}" குழுவை நீக்கவா? அதிலுள்ள ஜாதகங்கள் நூலகத்தில் அப்படியே இருக்கும்.`)) return;
+    getChartLibrary().deleteCollection(group.id);
+    setGroupId('');
+    refresh();
+  };
+
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-black/50 z-[80] flex items-center justify-center p-4">
       <div className="bg-surface border border-line rounded-lg shadow-xl w-full max-w-2xl max-h-[80vh] overflow-hidden flex flex-col">
         <div className="flex justify-between items-center p-4 border-b border-line">
           <h2 className="text-lg font-bold text-ink">
@@ -56,7 +80,7 @@ export function OpenChartDialog({ isOpen, mode, onClose }: OpenChartDialogProps)
           </button>
         </div>
 
-        <div className="p-4 overflow-y-auto">
+        <div className="p-4 overflow-y-auto overflow-x-hidden">
           {mode === 'all' && (
             <input
               type="search"
@@ -67,7 +91,28 @@ export function OpenChartDialog({ isOpen, mode, onClose }: OpenChartDialogProps)
               className="w-full mb-3 px-3 py-2 border border-line rounded bg-surface text-ink"
             />
           )}
-          {charts.length === 0 ? (
+          {mode === 'all' && groups.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2 mb-3 text-sm">
+              <label htmlFor="open-group" className="text-ink-soft">குழு</label>
+              <select
+                id="open-group"
+                value={groupId}
+                onChange={(e) => setGroupId(e.target.value)}
+                className="px-2 py-1.5 border border-line rounded bg-surface text-ink"
+              >
+                <option value="">எல்லா ஜாதகங்களும் ({allCharts.length})</option>
+                {groups.map((g) => <option key={g.id} value={g.id}>📁 {g.name} ({counts[g.id] ?? 0})</option>)}
+              </select>
+              {group && (
+                <button type="button" onClick={deleteGroup} className="text-xs text-rose hover:underline">குழுவை நீக்கு</button>
+              )}
+            </div>
+          )}
+          {group && charts.length === 0 ? (
+            <p className="text-ink-soft text-center py-10">
+              இந்தக் குழுவில் ஜாதகம் இல்லை. ஒரு ஜாதகத்தைத் திறந்து File → Save To மூலம் இதில் சேமிக்கலாம்.
+            </p>
+          ) : charts.length === 0 ? (
             <p className="text-ink-soft text-center py-10">
               No saved charts yet. Calculate a chart, then use File → Save.
             </p>
@@ -79,7 +124,7 @@ export function OpenChartDialog({ isOpen, mode, onClose }: OpenChartDialogProps)
                 <li key={c.id} className="flex items-center gap-3 py-3">
                   <button
                     onClick={() => openChart(c.id)}
-                    className="flex-1 text-left hover:bg-saffron/5 rounded px-2 py-1 -mx-2 transition-colors"
+                    className="flex-1 min-w-0 text-left hover:bg-saffron/5 rounded px-2 py-1 -mx-2 transition-colors"
                   >
                     <div className="font-semibold text-ink">{c.name || 'Untitled chart'}</div>
                     <div className="text-sm text-ink-soft">
@@ -90,12 +135,22 @@ export function OpenChartDialog({ isOpen, mode, onClose }: OpenChartDialogProps)
                       Saved {new Date(c.updatedAt).toLocaleString()}
                     </div>
                   </button>
-                  <button
-                    onClick={() => removeChart(c.id)}
-                    className="text-xs text-rose hover:underline flex-shrink-0"
-                  >
-                    Delete
-                  </button>
+                  <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
+                    {group && (
+                      <button
+                        onClick={() => takeOutOfGroup(c.id)}
+                        className="text-xs text-ink-soft hover:underline"
+                      >
+                        குழுவிலிருந்து எடு
+                      </button>
+                    )}
+                    <button
+                      onClick={() => removeChart(c.id)}
+                      className="text-xs text-rose hover:underline"
+                    >
+                      Delete
+                    </button>
+                  </div>
                 </li>
               ))}
             </ul>
