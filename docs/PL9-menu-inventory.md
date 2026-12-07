@@ -121,7 +121,7 @@ The worksheet system behind the menu (not the 29 entries):
 | Printing Options (margins, colour or black and white, bitmap graphics, research output) | — | missing |
 | Dasha Options (dasha year 360/365.25/327.85, month name or number, balance by degree or by time, dasha change date or time, Kalachakra 9/12, Chara method, Varshaphala dasha method, Rahu's exaltation, Mercury's exaltation, Rashi antardasha start) | Settings: Dasha Year and Dasha Balance Method (used by the report's Vimshottari section, the worksheet, dasha timeline, calendar and browser, the print centre, the horoscope book and today's card; the KP, Saturn-transit, planet-house and events pages still use 365.25 and by degree) | partial (2 of 13 settings) |
 | Yoga Options (all, positive, or positive interpretations only) | — | missing |
-| Panchang Options (columns, lagna rising table, Indian calendar, chart style, seconds) | Panchang print only | partial |
+| Panchang Options (columns, lagna rising table, Indian calendar, chart style, seconds) | Settings > Panchang options: columns, seconds, Indian calendar column, lagna rising table (all on the printed panchang); chart style has no use (the print has no chart) | partial (4 of 5 settings) |
 | System Options (Indian date entry, astrologer's footer, ascendant at 9 or 12 o'clock, paths, date format, transit cache) | Settings | partial |
 | Screen Size (screen and toolbar options) | — | missing |
 | (in Options, no number in the guide) Accounting (report log by astrologer, model or language) | — | missing |

@@ -25,6 +25,8 @@ export interface PrintRequest {
   sections?: string[];
   /** the settings' Dasha Options: dasha year in days (360, 365.25, 327.85) and balance method ('degree' or 'time') */
   dashaOptions?: { yearDays: number; balance: 'degree' | 'time' };
+  /** the settings' Panchang Options: columns, seconds, Indian calendar column, lagna rising table */
+  panchangOptions?: { columns: string[]; seconds: boolean; indian: boolean; lagnaTable: boolean };
 }
 
 /** The horoscope book's sections (id and title), for the print centre's list. */
@@ -61,7 +63,7 @@ export async function buildPrintDocument(req: PrintRequest) {
   switch (req.kind) {
     case 'ephemeris': return JSON.parse(JSON.stringify({ kind: 'document', doc: { ...P.ephemerisDocument({ year, month, offsetMinutes: req.local ? place.utcOffsetMinutes : 0 }), rows: undefined } }));
     case 'ephemeris-csv': return { kind: 'text', filename: `ephemeris-${year}-${String(month).padStart(2, '0')}.csv`, mime: 'text/csv', text: P.ephemerisCsv({ year, month, offsetMinutes: req.local ? place.utcOffsetMinutes : 0 }) };
-    case 'panchang': return JSON.parse(JSON.stringify({ kind: 'document', doc: P.panchangDocument({ year, month, place }) }));
+    case 'panchang': return JSON.parse(JSON.stringify({ kind: 'document', doc: P.panchangDocument({ year, month, place, options: req.panchangOptions }) }));
     case 'kp': return JSON.parse(JSON.stringify({ kind: 'document', doc: P.kpDocument({ birth, name }) }));
     case 'dashas': return JSON.parse(JSON.stringify({ kind: 'document', doc: P.dashaDocument({ birth, name, levels: req.levels ?? 3, fromYear: req.fromYear ?? null, toYear: req.toYear ?? null, dashaOptions: req.dashaOptions }) }));
     case 'compact': return JSON.parse(JSON.stringify({ kind: 'document', doc: P.compactLifetimeDocument({ birth, name, dashaOptions: req.dashaOptions }) }));

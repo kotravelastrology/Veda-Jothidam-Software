@@ -22,7 +22,23 @@ export interface Settings {
   astrologer: AstrologerDetails;
   /** Cover page text (PL9 Edit menu): a text under the astrologer's details, and a footer on each printed page. */
   printText: PrintText;
+  /** Panchang Options (PL9 Options menu): what the printed panchang shows. */
+  panchang: PanchangOptions;
 }
+
+/** The columns of the printed panchang, the times to the second, the Indian calendar column and the lagna rising table. */
+export type PanchangOptions = {
+  columns: string[];
+  seconds: boolean;
+  indian: boolean;
+  lagnaTable: boolean;
+};
+
+export const PANCHANG_COLUMN_KEYS = ['vara', 'sunrise', 'tithi', 'nakshatra', 'yoga', 'karana'] as const;
+const PANCHANG_COLUMN_LABELS: Record<string, [string, string]> = {
+  vara: ['வாரம்', 'Weekday'], sunrise: ['உதயம்', 'Sunrise'], tithi: ['திதி', 'Tithi'],
+  nakshatra: ['நட்சத்திரம்', 'Nakshatra'], yoga: ['யோகம்', 'Yoga'], karana: ['கரணம்', 'Karana'],
+};
 
 export type AstrologerDetails = {
   name: string;
@@ -57,6 +73,7 @@ export const DEFAULT_SETTINGS: Settings = {
   astrologerPlace: { name: 'Chennai', latitude: 13.0827, longitude: 80.2707, timeZone: 'Asia/Kolkata' },
   astrologer: { name: '', address: '', phone: '', email: '' },
   printText: { cover: '', footer: '' },
+  panchang: { columns: [...PANCHANG_COLUMN_KEYS], seconds: false, indian: false, lagnaTable: false },
 };
 
 /** Keeps only string fields of the expected keys, so a damaged stored value cannot break a printout. */
@@ -108,6 +125,20 @@ export function toDashaOptions(settings: Settings): { yearDays: number; balance:
   return { yearDays: settings.dashaYearDays, balance: settings.dashaBalance };
 }
 
+/** Stored panchang options, with unknown column keys dropped and missing flags filled from the defaults. */
+function cleanPanchang(v: unknown): PanchangOptions {
+  const d = DEFAULT_SETTINGS.panchang;
+  if (!v || typeof v !== 'object') return d;
+  const o = v as Partial<PanchangOptions>;
+  const cols = Array.isArray(o.columns) ? o.columns.filter((c) => (PANCHANG_COLUMN_KEYS as readonly string[]).includes(c)) : d.columns;
+  return { columns: cols, seconds: o.seconds === true, indian: o.indian === true, lagnaTable: o.lagnaTable === true };
+}
+
+/** The options the panchang print takes (Panchang Options of PL9). */
+export function toPanchangOptions(settings: Settings): PanchangOptions {
+  return { columns: settings.panchang.columns, seconds: settings.panchang.seconds, indian: settings.panchang.indian, lagnaTable: settings.panchang.lagnaTable };
+}
+
 function readStoredSettings(): Settings {
   try {
     const stored = localStorage.getItem('kotravel-settings');
@@ -117,6 +148,7 @@ function readStoredSettings(): Settings {
     const merged = { ...DEFAULT_SETTINGS, ...JSON.parse(stored) };
     merged.astrologer = cleanStrings(merged.astrologer, DEFAULT_SETTINGS.astrologer);
     merged.printText = cleanStrings(merged.printText, DEFAULT_SETTINGS.printText);
+    merged.panchang = cleanPanchang(merged.panchang);
     return isPlace(merged.astrologerPlace) ? merged : { ...merged, astrologerPlace: DEFAULT_SETTINGS.astrologerPlace };
   } catch (e) {
     console.error('Failed to load settings:', e);
@@ -366,7 +398,39 @@ export function SettingsForm() {
           </select>
         </Row>
       </Group>
+
+      <PanchangOptionsGroup />
     </div>
+  );
+}
+
+/** PL9's Panchang Options: which columns the printed panchang has, seconds, the Indian calendar and the lagna rising table. */
+function PanchangOptionsGroup() {
+  const { settings, updateSettings } = useSettings();
+  const p = settings.panchang;
+  const set = (patch: Partial<PanchangOptions>) => updateSettings({ panchang: { ...p, ...patch } });
+  const toggleColumn = (key: string) => set({ columns: PANCHANG_COLUMN_KEYS.filter((k) => (k === key ? !p.columns.includes(k) : p.columns.includes(k))) });
+  return (
+    <Group id="settings-panchang" title="பஞ்சாங்க விருப்பங்கள்" en="Panchang options">
+      <div className="text-sm text-ink">அச்சிடும் பஞ்சாங்கத்தின் நெடுவரிசைகள் <span className="text-xs text-ink-soft">· Columns of the printed panchang</span></div>
+      <div className="flex flex-wrap gap-x-4 gap-y-1">
+        {PANCHANG_COLUMN_KEYS.map((k) => (
+          <label key={k} className="flex items-center gap-1.5 text-sm text-ink">
+            <input type="checkbox" checked={p.columns.includes(k)} onChange={() => toggleColumn(k)} />
+            {PANCHANG_COLUMN_LABELS[k][0]} <span className="text-xs text-ink-soft">· {PANCHANG_COLUMN_LABELS[k][1]}</span>
+          </label>
+        ))}
+      </div>
+      <Row label="நேரம் வினாடி வரை" en="Show seconds">
+        <input type="checkbox" checked={p.seconds} onChange={(e) => set({ seconds: e.target.checked })} />
+      </Row>
+      <Row label="இந்திய நாட்காட்டி நெடுவரிசை" en="Indian calendar column">
+        <input type="checkbox" checked={p.indian} onChange={(e) => set({ indian: e.target.checked })} />
+      </Row>
+      <Row label="லக்ன உதய அட்டவணை" en="Lagna rising table">
+        <input type="checkbox" checked={p.lagnaTable} onChange={(e) => set({ lagnaTable: e.target.checked })} />
+      </Row>
+    </Group>
   );
 }
 

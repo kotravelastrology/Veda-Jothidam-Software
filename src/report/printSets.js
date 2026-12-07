@@ -11,6 +11,8 @@ const { createChartContext } = require('../contracts/chartContext');
 const { calculateParashariChart } = require('../chart/parashariChart');
 const { planetLongitude, nodeLongitude, sunMoonLongitudes } = require('../ephemeris/siderealPositions');
 const { calculateTirukanitaPanchangam } = require('../panchangam/tirukanitaPanchangam');
+const { indianFromJd, LUNAR_MONTHS_TA } = require('../panchangam/indianCalendar');
+const { siderealAscendant } = require('../ephemeris/swissEphemeris');
 const { calculateKpSystem } = require('./kpSystem');
 const { buildVimshottariDasha } = require('../dasha/vimshottariDasha');
 const { RASI_TA: SIGN_TA } = require('../sources/tamilNames');
@@ -105,9 +107,69 @@ function ephemerisCsv({ year, month, ayanamsha = 'Lahiri', nodeType = 'mean', of
   return `${[head.join(','), ...lines].join('\n')}\n`;
 }
 
-/** Panchang print: each day of a month at a place (the Tirukanita panchangam of the app, sunrise-day rule). */
-function panchangDocument({ year, month, place }) {
+/** The panchang print's columns, in order; each is shown unless the Panchang Options leave it out. */
+const PANCHANG_COLUMNS = [
+  { key: 'vara', ta: 'வாரம்' },
+  { key: 'sunrise', ta: 'உதயம்' },
+  { key: 'tithi', ta: 'திதி (முடிவு)' },
+  { key: 'nakshatra', ta: 'நட்சத்திரம் (முடிவு)' },
+  { key: 'yoga', ta: 'யோகம் (முடிவு)' },
+  { key: 'karana', ta: 'கரணம் (முடிவு)' },
+];
+
+/** "HH:MM" or, with `seconds`, "HH:MM:SS" of a Julian day at the place's offset (the end moments are then rounded to the second, not the minute). */
+function clock(jd, offsetMinutes, seconds) {
+  const totalSeconds = Math.round((jd + offsetMinutes / 1440 + 0.5) * 86400);
+  const sod = ((totalSeconds % 86400) + 86400) % 86400;
+  const h = Math.floor(sod / 3600); const m = Math.floor((sod % 3600) / 60); const sec = sod % 60;
+  if (seconds) return `${pad(h)}:${pad(m)}:${pad(sec)}`;
+  const mm = Math.round(sod / 60) % 1440;
+  return `${pad(Math.floor(mm / 60))}:${pad(mm % 60)}`;
+}
+/** "DD-MM HH:MM[:SS]" for the end moments (the date is added when it is not the printed day). */
+function clockWithDay(jd, offsetMinutes, seconds, day) {
+  const local = new Date(Math.round((jd + offsetMinutes / 1440 - 2440587.5) * 86400000));
+  const sameDay = local.getUTCDate() === day.d && local.getUTCMonth() + 1 === day.m;
+  const t = clock(jd, offsetMinutes, seconds);
+  return sameDay ? t : `${pad(local.getUTCDate())}-${pad(local.getUTCMonth() + 1)} ${t}`;
+}
+
+/**
+ * The twelve signs' rising times between a sunrise and the next one: each row is { sign, fromJd, toJd }, the sign on the horizon (the
+ * sidereal ascendant, Swiss houses) from the moment it begins to the moment the next begins. The first row starts at `fromJd`.
+ */
+function lagnaRisingTable(fromJd, toJd, place, ayanamsha = 'Lahiri') {
+  const asc = (jd) => siderealAscendant(jd, place.latitude, place.longitude, ayanamsha);
+  const signAt = (jd) => Math.floor(asc(jd) / 30);
   const rows = [];
+  let start = fromJd;
+  let sign = signAt(fromJd);
+  const STEP = 10 / 1440;
+  for (let t = fromJd + STEP; t < toJd + 1e-9; t += STEP) {
+    const now = signAt(t);
+    if (now === sign) continue;
+    let lo = t - STEP; let hi = t;
+    for (let i = 0; i < 30; i += 1) { const mid = (lo + hi) / 2; if (signAt(mid) === sign) lo = mid; else hi = mid; }
+    rows.push({ sign, fromJd: start, toJd: hi });
+    start = hi; sign = now;
+  }
+  rows.push({ sign, fromJd: start, toJd });
+  return rows;
+}
+
+/**
+ * Panchang print: each day of a month at a place (the Tirukanita panchangam of the app, sunrise-day rule). PL9's Panchang Options become
+ * `options`: `columns` (the keys of PANCHANG_COLUMNS to show; all by default), `seconds` (times to the second), `indian` (the Indian luni-solar
+ * date at sunrise as a column: Vikram Samvat, lunar month, paksha and tithi number; Sewell's rules, src/panchangam/indianCalendar.js) and
+ * `lagnaTable` (a second table: the sign rising at the place through each day, sunrise to sunrise). PL9's chart style option has no use here:
+ * this print has no chart.
+ */
+function panchangDocument({ year, month, place, options = {} }) {
+  const wanted = new Set(options.columns ?? PANCHANG_COLUMNS.map((c) => c.key));
+  const seconds = Boolean(options.seconds);
+  const off = place.utcOffsetMinutes || 0;
+  const rows = [];
+  const lagnaRows = [];
   for (let day = 1; day <= daysIn(year, month); day += 1) {
     const ctx = createChartContext({
       year, month, day, hour: 12, minute: 0, ianaTimeZone: place.ianaTimeZone ?? 'Asia/Kolkata', utcOffsetMinutes: place.utcOffsetMinutes, latitude: place.latitude, longitude: place.longitude,
@@ -115,12 +177,37 @@ function panchangDocument({ year, month, place }) {
     });
     const p = calculateTirukanitaPanchangam(ctx);
     const t = (x) => String(x).slice(11, 16);
-    rows.push([`${pad(day)}-${pad(month)}`, p.vara, p.sunriseLocal ? t(p.sunriseLocal) : '—', `${p.tithi.name} (→ ${p.tithi.endLocal})`, `${p.nakshatra.name} (→ ${p.nakshatra.endLocal})`, `${p.yoga.name} (→ ${p.yoga.endLocal})`, `${p.karana.name} (→ ${p.karana.endLocal})`]);
+    const today = { d: day, m: month };
+    const limb = (l) => `${l.name} (→ ${seconds ? clockWithDay(l.endJulianDay, off, true, today) : l.endLocal})`;
+    const cells = {
+      vara: p.vara,
+      sunrise: p.sunriseLocal ? (seconds ? clock(p.sunriseJulianDay, off, true) : t(p.sunriseLocal)) : '—',
+      tithi: limb(p.tithi), nakshatra: limb(p.nakshatra), yoga: limb(p.yoga), karana: limb(p.karana),
+    };
+    const row = [`${pad(day)}-${pad(month)}`, ...PANCHANG_COLUMNS.filter((c) => wanted.has(c.key)).map((c) => cells[c.key])];
+    if (options.indian) {
+      const ind = indianFromJd(p.sunriseJulianDay, { latitude: place.latitude, longitude: place.longitude, utcOffsetMinutes: off });
+      row.push(`${ind.vikramSamvat} · ${LUNAR_MONTHS_TA[ind.purnimantaMonth]}${ind.adhika ? ' (அதிக)' : ''} · ${ind.paksha === 'SHUKLA' ? 'சுக்ல' : 'கிருஷ்ண'} ${ind.tithiInPaksha}`);
+    }
+    rows.push(row);
+    if (options.lagnaTable) {
+      const nd = new Date(Date.UTC(year, month - 1, day + 1));
+      const next = createChartContext({
+        year: nd.getUTCFullYear(), month: nd.getUTCMonth() + 1, day: nd.getUTCDate(), hour: 12, minute: 0, ianaTimeZone: place.ianaTimeZone ?? 'Asia/Kolkata',
+        utcOffsetMinutes: place.utcOffsetMinutes, latitude: place.latitude, longitude: place.longitude, placeName: place.placeName, calendarMode: 'tirukanita',
+      });
+      const table = lagnaRisingTable(p.sunriseJulianDay, calculateTirukanitaPanchangam(next).sunriseJulianDay, place, ctx.ayanamsha);
+      lagnaRows.push([`${pad(day)}-${pad(month)}`, table.map((r) => `${SIGN_TA[r.sign]} ${clock(r.fromJd, off, seconds)}`).join(' · ')]);
+    }
   }
+  const columns = ['தேதி', ...PANCHANG_COLUMNS.filter((c) => wanted.has(c.key)).map((c) => c.ta), ...(options.indian ? ['இந்திய நாட்காட்டி (உதயத்தில்)'] : [])];
   return {
     title: `பஞ்சாங்கம் — ${MONTH_TA[month - 1]} ${year}`,
     subtitle: `${place.placeName ?? ''} · அட்சம் ${place.latitude}, தீர்க்கம் ${place.longitude} · திருக்கணித முறை (சூரிய உதய நாள் எல்லை)`,
-    blocks: [{ kind: 'table', heading: 'தினசரி பஞ்சாங்கம்', columns: ['தேதி', 'வாரம்', 'உதயம்', 'திதி (முடிவு)', 'நட்சத்திரம் (முடிவு)', 'யோகம் (முடிவு)', 'கரணம் (முடிவு)'], rows }],
+    blocks: [
+      { kind: 'table', heading: 'தினசரி பஞ்சாங்கம்', columns, rows },
+      ...(options.lagnaTable ? [{ kind: 'table', heading: 'லக்ன உதய அட்டவணை (சூரிய உதயம் முதல் அடுத்த உதயம் வரை; ஒவ்வொரு லக்னத்தின் தொடக்கம்)', columns: ['தேதி', 'லக்னங்கள்'], rows: lagnaRows }] : []),
+    ],
   };
 }
 
@@ -233,4 +320,4 @@ function birthExportText({ birth, name }) {
   return `${head.join('\t')}\n${row.join('\t')}\n`;
 }
 
-module.exports = { ephemerisDocument, ephemerisCsv, panchangDocument, kpDocument, dashaDocument, compactLifetimeDocument, transitDocument, birthExportText, dms, speedText, MONTH_TA };
+module.exports = { ephemerisDocument, ephemerisCsv, panchangDocument, lagnaRisingTable, PANCHANG_COLUMNS, kpDocument, dashaDocument, compactLifetimeDocument, transitDocument, birthExportText, dms, speedText, MONTH_TA };

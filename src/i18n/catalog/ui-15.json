@@ -106,5 +106,10 @@
  "மீட்டெடுக்க முடியவில்லை: {0}": "Could not restore: {0}",
  "⟳ புதுப்பி": "⟳ Refresh",
  "⬇ நூலகத்தைக் கோப்பாகச் சேமி": "⬇ Save library to a file",
- "⬆ கோப்பிலிருந்து மீட்டெடு": "⬆ Restore from a file"
+ "⬆ கோப்பிலிருந்து மீட்டெடு": "⬆ Restore from a file",
+ "பஞ்சாங்க விருப்பங்கள்": "Panchang options",
+ "அச்சிடும் பஞ்சாங்கத்தின் நெடுவரிசைகள்": "Columns of the printed panchang",
+ "நேரம் வினாடி வரை": "Show seconds",
+ "இந்திய நாட்காட்டி நெடுவரிசை": "Indian calendar column",
+ "லக்ன உதய அட்டவணை": "Lagna rising table"
 }

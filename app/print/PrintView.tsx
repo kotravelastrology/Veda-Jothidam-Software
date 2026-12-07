@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
-import { useSettings, toDashaOptions, type AstrologerDetails } from '@/src/ui/SettingsPanel';
+import { useSettings, toDashaOptions, toPanchangOptions, type AstrologerDetails } from '@/src/ui/SettingsPanel';
 import { buildPrintDocument, bookSectionList, type PrintKind } from './actions';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
 
@@ -99,6 +99,7 @@ export default function PrintView() {
         kind, local, year: parseInt(year, 10), month: parseInt(month, 10), levels: parseInt(levels, 10), fromYear: parseInt(fromYear, 10), toYear: parseInt(toYear, 10), on: { year: y, month: m, day: d },
         sections: selected,
         dashaOptions: toDashaOptions(settings),
+        panchangOptions: toPanchangOptions(settings),
       });
       if (r.kind === 'document') setDoc(r.doc); else setText(r);
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); } finally { setLoading(false); }
