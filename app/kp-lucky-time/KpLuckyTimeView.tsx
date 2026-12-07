@@ -7,6 +7,7 @@ import { citeTa } from '@/src/sources/citeTa';
 import { RASI_TA as SIGN_TA } from '@/src/sources/tamilNames';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
 import { useHerePlace } from '@/src/ui/useHerePlace';
+import { useSettings, toDashaOptions } from '@/src/ui/SettingsPanel';
 
 /**
  * KP lucky timings (Reader V, K.S. Krishnamurti, printed pp.219-234): for a matter the book names the houses to take (and sometimes to avoid); the planets that signify them
@@ -39,6 +40,7 @@ export default function KpLuckyTimeView() {
   const [periodYears, setPeriodYears] = useState('5');
   const [here, setHere] = useState({ use: false, latitude: '13.0827', longitude: '80.2707', offset: '330' });
   // "another place" is filled in with the astrologer's place (Edit > Astrologer's location)
+  const { settings } = useSettings();
   useHerePlace((h) => setHere((x) => (x.latitude === '13.0827' && x.longitude === '80.2707'
     ? { ...x, latitude: String(h.latitude), longitude: String(h.longitude), offset: String(h.offset) } : x)));
   const [onlyBoth, setOnlyBoth] = useState(true);
@@ -56,7 +58,7 @@ export default function KpLuckyTimeView() {
       const [year, month, day] = date.split('-').map(Number);
       setResult(await computeKpLuckyTime({
         ...(party.kind === 'profile' ? { profile: { profileId: party.profileId, revision: party.revision } } : { form: party.input }),
-        topicId, on: { year, month, day }, periodDays: Math.round(parseFloat(periodYears) * 365.25),
+        dashaOptions: toDashaOptions(settings), topicId, on: { year, month, day }, periodDays: Math.round(parseFloat(periodYears) * 365.25),
         ...(here.use ? { place: { latitude: parseFloat(here.latitude), longitude: parseFloat(here.longitude), utcOffsetMinutes: parseInt(here.offset, 10) } } : {}),
       }));
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); setResult(null); } finally { setLoading(false); }

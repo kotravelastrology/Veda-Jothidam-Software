@@ -17,6 +17,7 @@ const { createChartContext } = require('../../src/contracts/chartContext');
 const { calculateParashariChart } = require('../../src/chart/parashariChart');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { buildVimshottariDasha } = require('../../src/dasha/vimshottariDasha');
+const { vimshottariOptions } = require('../../src/dasha/vimshottariOptions');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { chainAtJulianDay } = require('../../src/dasha/timeline');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -33,6 +34,8 @@ export interface KpTransitRequest {
   /** where the ascendant is taken; the birth place when absent (the book: not always the birth place) */
   place?: { latitude: number; longitude: number; utcOffsetMinutes: number; placeName?: string };
   days?: number;
+  /** the settings' Dasha Year and Dasha Balance Method; omitted = 365.25 days, by degree */
+  dashaOptions?: { yearDays: number; balance: 'degree' | 'time' };
 }
 
 const BODIES_FOR_WINDOWS = ['Sun', 'Moon'];
@@ -62,7 +65,7 @@ export async function computeKpTransit(req: KpTransitRequest) {
   const kp = calculateKpSystem(birth);
   const ctx = createChartContext({ ...birth, calendarMode: 'tirukanita' });
   const chart = calculateParashariChart(ctx);
-  const vim = buildVimshottariDasha(chart.julianDay, chart.grahas.Moon.longitude, ctx.input.utcOffsetMinutes, { depth: 3 });
+  const vim = buildVimshottariDasha(chart.julianDay, chart.grahas.Moon.longitude, ctx.input.utcOffsetMinutes, vimshottariOptions(3, req.dashaOptions, chart.ayanamsha));
   const chain = chainAtJulianDay(vim, jd).slice(0, 3).map((c: any) => c.lord);
   if (chain.length < 3) throw new Error('இந்த தேதியில் விம்சோத்தரி தசை கிடைக்கவில்லை (ஆயுட்காலத்துக்கு வெளியே).');
 

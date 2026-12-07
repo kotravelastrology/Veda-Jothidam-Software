@@ -6,6 +6,7 @@ import { computePlanetHouse } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
 import { DashaEffectCard } from '@/app/components/DashaEffectCard';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { useSettings, toDashaOptions } from '@/src/ui/SettingsPanel';
 
 /**
  * Each planet in its house from the lagna, as the classical books describe it. One block per book, never merged;
@@ -14,6 +15,7 @@ import { PageEyebrow } from '@/src/ui/PageEyebrow';
  */
 
 export default function PlanetHouseView() {
+  const { settings } = useSettings();
   const [party, setParty] = useState<Party | null>(null);
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
@@ -23,12 +25,12 @@ export default function PlanetHouseView() {
     if (!party) { setResult(null); return; }
     let cancelled = false;
     setLoading(true); setError(null);
-    computePlanetHouse(party.kind === 'profile' ? { profile: { profileId: party.profileId, revision: party.revision } } : { form: party.input })
+    computePlanetHouse({ ...(party.kind === 'profile' ? { profile: { profileId: party.profileId, revision: party.revision } } : { form: party.input }), dashaOptions: toDashaOptions(settings) })
       .then((r) => { if (!cancelled) setResult(r); })
       .catch((e) => { if (!cancelled) { setError(e instanceof Error ? e.message : String(e)); setResult(null); } })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [party]);
+  }, [party, settings.dashaYearDays, settings.dashaBalance]);
 
   return (
     <div className="min-h-screen p-6 max-w-4xl mx-auto">

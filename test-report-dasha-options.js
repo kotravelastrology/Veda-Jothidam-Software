@@ -21,3 +21,18 @@ const byTime = buildReportData(birth, { yearDays: 365.25, balance: 'time' });
 assert.equal(byTime.dasha.startingLord, base.dasha.startingLord);
 assert.notEqual(byTime.dasha.dashas[0].endLocal, base.dasha.dashas[0].endLocal, 'balance by time gives another first period');
 console.log('report dasha options: ok');
+
+// The shared option builder, and the pages that use it.
+const { vimshottariOptions } = require('./src/dasha/vimshottariOptions');
+const { buildVimshottariDasha } = require('./src/dasha/vimshottariDasha');
+assert.deepEqual(vimshottariOptions(3, null, 'Lahiri'), { depth: 3 }, 'no settings = the engine defaults');
+const o = vimshottariOptions(2, { yearDays: 360, balance: 'time' }, 'Lahiri');
+assert.equal(o.yearDays, 360);
+assert.equal(typeof o.moonLongitudeAt, 'function');
+const t = buildVimshottariDasha(base.chart.julianDay, base.chart.grahas.Moon.longitude, 330, vimshottariOptions(2, { yearDays: 360, balance: 'degree' }, 'Lahiri'));
+assert.equal(t.dashas[t.dashas.length - 1].endJulianDay, y360.dasha.dashas[y360.dasha.dashas.length - 1].endJulianDay);
+const fs = require('node:fs');
+for (const f of ['kp-lucky-time', 'kp-transit', 'planet-house']) {
+  assert.match(fs.readFileSync(`app/${f}/actions.ts`, 'utf8'), /vimshottariOptions\(\d, req\.dashaOptions/, `${f} action uses the settings`);
+}
+console.log('vimshottari option builder: ok');

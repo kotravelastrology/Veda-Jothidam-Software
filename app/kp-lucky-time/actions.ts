@@ -15,6 +15,7 @@ const { createChartContext } = require('../../src/contracts/chartContext');
 const { calculateParashariChart } = require('../../src/chart/parashariChart');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { buildVimshottariDasha } = require('../../src/dasha/vimshottariDasha');
+const { vimshottariOptions } = require('../../src/dasha/vimshottariOptions');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { describeMatchParty } = require('../../src/report/matchParties');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -32,6 +33,8 @@ export interface KpLuckyTimeRequest {
   place?: { latitude: number; longitude: number; utcOffsetMinutes: number };
   /** span of dasa-bhukti-anthra periods, in days */
   periodDays?: number;
+  /** the settings' Dasha Year and Dasha Balance Method; omitted = 365.25 days, by degree */
+  dashaOptions?: { yearDays: number; balance: 'degree' | 'time' };
 }
 
 export async function loadKpLuckyTopics() {
@@ -63,7 +66,7 @@ export async function computeKpLuckyTime(req: KpLuckyTimeRequest) {
   const kp = calculateKpSystem(birth);
   const ctx = createChartContext({ ...birth, calendarMode: 'tirukanita' });
   const chart = calculateParashariChart(ctx);
-  const vim = buildVimshottariDasha(chart.julianDay, chart.grahas.Moon.longitude, ctx.input.utcOffsetMinutes, { depth: 3 });
+  const vim = buildVimshottariDasha(chart.julianDay, chart.grahas.Moon.longitude, ctx.input.utcOffsetMinutes, vimshottariOptions(3, req.dashaOptions, chart.ayanamsha));
   const r = L.luckyTime(kp, vim, { topicId: req.topicId, fromJd, days, ascHours: 24, latitude: place.latitude, longitude: place.longitude });
 
   const off = place.utcOffsetMinutes || 0;

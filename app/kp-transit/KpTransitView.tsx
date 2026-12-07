@@ -7,6 +7,7 @@ import { citeTa } from '@/src/sources/citeTa';
 import { RASI_TA as SIGN_TA } from '@/src/sources/tamilNames';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
 import { useHerePlace } from '@/src/ui/useHerePlace';
+import { useSettings, toDashaOptions } from '@/src/ui/SettingsPanel';
 
 /**
  * KP transit (Reader V, K.S. Krishnamurti): the stars with the houses their lords signify in this chart; the reading of the transiting planets (the star lord's houses are the matter,
@@ -44,6 +45,7 @@ export default function KpTransitView() {
   const [days, setDays] = useState('30');
   const [here, setHere] = useState({ use: false, latitude: '13.0827', longitude: '80.2707', offset: '330' });
   // "another place" is filled in with the astrologer's place (Edit > Astrologer's location)
+  const { settings } = useSettings();
   useHerePlace((h) => setHere((x) => (x.latitude === '13.0827' && x.longitude === '80.2707'
     ? { ...x, latitude: String(h.latitude), longitude: String(h.longitude), offset: String(h.offset) } : x)));
   const [result, setResult] = useState<any>(null);
@@ -58,7 +60,7 @@ export default function KpTransitView() {
       const [hour, minute] = on.time.split(':').map(Number);
       setResult(await computeKpTransit({
         ...(party.kind === 'profile' ? { profile: { profileId: party.profileId, revision: party.revision } } : { form: party.input }),
-        on: { year, month, day, hour, minute }, days: parseInt(days, 10),
+        dashaOptions: toDashaOptions(settings), on: { year, month, day, hour, minute }, days: parseInt(days, 10),
         ...(here.use ? { place: { latitude: parseFloat(here.latitude), longitude: parseFloat(here.longitude), utcOffsetMinutes: parseInt(here.offset, 10) } } : {}),
       }));
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); setResult(null); } finally { setLoading(false); }

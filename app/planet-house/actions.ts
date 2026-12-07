@@ -20,6 +20,7 @@ const JR = require('../../src/report/janmaRasi');
 const LR = require('../../src/report/lagnaRasi');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { buildVimshottariDasha } = require('../../src/dasha/vimshottariDasha');
+const { vimshottariOptions } = require('../../src/dasha/vimshottariOptions');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { NAKSHATRA_TA } = require('../../src/report/babyNames');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -34,6 +35,8 @@ const PLANET_TA: Record<string, string> = { Sun: 'சூரியன்', Moon: 
 export interface PlanetHouseRequest {
   profile?: { profileId: string; revision?: number };
   form?: BirthFormInput;
+  /** the settings' Dasha Year and Dasha Balance Method; omitted = 365.25 days, by degree */
+  dashaOptions?: { yearDays: number; balance: 'degree' | 'time' };
 }
 
 /** Each planet's house from the lagna and what each book says of it. A saved profile is read with its stored settings. */
@@ -62,7 +65,7 @@ export async function computePlanetHouse(req: PlanetHouseRequest) {
   const degrees = Object.fromEntries(Object.keys(PLANET_TA).map((p) => [p, chart.grahas[p].longitude % 30]));
   const elongation = (((chart.grahas.Moon.longitude - chart.grahas.Sun.longitude) % 360) + 360) % 360;
   const dashaChart = { lagnaSign, signs, degrees, moonWaning: elongation >= 180 };
-  const vim = buildVimshottariDasha(chart.julianDay, chart.grahas.Moon.longitude, input.utcOffsetMinutes ?? 0, { depth: 1 });
+  const vim = buildVimshottariDasha(chart.julianDay, chart.grahas.Moon.longitude, input.utcOffsetMinutes ?? 0, vimshottariOptions(1, req.dashaOptions, chart.ayanamsha));
   const nowJd = Date.now() / 86400000 + 2440587.5;
   const currentDasha = vim.dashas.find((d: any) => d.startJulianDay <= nowJd && nowJd < d.endJulianDay)?.lord ?? null;
   const rows = PH.planetHouseReadings({ lagnaSign, signs }).map((r: any) => ({ ...r, planetTa: PLANET_TA[r.planet], signTa: SIGN_TA[r.sign] }));
