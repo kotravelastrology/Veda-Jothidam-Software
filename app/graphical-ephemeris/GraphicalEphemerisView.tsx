@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { computeGraphicalEphemeris } from './actions';
 import { RASI_TA as SIGN_TA } from '@/src/sources/tamilNames';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
@@ -11,19 +12,20 @@ import { PageEyebrow } from '@/src/ui/PageEyebrow';
  * at the bottom when a planet crosses 0 degrees Aries; the line is broken there, not joined across.
  */
 
-const PLANETS = ['Sun', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'];
-const PLANET_TA: Record<string, string> = { Sun: 'சூரியன்', Mars: 'செவ்வாய்', Mercury: 'புதன்', Jupiter: 'குரு', Venus: 'சுக்கிரன்', Saturn: 'சனி', Rahu: 'ராகு', Ketu: 'கேது' };
+const PLANETS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'];
+const PLANET_TA: Record<string, string> = { Sun: 'சூரியன்', Moon: 'சந்திரன்', Mars: 'செவ்வாய்', Mercury: 'புதன்', Jupiter: 'குரு', Venus: 'சுக்கிரன்', Saturn: 'சனி', Rahu: 'ராகு', Ketu: 'கேது' };
 /** Eight hues told apart in both themes by hue and by the dash pattern. */
 const STYLE: Record<string, { color: string; dash?: string }> = {
-  Sun: { color: '#d97706' }, Mars: { color: '#dc2626' }, Mercury: { color: '#16a34a' }, Jupiter: { color: '#ca8a04', dash: '6 3' },
+  Sun: { color: '#d97706' }, Moon: { color: '#64748b', dash: '1 2' }, Mars: { color: '#dc2626' }, Mercury: { color: '#16a34a' }, Jupiter: { color: '#ca8a04', dash: '6 3' },
   Venus: { color: '#db2777' }, Saturn: { color: '#2563eb' }, Rahu: { color: '#7c3aed', dash: '2 3' }, Ketu: { color: '#0891b2', dash: '2 3' },
 };
 const KIND_TA: Record<string, string> = { RETROGRADE: 'வக்ரம் தொடக்கம்', DIRECT: 'வக்ர நிவர்த்தி' };
 
 export default function GraphicalEphemerisView() {
   const now = new Date();
-  const [form, setForm] = useState({ year: String(now.getFullYear()), month: '1', years: '1', ayanamsha: 'Lahiri', nodeType: 'mean', offset: '330' });
-  const [planets, setPlanets] = useState<string[]>(['Sun', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn']);
+  const threeMonths = useSearchParams().get('span') === '3m'; // the Charts menu's "3 month overview"
+  const [form, setForm] = useState({ year: String(now.getFullYear()), month: String(now.getMonth() + 1), years: threeMonths ? '3m' : '1', ayanamsha: 'Lahiri', nodeType: 'mean', offset: '330' });
+  const [planets, setPlanets] = useState<string[]>(threeMonths ? ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'] : ['Sun', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn']);
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -32,7 +34,7 @@ export default function GraphicalEphemerisView() {
     setLoading(true); setError(null);
     try {
       setData(await computeGraphicalEphemeris({
-        year: parseInt(form.year, 10), month: parseInt(form.month, 10), years: parseInt(form.years, 10), planets,
+        year: parseInt(form.year, 10), month: parseInt(form.month, 10), years: form.years === '3m' ? 1 : parseInt(form.years, 10), threeMonths: form.years === '3m', planets: form.years === '3m' ? planets : planets.filter((p) => p !== 'Moon'),
         ayanamsha: form.ayanamsha, nodeType: form.nodeType as 'mean' | 'true', utcOffsetMinutes: parseInt(form.offset, 10),
       }));
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); } finally { setLoading(false); }
@@ -46,7 +48,7 @@ export default function GraphicalEphemerisView() {
         <PageEyebrow fallback="Graphical ephemeris" />
         <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">வரைபட எபிமெரிஸ்</h1>
         <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          கிரகங்களின் நிரயன நீள்கோடு காலத்தோடு எப்படி நகர்கிறது என்பதை வரைபடமாகக் காட்டுகிறது; ராசி மாற்றங்களும் வக்ரம், வக்ர நிவர்த்தி நாட்களும் கீழே பட்டியலாக.
+          கிரகங்களின் நிரயன நீள்கோடு காலத்தோடு எப்படி நகர்கிறது என்பதை வரைபடமாகக் காட்டுகிறது ("3 மாதம்" தேர்ந்தால் சந்திரனும், கால் நாள் இடைவெளியில்); ராசி மாற்றங்களும் வக்ரம், வக்ர நிவர்த்தி நாட்களும் கீழே பட்டியலாக.
           இது வானியல் கணக்கு (Swiss Ephemeris) — எந்த நூலின் விதியும் இல்லை; அயனாம்சமும் ராகு-கேது வகையும் நீங்கள் தேர்வது.
         </p>
       </header>
@@ -55,13 +57,13 @@ export default function GraphicalEphemerisView() {
         <div className="flex flex-wrap gap-3 items-end">
           <label className="text-xs text-ink-soft">தொடக்க ஆண்டு<br /><input className={`${field} w-24`} value={form.year} onChange={set('year')} /></label>
           <label className="text-xs text-ink-soft">மாதம்<br /><select className={field} value={form.month} onChange={set('month')}>{Array.from({ length: 12 }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select></label>
-          <label className="text-xs text-ink-soft">காலம்<br /><select className={field} value={form.years} onChange={set('years')}>{[1, 2, 5, 10].map((y) => <option key={y} value={y}>{y} ஆண்டு</option>)}</select></label>
+          <label className="text-xs text-ink-soft">காலம்<br /><select className={field} value={form.years} onChange={(e) => { set('years')(e); if (e.target.value === '3m' && !planets.includes('Moon')) setPlanets([...planets, 'Moon']); }}>{[1, 2, 5, 10].map((y) => <option key={y} value={y}>{y} ஆண்டு</option>)}<option value="3m">3 மாதம் (சந்திரனுடன்)</option></select></label>
           <label className="text-xs text-ink-soft">அயனாம்சம்<br /><select className={field} value={form.ayanamsha} onChange={set('ayanamsha')}>{['Lahiri', 'Raman', 'Krishnamurti'].map((a) => <option key={a}>{a}</option>)}</select></label>
           <label className="text-xs text-ink-soft">ராகு-கேது<br /><select className={field} value={form.nodeType} onChange={set('nodeType')}><option value="mean">சராசரி</option><option value="true">உண்மை</option></select></label>
           <label className="text-xs text-ink-soft">நேர மண்டலம் (நிமிடம்)<br /><input className={`${field} w-20`} value={form.offset} onChange={set('offset')} /></label>
         </div>
         <div className="flex flex-wrap gap-3 mt-3">
-          {PLANETS.map((p) => (
+          {PLANETS.filter((p) => p !== 'Moon' || form.years === '3m').map((p) => (
             <label key={p} className="flex items-center gap-1 text-xs">
               <input type="checkbox" checked={planets.includes(p)} onChange={(e) => setPlanets(e.target.checked ? [...planets, p] : planets.filter((x) => x !== p))} />
               <span style={{ color: STYLE[p].color }}>■</span> {PLANET_TA[p]}

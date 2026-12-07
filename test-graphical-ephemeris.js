@@ -35,5 +35,32 @@ for (const e of year.events.filter((x) => x.kind === 'INGRESS').slice(0, 10)) {
   const off = Math.abs(((lon + 15) % 30) - 15);
   assert.ok(off < 0.001, `${e.planet} ${off}`);
 }
-assert.throws(() => G.graphicalEphemeris({ startJd: jd0, days: 5, planets: ['Moon'] }), /Unsupported planet/);
+// the Moon needs a fine step: a daily sample is refused, a quarter-day sample is accepted
+assert.throws(() => G.graphicalEphemeris({ startJd: jd0, days: 5, planets: ['Moon'] }), /Moon needs a sample step/);
+assert.throws(() => G.graphicalEphemeris({ startJd: jd0, days: 5, planets: ['Pluto'] }), /Unsupported planet/);
+assert.throws(() => G.graphicalEphemeris({ startJd: jd0, days: 5, stepDays: 0, planets: ['Sun'] }), /stepDays/);
+
+// the 3-month overview: 92 days, quarter-day samples, Moon included
+{
+  const days = 92;
+  const q = G.graphicalEphemeris({ startJd: jd0, days, stepDays: 0.25, planets: ['Sun', 'Moon', 'Saturn'], ayanamsha: 'Lahiri' });
+  assert.strictEqual(q.series.Moon.length, days * 4 + 1);
+  assert.ok(Math.abs(q.series.Moon[4][0] - q.series.Moon[0][0] - 1) < 1e-9, 'four samples are one day');
+  // the Moon goes round the zodiac about three times in 92 days (27.3-day sidereal month): 3 or 4 crossings of 0 Aries
+  const wraps = q.series.Moon.filter((p, i) => i && Math.abs(p[1] - q.series.Moon[i - 1][1]) > 180).length;
+  assert.ok(wraps >= 3 && wraps <= 4, `moon wraps ${wraps}`);
+  // about 13 sign changes per sidereal month (12 signs, 2.3 days each): 3.4 months give 39-41 ingresses, never backward, never a station
+  const mi = q.events.filter((e) => e.planet === 'Moon');
+  assert.ok(mi.length >= 38 && mi.length <= 42, `moon ingresses ${mi.length}`);
+  assert.ok(mi.every((e) => e.kind === 'INGRESS' && !e.backward));
+  // each lies on a sign line, to a hundredth of a degree
+  for (const e of mi.slice(0, 8)) {
+    const lon = G.longitudeAt(e.jd, 'Moon', 'Lahiri', 'mean');
+    assert.ok(Math.abs(((lon + 15) % 30) - 15) < 0.01, `moon ingress off the line ${lon}`);
+  }
+  // the Sun and Saturn are unchanged by the finer step: the same ingresses as with daily samples
+  const d = G.graphicalEphemeris({ startJd: jd0, days, planets: ['Sun', 'Saturn'], ayanamsha: 'Lahiri' });
+  const key = (r) => r.events.filter((e) => e.planet !== 'Moon').map((e) => `${e.planet}${e.kind}${e.jd.toFixed(3)}`).join();
+  assert.strictEqual(key(q), key(d));
+}
 console.log('test-graphical-ephemeris ok');

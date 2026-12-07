@@ -323,7 +323,6 @@
  "கோசார வேதை (Gochara Vedha) — Kotravel Vedic Astrology": "Gochara Vedha — Kotravel Vedic Astrology",
  "வக்ரம் தொடக்கம்": "Retrograde begins",
  "வக்ர நிவர்த்தி": "Retrograde ends",
- "கிரகங்களின் நிரயன நீள்கோடு காலத்தோடு எப்படி நகர்கிறது என்பதை வரைபடமாகக் காட்டுகிறது; ராசி மாற்றங்களும் வக்ரம், வக்ர நிவர்த்தி நாட்களும் கீழே பட்டியலாக. இது வானியல் கணக்கு (Swiss Ephemeris) — எந்த நூலின் விதியும் இல்லை; அயனாம்சமும் ராகு-கேது வகையும் நீங்கள் தேர்வது.": "Shows as a graph how the planets' nirayana longitudes move with time; the sign changes and the days of retrogression and its end are listed below. This is astronomical calculation (Swiss Ephemeris) — no book's rule; the ayanamsha and the Rahu-Ketu type are your choice.",
  "தொடக்க ஆண்டு": "Start year",
  "ராகு-கேது": "Rahu-Ketu",
  "சராசரி": "Mean",
@@ -358,5 +357,7 @@
  "பாப சேர்க்கை": "Malefic conjunction",
  "உடல் உறுப்புகள் (அத்.4 பா.4-4½, ப.27; முதல் பாவ அத்தியாயம் பா.12-15, ப.94-96)": "Body parts (ch.4 v.4-4½, p.27; first-house chapter v.12-15, p.94-96)",
  "ஸ்தூலம்: லக்ன ராசி தலை, 2-ஆம் ராசி முகம் … என்று கால புருஷனின் உறுப்புகள். சூக்ஷ்மம்: லக்னத்தில் எழும் திரேக்காணத்தைப் பொறுத்து வீடுகள் உறுப்புகளைக் குறிக்கும்; எழுந்த பாதி (12-8 வீடுகள்) இடது, எழாத பாதி (2-6 வீடுகள்) வலது; லக்னமும் 7-ஆம் வீடும் இரு பாதிகளாகப் பிரிகின்றன. பாவம் உள்ள உறுப்பில் புண் அல்லது தழும்பு, சுபர் உள்ள உறுப்பில் மச்சம் போன்ற குறி (பா.15). சந்திரனையும் லக்னம் போல எடுக்கலாம் (பா.11), அதனால் இரண்டும் காட்டப்படுகின்றன. பெண்ணுக்கு விரைக்குப் பதில் சூற்பை, ஆண்குறிக்குப் பதில் மறைவிடம் (நூல் குறிப்பு).": "Sthula: the Lagna sign is the head, the 2nd sign the face … the limbs of Kala Purusha. Sookshma: by the drekkana rising in the Lagna, the houses denote body parts; the risen half (houses 12-8) is the left, the unrisen half (houses 2-6) the right; the Lagna and the 7th house are split in two halves. A malefic's limb has a sore or a scar, a benefic's limb a mark such as a mole (v.15). The Moon may be taken like the Lagna (v.11), so both are shown. For a woman, the ovary in place of the testicle and the private part in place of the penis (the book's note).",
- "லக்னத்திலிருந்து": "From the Lagna"
+ "லக்னத்திலிருந்து": "From the Lagna",
+ "கிரகங்களின் நிரயன நீள்கோடு காலத்தோடு எப்படி நகர்கிறது என்பதை வரைபடமாகக் காட்டுகிறது (\"3 மாதம்\" தேர்ந்தால் சந்திரனும், கால் நாள் இடைவெளியில்); ராசி மாற்றங்களும் வக்ரம், வக்ர நிவர்த்தி நாட்களும் கீழே பட்டியலாக. இது வானியல் கணக்கு (Swiss Ephemeris) — எந்த நூலின் விதியும் இல்லை; அயனாம்சமும் ராகு-கேது வகையும் நீங்கள் தேர்வது.": "Shows as a graph how the planets' nirayana longitudes move with time; the sign changes and the days of retrogression and its end are listed below. This is astronomical calculation (Swiss Ephemeris) — no book's rule; the ayanamsha and the Rahu-Ketu type are your choice. (Choose \"3 months\" to include the Moon, sampled every quarter of a day.)",
+ "3 மாதம் (சந்திரனுடன்)": "3 months (with the Moon)"
 }

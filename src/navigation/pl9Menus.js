@@ -123,7 +123,7 @@ const CHARTS_MENU = [
     // P.V.R. Narasimha Rao's definition (both month readings), year lord = hora lord; the four worked examples reproduce to the second
     key: 'chart-tithi-pravesh', label: 'Tithi Pravesh', status: 'have', target: { route: '/tithi-pravesha' },
   },
-  { key: 'chart-graphical-3m', label: 'Graphical ephemeris - 3 month overview', status: 'partial', target: { route: '/graphical-ephemeris' } },
+  { key: 'chart-graphical-3m', label: 'Graphical ephemeris - 3 month overview', status: 'have', target: { route: '/graphical-ephemeris?span=3m' } }, // three months from the start month, Moon included (quarter-day samples)
   { key: 'chart-yearly-transit', label: 'Yearly transit overview (South Indian)', status: 'have', target: { route: '/yearly-transit' } },
   { key: 'chart-sarvatobhadra', label: 'Sarvatobhadra Chakra', status: 'have', target: { route: '/report?section=sarvatobhadra' } },
   { key: 'chart-interpretations', label: 'Interpretations', status: 'partial', target: { items: INTERPRETATIONS } },

@@ -4,11 +4,14 @@
  * only conventions are the ayanamsha and the node model the caller chooses.
  *
  * Samples are daily. An ingress or a station is located inside its day by bisection on the ephemeris, to about a minute.
- * The Moon is not offered: at 13 degrees a day a daily sample cannot follow it.
+ * The Moon is offered only with a sample step of a quarter of a day or finer (the 3-month overview): at 13 degrees a day a daily sample
+ * cannot follow it. It has sign ingresses but no stations.
  */
 const { planetLongitude, nodeLongitude } = require('../ephemeris/siderealPositions');
 
 const PLANETS = ['Sun', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'];
+/** The Moon, drawn only over short spans with a fine step. */
+const MOON_MAX_STEP = 0.25;
 const norm = (x) => ((x % 360) + 360) % 360;
 /** signed shortest difference b - a in degrees */
 const delta = (a, b) => ((b - a + 540) % 360) - 180;
@@ -36,17 +39,22 @@ function bisect(f, a, b, steps = 22) {
 
 /**
  * @param startJd  Julian day (UT) of the first sample
- * @param days     number of days (samples = days + 1)
+ * @param days     number of days (samples = days / stepDays + 1)
+ * @param stepDays days between samples (default 1; the Moon needs 0.25 or less)
  * @returns { series: {planet: [[jd, longitude]]}, events: [{planet, kind: 'INGRESS'|'RETROGRADE'|'DIRECT', jd, longitude, sign, backward?}] }
  */
-function graphicalEphemeris({ startJd, days, planets = PLANETS, ayanamsha = 'Lahiri', nodeType = 'mean' }) {
+function graphicalEphemeris({ startJd, days, stepDays = 1, planets = PLANETS, ayanamsha = 'Lahiri', nodeType = 'mean' }) {
+  if (!(stepDays > 0)) throw new RangeError('stepDays must be positive');
+  const n = Math.round(days / stepDays);
   const series = {};
   const events = [];
   for (const planet of planets) {
-    if (!PLANETS.includes(planet)) throw new RangeError(`Unsupported planet: ${planet}`);
+    const isMoon = planet === 'Moon';
+    if (!PLANETS.includes(planet) && !isMoon) throw new RangeError(`Unsupported planet: ${planet}`);
+    if (isMoon && stepDays > MOON_MAX_STEP) throw new RangeError(`The Moon needs a sample step of ${MOON_MAX_STEP} day or less`);
     const pts = [];
-    for (let d = 0; d <= days; d += 1) {
-      const jd = startJd + d;
+    for (let d = 0; d <= n; d += 1) {
+      const jd = startJd + d * stepDays;
       pts.push([jd, longitudeAt(jd, planet, ayanamsha, nodeType)]);
     }
     series[planet] = pts;
@@ -63,7 +71,7 @@ function graphicalEphemeris({ startJd, days, planets = PLANETS, ayanamsha = 'Lah
         events.push({ planet, kind: 'INGRESS', jd, longitude: norm(boundary), sign: s1, backward: back });
       }
       // station: the speed changes sign inside this day
-      if (i >= 2 && planet !== 'Sun') {
+      if (i >= 2 && planet !== 'Sun' && !isMoon) {
         const spPrev = speedAt(j0, planet, ayanamsha, nodeType);
         const spNow = speedAt(j1, planet, ayanamsha, nodeType);
         if ((spPrev > 0) !== (spNow > 0) && planet !== 'Rahu' && planet !== 'Ketu') {
@@ -83,4 +91,4 @@ function jdToLocal(jd, utcOffsetMinutes = 0) {
   return new Date(ms).toISOString().replace('T', ' ').slice(0, 16);
 }
 
-module.exports = { graphicalEphemeris, jdToLocal, PLANETS, longitudeAt, speedAt };
+module.exports = { graphicalEphemeris, jdToLocal, PLANETS, MOON_MAX_STEP, longitudeAt, speedAt };
