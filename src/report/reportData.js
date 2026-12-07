@@ -1,7 +1,7 @@
 const { calculateChart } = require('../ephemeris/swissEphemeris');
 const { createBirthProfile } = require('../contracts/birthProfile');
 const { calculateParashariChart, rasiFromLongitude } = require('../chart/parashariChart');
-const { sunriseJulianDay, sunMoonLongitudes } = require('../ephemeris/siderealPositions');
+const { sunriseJulianDay, sunMoonLongitudes, planetLongitude } = require('../ephemeris/siderealPositions');
 const { julianDay: sweJulianDay } = require('@swisseph/node');
 const { buildVimshottariDasha } = require('../dasha/vimshottariDasha');
 const { calculateVargas } = require('../chart/vargaChart');
@@ -125,7 +125,11 @@ function currentTransitRasiPositions(latitude, longitude, ayanamsha = 'Lahiri') 
  * calculator that already owns it; a report can only show what those
  * calculators are honestly able to compute.
  */
-function buildReportData(birthInput) {
+/**
+ * @param {object} birthInput
+ * @param {{ yearDays: number, balance: 'degree'|'time' } | null} [dashaOptions] the settings' Dasha Year and Balance Method
+ */
+function buildReportData(birthInput, dashaOptions = null) {
   const profile = createBirthProfile(birthInput);
   const chart = calculateParashariChart(profile.chartContext);
 
@@ -142,7 +146,14 @@ function buildReportData(birthInput) {
     chart.julianDay,
     longitudes.Moon,
     profile.chartContext.input.utcOffsetMinutes,
-    { depth: 2 },
+    dashaOptions
+      ? {
+        depth: 2,
+        yearDays: dashaOptions.yearDays,
+        balance: dashaOptions.balance,
+        moonLongitudeAt: (jd) => planetLongitude(jd, 'Moon', profile.chartContext.ayanamsha),
+      }
+      : { depth: 2 },
   );
 
   const vargas = {

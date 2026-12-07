@@ -12,7 +12,7 @@ import { VedicChartBox } from '@/src/charts/kattam/VedicChartBox';
 import { fromParashariChart } from '@/src/charts/kattam/rasiNames';
 import { citeTa } from '@/src/sources/citeTa';
 import { getChartLibrary } from '@/src/portal/ChartLibraryManager';
-import { useSettings, toEngineOptions } from '@/src/ui/SettingsPanel';
+import { useSettings, toEngineOptions, toDashaOptions } from '@/src/ui/SettingsPanel';
 import { useWorkspace } from '@/src/workspace/workspaceContext';
 import { resolveOpenParty, writeStash } from '@/src/ui/chartParty';
 import { openChart } from '../library/actions';
@@ -2349,7 +2349,7 @@ export default function ReportBuilder() {
         ianaTimeZone: 'Asia/Kolkata',
         ...toEngineOptions(settings),
       };
-      const result = await computeReport(formInput);
+      const result = await computeReport(formInput, toDashaOptions(settings));
       setReport(result);
       // Bridge for the global menu bar (File > Save / Export, Edit > Notes / Events).
       // Preserve notes/events/libraryId when the same person's chart is recalculated.
