@@ -5,6 +5,7 @@ import { computeKpRuling, type KpRulingMode } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
 import { RASI_TA as SIGN_TA } from '@/src/sources/tamilNames';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { useHerePlace } from '@/src/ui/useHerePlace';
 
 /**
  * KP ruling planets (K.S. Krishnamurti, Reader VI printed pp.123-142): the ruling planets of the moment of judgment, the zodiac positions whose sign, star, sub (and sub-sub) lords
@@ -44,6 +45,9 @@ export default function KpRulingView() {
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // the moment of judgment is where the astrologer is (Edit > Astrologer's location); the birth fields keep their own place
+  useHerePlace((h) => setForm((f) => (f.latitude === '13.0827' && f.longitude === '80.2707'
+    ? { ...f, latitude: String(h.latitude), longitude: String(h.longitude), offset: String(h.offset) } : f)));
   const set = (k: string) => (e: any) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
   const mode = MODES.find((m) => m[0] === form.mode)!;
 

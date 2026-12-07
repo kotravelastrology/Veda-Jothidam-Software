@@ -41,4 +41,21 @@ assert.strictEqual(typeof row.shatabdikaApplies, 'boolean');
 const bare = eventListRow({ dashas: { vimshottari: [] } });
 assert.deepStrictEqual(bare, { vimshottari: [], yogini: [], ashtottari: [], chara: [], sthira: [], shatabdika: [], shatabdikaApplies: false, kalachakra: [], narayana: [], jaiminiSthira: [] });
 
+// PL9's "Today" row: the present instant on the astrologer's clock (Chennai +5:30; London in winter +0, the day before at 23:30 UTC)
+{
+  const { todayEventAt } = require('./src/report/eventList');
+  const now = Date.UTC(2026, 11, 5, 23, 30, 15);
+  const ch = todayEventAt({ name: 'Chennai', latitude: 13.08, longitude: 80.27 }, now, 330);
+  assert.deepStrictEqual([ch.year, ch.month, ch.day, ch.hour, ch.minute, ch.second], [2026, 12, 6, 5, 0, 15]);
+  assert.strictEqual(ch.name, 'இன்று');
+  assert.strictEqual(ch.utcOffsetMinutes, 330);
+  assert.strictEqual(ch.placeName, 'Chennai');
+  const ld = todayEventAt({ name: 'London', latitude: 51.5, longitude: -0.13 }, now, 0);
+  assert.deepStrictEqual([ld.day, ld.hour], [5, 23]);
+  // the same instant: the wall clocks differ by the offsets
+  const ms = (e) => Date.UTC(e.year, e.month - 1, e.day, e.hour, e.minute, e.second) - e.utcOffsetMinutes * 60000;
+  assert.strictEqual(ms(ch), now);
+  assert.strictEqual(ms(ld), now);
+}
+
 console.log('test-event-list: all assertions passed');

@@ -93,5 +93,18 @@
  "புதிய குழுவின் பெயர்": "New group name",
  "புதிய குழுவில் சேமி": "Save to new group",
  "குழு": "Group",
- "திறந்த ஜாதகம் இல்லை.": "No chart is open."
+ "திறந்த ஜாதகம் இல்லை.": "No chart is open.",
+ "\"இன்று\" வரிசை PL9-இல் உள்ளது போல: இப்போதைய நேரம், ஜோதிடரின் ஊரில் (அமைப்புகள்); இருபது நிகழ்வுகளில் சேராது, சேமிக்கப்படாது.": "The \"Today\" row, as in PL9: the present moment at the astrologer's place (Settings); not one of the twenty events, never saved.",
+ "இன்று": "Today",
+ "நூலகம் மீண்டும் படிக்கப்பட்டது.": "The library was read again.",
+ "{0} ஜாதகங்கள், {1} குழுக்கள் கோப்பாகச் சேமிக்கப்பட்டன.": "{0} charts and {1} groups were saved to a file.",
+ "இது JSON கோப்பு அல்ல.": "This is not a JSON file.",
+ "இது Kotravel நூலகக் காப்புக் கோப்பு அல்ல.": "This is not a Kotravel library backup file.",
+ "புதிய ஜாதகங்கள்: {0}. ஏற்கனவே உள்ளவை (மீண்டும் சேர்க்கப்படாது): {1}. குழுக்கள்: {2}. மீட்டெடுக்கவா?": "New charts: {0}. Already here (not added again): {1}. Groups: {2}. Restore?",
+ "{0} ஜாதகங்கள் சேர்க்கப்பட்டன, {1} புதிய குழுக்கள்{2}.": "{0} charts added, {1} new groups{2}.",
+ "; {0} பதிவுகள் முழுமையில்லாததால் விடப்பட்டன": "; {0} incomplete records were left out",
+ "மீட்டெடுக்க முடியவில்லை: {0}": "Could not restore: {0}",
+ "⟳ புதுப்பி": "⟳ Refresh",
+ "⬇ நூலகத்தைக் கோப்பாகச் சேமி": "⬇ Save library to a file",
+ "⬆ கோப்பிலிருந்து மீட்டெடு": "⬆ Restore from a file"
 }

@@ -9,6 +9,7 @@ import { VedicChartBox } from '@/src/charts/kattam/VedicChartBox';
 import { computeTransitMoment, stepTransitMoment, type PartyRef } from './actions';
 import { RASI_TA as SIGN_TA, NAKSHATRA_TA as NAK_TA } from '@/src/sources/tamilNames';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { useHerePlace } from '@/src/ui/useHerePlace';
 
 /**
  * PL9's "Animated transits" (093 partner, 098, 099): the sky of a moment against the birth chart. The wheel has the birth chart inside and the
@@ -151,6 +152,9 @@ export default function AnimatedTransitsView() {
   useEffect(() => { if (partnerMode) setUsePartner(true); }, [partnerMode]);
   const [atMs, setAtMs] = useState<number>(() => Date.now());
   const [place, setPlace] = useState({ latitude: '13.0827', longitude: '80.2707', offset: '330', name: 'சென்னை' });
+  // the transit chart's houses are first cast where the astrologer is (Edit > Astrologer's location)
+  useHerePlace((h) => setPlace((p) => (p.latitude === '13.0827' && p.longitude === '80.2707'
+    ? { latitude: String(h.latitude), longitude: String(h.longitude), offset: String(h.offset), name: h.name } : p)));
   const [mode, setMode] = useState<'STOP' | 'REALTIME' | 'ANIMATE'>('STOP');
   const [animUnit, setAnimUnit] = useState('Day');
   const [speed, setSpeed] = useState(900);

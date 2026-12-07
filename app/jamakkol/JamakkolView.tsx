@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { computeJamakkol, type JamakkolQuery } from './actions';
 import { JamakkolChartBox } from '@/src/charts/kattam/JamakkolChartBox';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { useHerePlace } from '@/src/ui/useHerePlace';
 
 const POINT_TA: Record<string, string> = {
   Sun: 'சூரியன்', Moon: 'சந்திரன்', Mars: 'செவ்வாய்', Mercury: 'புதன்',
@@ -23,6 +24,12 @@ export default function JamakkolView() {
   });
   const [lat, setLat] = useState('13.0827');
   const [lng, setLng] = useState('80.2707');
+  const [offset, setOffset] = useState(330);
+  // the question is asked where the astrologer is (Edit > Astrologer's location), its clock in that place's zone
+  useHerePlace((h) => {
+    if (lat !== '13.0827' || lng !== '80.2707') return;
+    setLat(String(h.latitude)); setLng(String(h.longitude)); setOffset(h.offset);
+  });
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -36,7 +43,7 @@ export default function JamakkolView() {
       const [h, mi, s] = timePart.split(':').map(Number);
       const q: JamakkolQuery = {
         year: Y, month: Mo, day: D, hour: h, minute: mi, second: s || 0,
-        latitude: parseFloat(lat), longitude: parseFloat(lng), utcOffsetMinutes: 330,
+        latitude: parseFloat(lat), longitude: parseFloat(lng), utcOffsetMinutes: offset,
       };
       setResult(await computeJamakkol(q));
     } catch (e) {
@@ -57,7 +64,7 @@ export default function JamakkolView() {
         </p>
       </header>
 
-      <div className="bg-surface border border-line rounded-2xl p-5 mb-6 grid sm:grid-cols-3 gap-3 text-sm">
+      <div className="bg-surface border border-line rounded-2xl p-5 mb-6 grid sm:grid-cols-4 gap-3 text-sm">
         <label className="sm:col-span-1">
           <span className="block text-ink-soft mb-1">கேள்வி நேரம்</span>
           <input type="datetime-local" step={1} value={dt} onChange={(e) => setDt(e.target.value)}
@@ -71,8 +78,12 @@ export default function JamakkolView() {
           <span className="block text-ink-soft mb-1">தீர்க்கரேகை</span>
           <input value={lng} onChange={(e) => setLng(e.target.value)} className="w-full px-2 py-1 bg-ink-soft/10 border border-line rounded" />
         </label>
+        <label>
+          <span className="block text-ink-soft mb-1">நேர மண்டலம் (நிமிடம்)</span>
+          <input value={offset} onChange={(e) => setOffset(parseInt(e.target.value, 10) || 0)} className="w-full px-2 py-1 bg-ink-soft/10 border border-line rounded" />
+        </label>
         <button onClick={run} disabled={loading}
-          className="sm:col-span-3 px-4 py-2 bg-saffron text-ink rounded font-medium disabled:opacity-50">
+          className="sm:col-span-4px-4 py-2 bg-saffron text-ink rounded font-medium disabled:opacity-50">
           {loading ? 'கணக்கிடுகிறது…' : 'கணக்கிடு'}
         </button>
       </div>

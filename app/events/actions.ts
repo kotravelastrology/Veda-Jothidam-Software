@@ -1,6 +1,7 @@
 'use server';
 
 import type { BirthFormInput } from '../report/actions';
+import { utcOffsetMinutes } from '../../src/sources/places/timezone';
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { createChartContext } = require('../../src/contracts/chartContext');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -25,7 +26,12 @@ export interface EventsRequest {
   profile?: { profileId: string; revision?: number };
   form?: BirthFormInput;
   events: EventInput[];
+  /** PL9's first row "Today": the present moment at this place (the astrologer's), outside the twenty events and never saved. */
+  today?: { name: string; latitude: number; longitude: number; timeZone: string } | null;
 }
+
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const { todayEventAt } = require('../../src/report/eventList');
 
 /** Each event set against the birth chart (PL9 worksheets 116-123). At most twenty events. */
 export async function computeEvents(req: EventsRequest) {
@@ -46,14 +52,17 @@ export async function computeEvents(req: EventsRequest) {
   }
   const ctx = createChartContext({ ...input, calendarMode: 'tirukanita' });
   const chart = calculateParashariChart(ctx);
-  const events = req.events.slice(0, 20).map((e) => {
+  const one = (e: EventInput) => {
     const bad = [e.year, e.month, e.day, e.hour, e.minute, e.latitude, e.longitude, e.utcOffsetMinutes].some((x) => !Number.isFinite(x));
     if (bad) throw new Error(`நிகழ்வு "${e.name}": தேதி, நேரம், இடம் முழுமையாக இல்லை.`);
     const r = eventChart({ natal: { ctx, chart }, event: e });
     const { eventCtx, eventChart: ec, ...out } = r;
     return { ...out, name: e.name, placeName: e.placeName ?? '', raw: { chart: { lagna: { rasiIndex: ec.lagna.rasiIndex }, grahas: Object.fromEntries(Object.entries(ec.grahas).map(([k, g]: [string, any]) => [k, { rasiIndex: g.rasiIndex, degreeInSign: g.degreeInSign, house: g.house }])) } } };
-  });
-  return JSON.parse(JSON.stringify({ events, native: describeMatchParty(input, ctx, profile), natalLagnaSign: chart.lagna.rasiIndex, natalMoonSign: chart.grahas.Moon.rasiIndex }));
+  };
+  const events = req.events.slice(0, 20).map(one);
+  const now = Date.now();
+  const today = req.today ? one(todayEventAt(req.today, now, utcOffsetMinutes(req.today.timeZone, now))) : null;
+  return JSON.parse(JSON.stringify({ events, today, native: describeMatchParty(input, ctx, profile), natalLagnaSign: chart.lagna.rasiIndex, natalMoonSign: chart.grahas.Moon.rasiIndex }));
 }
 
 export interface IndianDateRequest {

@@ -11,6 +11,8 @@ import { computeEvents, indianToCivil, type EventInput } from './actions';
 import { saveEvent, listSavedEvents, updateSavedEvent, deleteSavedEvent } from '../library/actions';
 import { RASI_TA as SIGN_TA } from '@/src/sources/tamilNames';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { useSettings } from '@/src/ui/SettingsPanel';
+import { useHerePlace } from '@/src/ui/useHerePlace';
 
 /** An event on this page; `eventId` is present once it is saved against a profile. */
 type Ev = EventInput & { eventId?: string; description?: string };
@@ -44,12 +46,17 @@ export default function EventsView() {
   const [error, setError] = useState<string | null>(null);
   const [cal, setCal] = useState({ method: 'PURNIMANTA' as 'AMANTA' | 'PURNIMANTA', vs: String(new Date().getFullYear() + 57), month: '0', tithi: '1', adhika: false, vriddhi: false, ghati: '0', pala: '0', vipala: '0' });
   const [calNote, setCalNote] = useState<string | null>(null);
+  const { settings } = useSettings();
+  const home = settings.astrologerPlace; // PL9's "Today" row is the present moment where the astrologer is
+  // a new event starts where the astrologer is (Edit > Astrologer's location)
+  useHerePlace((h) => setForm((f) => (f.latitude === '13.0827' && f.longitude === '80.2707'
+    ? { ...f, place: h.name, latitude: String(h.latitude), longitude: String(h.longitude), offset: String(h.offset) } : f)));
 
   const run = async (list: Ev[], who: Party | null = party) => {
-    if (!who || list.length === 0) { setResult(null); return; }
+    if (!who) { setResult(null); return; }
     setLoading(true); setError(null);
     try {
-      setResult(await computeEvents({ ...(who.kind === 'profile' ? { profile: { profileId: who.profileId, revision: who.revision } } : { form: who.input }), events: list }));
+      setResult(await computeEvents({ ...(who.kind === 'profile' ? { profile: { profileId: who.profileId, revision: who.revision } } : { form: who.input }), events: list, today: home }));
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); setResult(null); } finally { setLoading(false); }
   };
   const choose = async (x: Party | null) => {
@@ -192,12 +199,13 @@ export default function EventsView() {
       {result && (() => {
         const { from, to } = slotRange(range, result.events.length);
         const shown = result.events.slice(from, to);
-        if (shown.length === 0) {
-          return <p className="text-sm text-ink-soft mb-4">இந்த வரம்பில் நிகழ்வு இல்லை{range === '11-20' ? ' — 11-ஆவது நிகழ்வு பத்தை நிரப்பிய பின் இங்கே வரும்.' : '.'}</p>;
-        }
         return (
           <>
-            <EventList events={shown} first={from} />
+            <EventList events={shown} first={from} today={result.today} />
+            {shown.length === 0 && (
+              <p className="text-sm text-ink-soft mb-4">இந்த வரம்பில் நிகழ்வு இல்லை{range === '11-20' ? ' — 11-ஆவது நிகழ்வு பத்தை நிரப்பிய பின் இங்கே வரும்.' : '.'}</p>
+            )}
+            {result.today && <EventCard ev={result.today} native={result.native} slot={0} />}
             {shown.map((ev: any, i: number) => <EventCard key={from + i} ev={ev} native={result.native} slot={from + i + 1} />)}
           </>
         );
@@ -212,7 +220,8 @@ const SYSTEMS: [string, string][] = [
 ];
 
 /** PL9's event list: a row per event, the dashas of every system running at that moment (five levels, main period first). */
-function EventList({ events, first }: { events: any[]; first: number }) {
+function EventList({ events, first, today }: { events: any[]; first: number; today?: any }) {
+  const rows: [any, number][] = [...(today ? [[today, 0] as [any, number]] : []), ...events.map((ev, i) => [ev, first + i + 1] as [any, number])];
   return (
     <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm overflow-x-auto">
       <h2 className="font-semibold text-ink mb-2">நிகழ்வுப் பட்டியல் — அந்த நேரத்தில் ஓடும் தசைகள்</h2>
@@ -224,13 +233,13 @@ function EventList({ events, first }: { events: any[]; first: number }) {
           </tr>
         </thead>
         <tbody>
-          {events.map((ev, i) => {
+          {rows.map(([ev, slot]) => {
             const row = eventListRow(ev);
             return (
-              <tr key={first + i} className="border-b border-line/40 align-top">
-                <td className="py-1.5 pr-2 text-ink-soft">{first + i + 1}</td>
+              <tr key={slot} className={`border-b border-line/40 align-top ${slot === 0 ? 'bg-saffron/5' : ''}`}>
+                <td className="py-1.5 pr-2 text-ink-soft">{slot > 0 ? slot : '•'}</td>
                 <td className="py-1.5 pr-3 whitespace-nowrap">
-                  <a href={`#event-${first + i + 1}`} className="font-semibold text-ink hover:text-saffron">{ev.name}</a>
+                  <a href={`#event-${slot}`} className="font-semibold text-ink hover:text-saffron">{ev.name}</a>
                   <span className="block text-ink-soft">{ev.event.year}-{pad(ev.event.month)}-{pad(ev.event.day)} {pad(ev.event.hour)}:{pad(ev.event.minute)}</span>
                 </td>
                 {SYSTEMS.map(([key, ta]) => {
@@ -251,6 +260,11 @@ function EventList({ events, first }: { events: any[]; first: number }) {
         கிரகங்கள் இரண்டு எழுத்துப் பெயரில் (Su, Mo, Ma, Me, Ju, Ve, Sa, Ra, Ke); சர, ஸ்திர, காலச்சக்கரம் ராசிகள் தமிழில். ஐந்து நிலைகள்: தசை-புக்தி-அந்தரம்-சூக்ஷ்மம்-பிராணம் (காலச்சக்கரம் நூலில் புக்தி வரை மட்டும்; சர, ஸ்திர தசைக்கு ஒரு நிலை).
         * = லக்னம் வர்கோத்தமம் அல்ல, சதாப்திகாவுக்கு நூல் வைக்கும் நிபந்தனை இல்லை. ஒவ்வொரு நிகழ்வின் முழு விவரம் கீழே.
       </p>
+      {today && (
+        <p className="text-[11px] text-ink-soft mt-1">
+          &quot;இன்று&quot; வரிசை PL9-இல் உள்ளது போல: இப்போதைய நேரம், ஜோதிடரின் ஊரில் (அமைப்புகள்); இருபது நிகழ்வுகளில் சேராது, சேமிக்கப்படாது.
+        </p>
+      )}
     </section>
   );
 }
@@ -298,7 +312,7 @@ function EventCard({ ev, native, slot }: { ev: any; native: any; slot: number })
   const g = ev.gochara;
   return (
     <section id={`event-${slot}`} className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm scroll-mt-4">
-      <h2 className="font-semibold text-ink"><span className="text-ink-soft tabular-nums">{slot}. </span>{ev.name} — {ev.event.year}-{pad(ev.event.month)}-{pad(ev.event.day)} {pad(ev.event.hour)}:{pad(ev.event.minute)} · {ev.placeName || '—'}</h2>
+      <h2 className="font-semibold text-ink">{slot > 0 && <span className="text-ink-soft tabular-nums">{slot}. </span>}{ev.name} — {ev.event.year}-{pad(ev.event.month)}-{pad(ev.event.day)} {pad(ev.event.hour)}:{pad(ev.event.minute)} · {ev.placeName || '—'}</h2>
       <p className="text-xs text-ink-soft mb-3">{native.name ?? '(பெயர் இல்லை)'} ஜாதகத்துடன் · {ev.event.ayanamsha} அயனாம்சம்{ev.event.description ? ` · ${ev.event.description}` : ''}</p>
 
       <div className="grid md:grid-cols-3 gap-4 mb-4">

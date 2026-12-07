@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { computeDailyMuhurta, type DayQuery } from './actions';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { useHerePlace } from '@/src/ui/useHerePlace';
 
 const POINT_TA: Record<string, string> = {
   Sun: 'சூரியன்', Moon: 'சந்திரன்', Mars: 'செவ்வாய்', Mercury: 'புதன்',
@@ -39,6 +40,11 @@ export default function NallaNeramView() {
   // any place outside India produced a full day of wrong clock times with
   // nothing on screen saying so. It is an input now, and it is displayed.
   const [offset, setOffset] = useState('330');
+  // the day's good times are first shown where the astrologer is (Edit > Astrologer's location)
+  useHerePlace((h) => {
+    if (lat !== '13.0827' || lng !== '80.2707') return;
+    setPlace(h.name); setLat(String(h.latitude)); setLng(String(h.longitude)); setOffset(String(h.offset));
+  });
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

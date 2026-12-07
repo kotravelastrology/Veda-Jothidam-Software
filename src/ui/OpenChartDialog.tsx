@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { getChartLibrary, SavedChart, type ChartCollection } from '../portal/ChartLibraryManager';
 import { readPrefs } from './screenPrefsStore';
 import { filterSavedCharts } from '../portal/chartSearch';
-import { chartsInGroup, groupCounts } from '../portal/chartGroups';
+import { chartsInGroup, groupCounts, libraryBackup, planLibraryRestore } from '../portal/chartGroups';
 import { useRememberParty, inputFromSaved } from './chartParty';
 
 interface OpenChartDialogProps {
@@ -21,6 +21,7 @@ export function OpenChartDialog({ isOpen, mode, onClose }: OpenChartDialogProps)
   const [groups, setGroups] = useState<ChartCollection[]>([]);
   const [groupId, setGroupId] = useState(''); // '' = every chart; otherwise one group (File > Save To)
   const [query, setQuery] = useState('');
+  const [note, setNote] = useState('');
 
   const refresh = useCallback(() => {
     const lib = getChartLibrary();
@@ -35,7 +36,7 @@ export function OpenChartDialog({ isOpen, mode, onClose }: OpenChartDialogProps)
   const counts: Record<string, number> = groupCounts(allCharts, groups);
 
   useEffect(() => {
-    if (isOpen) refresh();
+    if (isOpen) { refresh(); setNote(''); }
   }, [isOpen, refresh]);
 
   if (!isOpen) return null;
@@ -58,6 +59,47 @@ export function OpenChartDialog({ isOpen, mode, onClose }: OpenChartDialogProps)
     if (!group) return;
     getChartLibrary().removeFromCollection(group.id, id);
     refresh();
+  };
+
+  /** File Manager's Refresh: read the library again (another tab may have saved charts). */
+  const reloadLibrary = () => {
+    getChartLibrary().reload();
+    refresh();
+    setNote('நூலகம் மீண்டும் படிக்கப்பட்டது.');
+  };
+
+  /** The whole library (charts and groups) as one file, to keep or to move to another computer. */
+  const backupLibrary = () => {
+    const lib = getChartLibrary();
+    const data = libraryBackup(lib.getAllCharts(), lib.getAllCollections());
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `kotravel-library-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setNote(`${data.charts.length} ஜாதகங்கள், ${data.groups.length} குழுக்கள் கோப்பாகச் சேமிக்கப்பட்டன.`);
+  };
+
+  /** Restores a backup file: new charts are added, charts already here are not doubled, groups are matched by name. */
+  const restoreLibrary = async (file: File | undefined) => {
+    if (!file) return;
+    let data: unknown;
+    try { data = JSON.parse(await file.text()); } catch { setNote('இது JSON கோப்பு அல்ல.'); return; }
+    const lib = getChartLibrary();
+    const plan = planLibraryRestore(data, lib.getAllCharts(), lib.getAllCollections(), () => lib.newChartId());
+    if (!plan.ok) { setNote('இது Kotravel நூலகக் காப்புக் கோப்பு அல்ல.'); return; }
+    if (!confirm(`புதிய ஜாதகங்கள்: ${plan.add.length}. ஏற்கனவே உள்ளவை (மீண்டும் சேர்க்கப்படாது): ${plan.duplicates}. குழுக்கள்: ${plan.groups.length}. மீட்டெடுக்கவா?`)) return;
+    try {
+      const r = lib.restoreLibrary(plan);
+      refresh();
+      setNote(`${r.charts} ஜாதகங்கள் சேர்க்கப்பட்டன, ${r.groups} புதிய குழுக்கள்${plan.skipped ? `; ${plan.skipped} பதிவுகள் முழுமையில்லாததால் விடப்பட்டன` : ''}.`);
+    } catch (e) {
+      setNote(`மீட்டெடுக்க முடியவில்லை: ${e instanceof Error ? e.message : String(e)}`);
+    }
   };
 
   const deleteGroup = () => {
@@ -91,6 +133,17 @@ export function OpenChartDialog({ isOpen, mode, onClose }: OpenChartDialogProps)
               className="w-full mb-3 px-3 py-2 border border-line rounded bg-surface text-ink"
             />
           )}
+          {mode === 'all' && (
+            <div className="flex flex-wrap items-center gap-2 mb-3 text-xs">
+              <button type="button" onClick={reloadLibrary} className="px-2 py-1 rounded border border-line text-ink hover:border-saffron">⟳ புதுப்பி</button>
+              <button type="button" onClick={backupLibrary} disabled={allCharts.length === 0} className="px-2 py-1 rounded border border-line text-ink hover:border-saffron disabled:opacity-50">⬇ நூலகத்தைக் கோப்பாகச் சேமி</button>
+              <label className="px-2 py-1 rounded border border-line text-ink hover:border-saffron cursor-pointer">
+                ⬆ கோப்பிலிருந்து மீட்டெடு
+                <input type="file" accept="application/json,.json" className="sr-only" onChange={(e) => { restoreLibrary(e.target.files?.[0]); e.target.value = ''; }} />
+              </label>
+            </div>
+          )}
+          {note && <p className="text-xs text-ink mb-3" role="status">{note}</p>}
           {mode === 'all' && groups.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 mb-3 text-sm">
               <label htmlFor="open-group" className="text-ink-soft">குழு</label>

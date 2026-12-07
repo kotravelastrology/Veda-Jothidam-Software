@@ -5,6 +5,7 @@ import { computeKpHorary, loadKpHoraryTables } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
 import { RASI_TA as SIGN_TA } from '@/src/sources/tamilNames';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { useHerePlace } from '@/src/ui/useHerePlace';
 
 /**
  * KP horary (K.S. Krishnamurti, Reader VI): the number 1-249 fixes the ascendant (the start of its sub); the other cusps are those of the moment that ascendant rises at the
@@ -43,6 +44,9 @@ export default function KpHoraryView() {
   const [showTable, setShowTable] = useState(false);
 
   useEffect(() => { loadKpHoraryTables().then(setTables).catch(() => undefined); }, []);
+  // the question is judged where the astrologer is (Edit > Astrologer's location), unless another place is typed
+  useHerePlace((h) => setForm((f) => (f.latitude === '13.0827' && f.longitude === '80.2707'
+    ? { ...f, place: h.name, latitude: String(h.latitude), longitude: String(h.longitude), offset: String(h.offset) } : f)));
   const set = (k: string) => (e: any) => setForm({ ...form, [k]: e.target.value });
   const sub = tables && form.number ? tables.subs[parseInt(form.number, 10) - 1] : null;
 

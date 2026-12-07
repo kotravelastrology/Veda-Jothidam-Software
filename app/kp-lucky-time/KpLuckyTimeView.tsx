@@ -6,6 +6,7 @@ import { computeKpLuckyTime, loadKpLuckyTopics } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
 import { RASI_TA as SIGN_TA } from '@/src/sources/tamilNames';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { useHerePlace } from '@/src/ui/useHerePlace';
 
 /**
  * KP lucky timings (Reader V, K.S. Krishnamurti, printed pp.219-234): for a matter the book names the houses to take (and sometimes to avoid); the planets that signify them
@@ -37,6 +38,9 @@ export default function KpLuckyTimeView() {
   const [date, setDate] = useState(today());
   const [periodYears, setPeriodYears] = useState('5');
   const [here, setHere] = useState({ use: false, latitude: '13.0827', longitude: '80.2707', offset: '330' });
+  // "another place" is filled in with the astrologer's place (Edit > Astrologer's location)
+  useHerePlace((h) => setHere((x) => (x.latitude === '13.0827' && x.longitude === '80.2707'
+    ? { ...x, latitude: String(h.latitude), longitude: String(h.longitude), offset: String(h.offset) } : x)));
   const [onlyBoth, setOnlyBoth] = useState(true);
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);

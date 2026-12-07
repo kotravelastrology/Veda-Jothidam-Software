@@ -52,4 +52,40 @@ assert.ok(bar.includes("case 'saveto':") && bar.includes('<SaveToDialog'));
 const save = fs.readFileSync('./src/ui/saveCurrentChart.ts', 'utf8');
 assert.match(save, /already \?\? saveCurrentChart\(/);
 
+// File Manager: the library to a file and back
+{
+  const A = { id: 'a1', name: 'Ravi', birthData: { name: 'Ravi', dateOfBirth: '1990-10-05', timeOfBirth: '04:30', place: 'Chennai', latitude: 13.08, longitude: 80.27, utcOffset: 5.5 } };
+  const B = { id: 'b1', name: 'Uma', birthData: { name: 'Uma', dateOfBirth: '1985-03-12', timeOfBirth: '18:05', place: 'Madurai', latitude: 9.93, longitude: 78.12, utcOffset: 5.5 } };
+  const backup = G.libraryBackup([A, B], [{ id: 'x', name: 'Family', chartIds: ['a1', 'b1'], isPublic: false }], new Date('2026-12-06T10:00:00Z'));
+  assert.strictEqual(backup.kind, G.BACKUP_KIND);
+  assert.strictEqual(backup.exportedAt, '2026-12-06T10:00:00.000Z');
+  assert.deepStrictEqual(backup.groups, [{ name: 'Family', chartIds: ['a1', 'b1'] }]);
+  const roundTrip = JSON.parse(JSON.stringify(backup));
+
+  // into an empty library: both charts new, with new ids; the group made with the new ids
+  let n = 0;
+  const fresh = G.planLibraryRestore(roundTrip, [], [], () => `new${++n}`);
+  assert.ok(fresh.ok);
+  assert.deepStrictEqual(fresh.add.map((c) => [c.id, c.name]), [['new1', 'Ravi'], ['new2', 'Uma']]);
+  assert.strictEqual(fresh.duplicates, 0);
+  assert.deepStrictEqual(fresh.groups, [{ name: 'Family', existingId: null, chartIds: ['new1', 'new2'] }]);
+
+  // into a library that already has Ravi (other id) and a group "family": Ravi is not doubled, the group is extended
+  n = 0;
+  const here = [{ ...A, id: 'mine' }];
+  const merge = G.planLibraryRestore(roundTrip, here, [{ id: 'g9', name: 'family', chartIds: [] }], () => `new${++n}`);
+  assert.deepStrictEqual(merge.add.map((c) => c.name), ['Uma']);
+  assert.strictEqual(merge.duplicates, 1);
+  assert.deepStrictEqual(merge.groups, [{ name: 'family', existingId: 'g9', chartIds: ['mine', 'new1'] }]);
+
+  // a chart differing in one birth field is another chart
+  assert.ok(!G.sameChart(A, { ...A, birthData: { ...A.birthData, timeOfBirth: '04:31' } }));
+  // incomplete records are skipped and counted; a file that is not a backup is refused
+  const partial = G.planLibraryRestore({ charts: [A, { id: 'z' }] }, [], [], () => 'n');
+  assert.strictEqual(partial.skipped, 1);
+  assert.strictEqual(partial.add.length, 1);
+  assert.deepStrictEqual(G.planLibraryRestore({ birthData: A.birthData }, [], [], () => 'n'), { ok: false, reason: 'not-backup' });
+  assert.deepStrictEqual(G.planLibraryRestore(null, [], [], () => 'n'), { ok: false, reason: 'not-json' });
+}
+
 console.log('test-chart-groups ok');

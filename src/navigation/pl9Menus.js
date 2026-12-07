@@ -59,8 +59,9 @@ const EDIT_MENU = [
   },
   divider(1),
   {
-    // Settings > Astrologer's location: today's panchangam on the home page and the place a new chart starts at (the Prashna pages still ask)
-    key: 'edit-astrologer-location', label: "Astrologer's location", status: 'partial',
+    // Settings > Astrologer's location: today's panchangam on the home page, the place a new chart starts at, the "Today" event row, and the
+    // place the here-and-now pages start at (Jamakkol, KP horary and ruling planets, Nalla Neram, onset of illness, transits; src/ui/useHerePlace.ts)
+    key: 'edit-astrologer-location', label: "Astrologer's location", status: 'have',
     target: { action: 'astrologer-location' },
   },
   {

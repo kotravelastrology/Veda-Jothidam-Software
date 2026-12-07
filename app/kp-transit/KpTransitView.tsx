@@ -6,6 +6,7 @@ import { computeKpTransit } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
 import { RASI_TA as SIGN_TA } from '@/src/sources/tamilNames';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { useHerePlace } from '@/src/ui/useHerePlace';
 
 /**
  * KP transit (Reader V, K.S. Krishnamurti): the stars with the houses their lords signify in this chart; the reading of the transiting planets (the star lord's houses are the matter,
@@ -42,6 +43,9 @@ export default function KpTransitView() {
   const [on, setOn] = useState(nowParts());
   const [days, setDays] = useState('30');
   const [here, setHere] = useState({ use: false, latitude: '13.0827', longitude: '80.2707', offset: '330' });
+  // "another place" is filled in with the astrologer's place (Edit > Astrologer's location)
+  useHerePlace((h) => setHere((x) => (x.latitude === '13.0827' && x.longitude === '80.2707'
+    ? { ...x, latitude: String(h.latitude), longitude: String(h.longitude), offset: String(h.offset) } : x)));
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

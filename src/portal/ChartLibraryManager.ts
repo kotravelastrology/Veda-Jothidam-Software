@@ -390,6 +390,46 @@ export class ChartLibraryManager {
     }
   }
 
+  /** A fresh chart id, of the form saveChart gives. */
+  newChartId(): string {
+    return `chart_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`;
+  }
+
+  /**
+   * Restores a planned backup (chartGroups.planLibraryRestore): adds the new charts with their planned ids, and puts the charts into the
+   * groups (a group with the same name is extended, otherwise made). Returns how many charts and groups were added.
+   */
+  restoreLibrary(plan: { add: SavedChart[]; groups: { name: string; existingId: string | null; chartIds: string[] }[] }): { charts: number; groups: number } {
+    if (this.charts.size + plan.add.length > this.maxCharts) throw new Error(`Chart limit reached (${this.maxCharts})`);
+    const now = Date.now();
+    for (const c of plan.add) {
+      this.charts.set(c.id, { ...c, tags: c.tags ?? [], createdAt: c.createdAt ?? now, updatedAt: c.updatedAt ?? now, size: this.estimateSize(c) });
+    }
+    this.persistCharts();
+    let made = 0;
+    for (const g of plan.groups) {
+      const target = g.existingId ? this.collections.get(g.existingId) : null;
+      if (target) {
+        target.chartIds = [...new Set([...target.chartIds, ...g.chartIds.filter((id) => this.charts.has(id))])];
+        target.updatedAt = now;
+      } else {
+        const id = `collection_${now}_${Math.random().toString(36).slice(2, 11)}`;
+        this.collections.set(id, { id, userId: 'local', name: g.name, chartIds: g.chartIds.filter((x) => this.charts.has(x)), isPublic: false, createdAt: now, updatedAt: now });
+        made += 1;
+      }
+    }
+    this.persistCollections();
+    return { charts: plan.add.length, groups: made };
+  }
+
+  /** Reads the library again from storage (another tab may have changed it): File Manager's Refresh. */
+  reload(): void {
+    this.charts.clear();
+    this.collections.clear();
+    this.loadCharts();
+    this.loadCollections();
+  }
+
   // ==================== PRIVATE METHODS ====================
 
   private estimateSize(chart: any): number {

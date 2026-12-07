@@ -5,6 +5,7 @@ import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeRogaArambha, computeRogaArambhaTable } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { useHerePlace } from '@/src/ui/useHerePlace';
 
 /**
  * The onset of an illness: eight books' statements for all 27 stars side by side, and, for the moment an
@@ -43,10 +44,13 @@ export default function RogaArambhaView() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => { computeRogaArambhaTable().then(setTable).catch((e) => setError(String(e))); }, []);
-  useEffect(() => {
-    const now = new Date(Date.now() + 330 * 60000).toISOString();
-    setDate(now.slice(0, 10)); setTime(now.slice(11, 16));
-  }, []);
+  // the illness is first taken to begin now, where the astrologer is (Edit > Astrologer's location), on that place's clock
+  useHerePlace((h) => {
+    const now = new Date(Date.now() + h.offset * 60000).toISOString();
+    setDate((d) => d || now.slice(0, 10)); setTime((t) => t || now.slice(11, 16));
+    setOffset((o) => (o === '330' ? String(h.offset) : o));
+    setPlace((p) => (p.latitude === '13.0827' && p.longitude === '80.2707' ? { name: h.name, latitude: String(h.latitude), longitude: String(h.longitude) } : p));
+  });
 
   const run = () => {
     setLoading(true); setError(null);

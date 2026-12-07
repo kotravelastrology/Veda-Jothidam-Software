@@ -47,4 +47,20 @@ function eventListRow(ev) {
   };
 }
 
-module.exports = { MAX_EVENTS, SIGN_SHORT, slotRange, eventListRow };
+/**
+ * PL9's first row "Today": the present moment as an event at a place (the astrologer's), its wall clock read with the place's offset at
+ * that instant. It is not one of the twenty events and is never saved.
+ * @param {{name: string, latitude: number, longitude: number}} place
+ * @param {number} nowMs the instant (UTC ms)
+ * @param {number} offsetMinutes the place's UTC offset at that instant
+ */
+function todayEventAt(place, nowMs, offsetMinutes) {
+  const t = new Date(nowMs + offsetMinutes * 60000);
+  return {
+    name: 'இன்று', year: t.getUTCFullYear(), month: t.getUTCMonth() + 1, day: t.getUTCDate(),
+    hour: t.getUTCHours(), minute: t.getUTCMinutes(), second: t.getUTCSeconds(),
+    latitude: place.latitude, longitude: place.longitude, utcOffsetMinutes: offsetMinutes, placeName: place.name,
+  };
+}
+
+module.exports = { MAX_EVENTS, SIGN_SHORT, slotRange, eventListRow, todayEventAt };
