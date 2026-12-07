@@ -11,7 +11,7 @@ import { computeEvents, indianToCivil, type EventInput } from './actions';
 import { saveEvent, listSavedEvents, updateSavedEvent, deleteSavedEvent } from '../library/actions';
 import { RASI_TA as SIGN_TA } from '@/src/sources/tamilNames';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
-import { useSettings } from '@/src/ui/SettingsPanel';
+import { useSettings, toDashaOptions } from '@/src/ui/SettingsPanel';
 import { useHerePlace } from '@/src/ui/useHerePlace';
 
 /** An event on this page; `eventId` is present once it is saved against a profile. */
@@ -56,7 +56,7 @@ export default function EventsView() {
     if (!who) { setResult(null); return; }
     setLoading(true); setError(null);
     try {
-      setResult(await computeEvents({ ...(who.kind === 'profile' ? { profile: { profileId: who.profileId, revision: who.revision } } : { form: who.input }), events: list, today: home }));
+      setResult(await computeEvents({ ...(who.kind === 'profile' ? { profile: { profileId: who.profileId, revision: who.revision } } : { form: who.input }), events: list, today: home, dashaOptions: toDashaOptions(settings) }));
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); setResult(null); } finally { setLoading(false); }
   };
   const choose = async (x: Party | null) => {

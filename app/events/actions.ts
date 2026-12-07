@@ -28,6 +28,8 @@ export interface EventsRequest {
   events: EventInput[];
   /** PL9's first row "Today": the present moment at this place (the astrologer's), outside the twenty events and never saved. */
   today?: { name: string; latitude: number; longitude: number; timeZone: string } | null;
+  /** the settings' Dasha Year and Dasha Balance Method; omitted = 365.25 days, by degree */
+  dashaOptions?: { yearDays: number; balance: 'degree' | 'time' };
 }
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -55,7 +57,7 @@ export async function computeEvents(req: EventsRequest) {
   const one = (e: EventInput) => {
     const bad = [e.year, e.month, e.day, e.hour, e.minute, e.latitude, e.longitude, e.utcOffsetMinutes].some((x) => !Number.isFinite(x));
     if (bad) throw new Error(`நிகழ்வு "${e.name}": தேதி, நேரம், இடம் முழுமையாக இல்லை.`);
-    const r = eventChart({ natal: { ctx, chart }, event: e });
+    const r = eventChart({ natal: { ctx, chart }, event: e, dashaOptions: req.dashaOptions ?? null });
     const { eventCtx, eventChart: ec, ...out } = r;
     return { ...out, name: e.name, placeName: e.placeName ?? '', raw: { chart: { lagna: { rasiIndex: ec.lagna.rasiIndex }, grahas: Object.fromEntries(Object.entries(ec.grahas).map(([k, g]: [string, any]) => [k, { rasiIndex: g.rasiIndex, degreeInSign: g.degreeInSign, house: g.house }])) } } };
   };

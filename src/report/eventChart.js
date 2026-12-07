@@ -17,6 +17,7 @@ const { createChartContext } = require('../contracts/chartContext');
 const { calculateParashariChart } = require('../chart/parashariChart');
 const { sunMoonLongitudes } = require('../ephemeris/siderealPositions');
 const { buildVimshottariDasha } = require('../dasha/vimshottariDasha');
+const { vimshottariOptions } = require('../dasha/vimshottariOptions');
 const { chainAtJulianDay } = require('../dasha/timeline');
 const AD = require('../dasha/altDashas');
 const { buildYoginiDasha, buildAshtottariDasha, currentPeriod } = AD;
@@ -69,8 +70,9 @@ const housesFrom = (firstSign, signs) => Array.from({ length: 12 }, (_, i) => ({
  * @param natal      { chart (calculateParashariChart result), ctx (its chart context) }
  * @param event      { year, month, day, hour, minute, second?, latitude, longitude, utcOffsetMinutes, ianaTimeZone?, placeName? }
  * @param levels     how many Vimshottari levels (1-5)
+ * @param dashaOptions the settings' { yearDays, balance } (none = 365.25 days, by degree)
  */
-function eventChart({ natal, event, levels = 5 }) {
+function eventChart({ natal, event, levels = 5, /** @type {{ yearDays: number, balance: 'degree'|'time' } | null} */ dashaOptions = null }) {
   const ay = natal.ctx.ayanamsha;
   const base = { ayanamsha: ay, houseSystem: natal.ctx.houseSystem, nodeType: natal.ctx.nodeType, ianaTimeZone: natal.ctx.input.ianaTimeZone };
   const { ctx: eCtx, chart: eChart } = chartOf(event, base);
@@ -119,7 +121,7 @@ function eventChart({ natal, event, levels = 5 }) {
   // dashas running at the event, from the birth chart
   const bi = natal.ctx.input;
   const birthJd = natal.chart.julianDay;
-  const vim = buildVimshottariDasha(birthJd, natal.chart.grahas.Moon.longitude, bi.utcOffsetMinutes, { depth: Math.min(Math.max(levels, 1), 5) });
+  const vim = buildVimshottariDasha(birthJd, natal.chart.grahas.Moon.longitude, bi.utcOffsetMinutes, vimshottariOptions(Math.min(Math.max(levels, 1), 5), dashaOptions, natal.ctx.ayanamsha));
   const birthMs = (birthJd - 2440587.5) * 86400000;
   const yog = buildYoginiDasha(natal.chart.grahas.Moon.longitude, birthMs);
   const asht = buildAshtottariDasha(natal.chart.grahas.Moon.longitude, birthMs);

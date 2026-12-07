@@ -81,4 +81,12 @@ sh.chain.forEach((c, i) => { assert.ok(c.startMs <= eventMs && eventMs < c.endMs
 const kc = r.dashas.kalachakra;
 assert.deepStrictEqual([kc.nakshatra, kc.pada, kc.maha.rasiIndex, kc.bhukti.rasiIndex], ['ரேவதி', 3, 1, 2]);
 assert.ok(kc.maha.startMs <= eventMs && eventMs < kc.maha.endMs && kc.bhukti.startMs <= eventMs && eventMs < kc.bhukti.endMs);
+// the settings' Dasha Options: without them nothing changes; with a 360-day year the running periods move (lords at depth 1 may shift)
+{
+  const ev = { year: 2026, month: 9, day: 18, hour: 7, minute: 59, second: 35, latitude: 12.9833, longitude: 77.5833, utcOffsetMinutes: 330 };
+  const def = E.eventChart({ natal: { ctx, chart }, event: ev, dashaOptions: { yearDays: 365.25, balance: 'degree' } });
+  assert.deepStrictEqual(def.dashas.vimshottari.map((x) => x.lord), r.dashas.vimshottari.map((x) => x.lord), 'default options = no options');
+  const y = E.eventChart({ natal: { ctx, chart }, event: ev, dashaOptions: { yearDays: 360, balance: 'time' } });
+  assert.strictEqual(y.dashas.vimshottari.length, 5, 'still five levels');
+}
 console.log('test-event-chart ok');
