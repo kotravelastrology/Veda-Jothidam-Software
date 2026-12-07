@@ -7,6 +7,7 @@ import AshtakavargaSection from './AshtakavargaSection';
 import type { BirthFormInput } from '../report/actions';
 import { citeTa } from '@/src/sources/citeTa';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { useSettings, toDashaOptions } from '@/src/ui/SettingsPanel';
 
 /**
  * Sade Sati, Ardhashtama, Ashtama and Kantaka Saturn.
@@ -533,6 +534,7 @@ function CyclesTable({ r }: { r: any }) {
 }
 
 export default function SaturnTransitView() {
+  const { settings } = useSettings();
   const [party, setParty] = useState<Party | null>(null);
   // The engine's default (the most-explained source, Pulippani); the result
   // reports it as conventions.kantakaDefault.
@@ -547,8 +549,8 @@ export default function SaturnTransitView() {
     setLoading(true); setError(null);
     try {
       setResult(await computeSaturn(p.kind === 'profile'
-        ? { profile: { profileId: p.profileId, revision: p.revision }, kantakaConvention: conv }
-        : { form: p.input, kantakaConvention: conv }));
+        ? { profile: { profileId: p.profileId, revision: p.revision }, kantakaConvention: conv, dashaOptions: toDashaOptions(settings) }
+        : { form: p.input, kantakaConvention: conv, dashaOptions: toDashaOptions(settings) }));
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
       setResult(null);

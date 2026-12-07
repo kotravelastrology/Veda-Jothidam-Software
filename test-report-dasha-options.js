@@ -32,7 +32,7 @@ assert.equal(typeof o.moonLongitudeAt, 'function');
 const t = buildVimshottariDasha(base.chart.julianDay, base.chart.grahas.Moon.longitude, 330, vimshottariOptions(2, { yearDays: 360, balance: 'degree' }, 'Lahiri'));
 assert.equal(t.dashas[t.dashas.length - 1].endJulianDay, y360.dasha.dashas[y360.dasha.dashas.length - 1].endJulianDay);
 const fs = require('node:fs');
-for (const f of ['kp-lucky-time', 'kp-transit', 'planet-house']) {
-  assert.match(fs.readFileSync(`app/${f}/actions.ts`, 'utf8'), /vimshottariOptions\(\d, req\.dashaOptions/, `${f} action uses the settings`);
+for (const f of ['kp-lucky-time', 'kp-transit', 'planet-house', 'saturn-transit']) {
+  assert.match(fs.readFileSync(`app/${f}/actions.ts`, 'utf8'), /vimshottariOptions\(\d, (req\.)?dashaOptions/, `${f} action uses the settings`);
 }
 console.log('vimshottari option builder: ok');

@@ -13,6 +13,7 @@ const { saturnVedhaWindows } = require('../../src/report/saturnVedha');
 const { saturnAshtakavarga } = require('../../src/report/saturnAshtakavarga');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { buildVimshottariDasha } = require('../../src/dasha/vimshottariDasha');
+const { vimshottariOptions } = require('../../src/dasha/vimshottariOptions');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { describeMatchParty } = require('../../src/report/matchParties');
 
@@ -28,6 +29,8 @@ export interface SaturnRequest {
   form?: BirthFormInput;
   kantakaConvention?: string;
   horizonYears?: number;
+  /** the settings' Dasha Year and Dasha Balance Method; omitted = 365.25 days, by degree */
+  dashaOptions?: { yearDays: number; balance: 'degree' | 'time' };
 }
 
 /** UTC milliseconds of the birth moment. */
@@ -37,7 +40,7 @@ function birthUtcMs(i: BirthFormInput) {
 }
 
 function forNative(input: BirthFormInput, kantakaConvention: string | undefined, horizonYears: number | undefined,
-  profile: any | null) {
+  profile: any | null, dashaOptions?: { yearDays: number; balance: 'degree' | 'time' }) {
   const ctx = createChartContext({ ...input, calendarMode: 'tirukanita' });
   const chart = calculateParashariChart(ctx);
   const moonRasiIndex: number = chart.grahas.Moon.rasiIndex;
@@ -69,7 +72,7 @@ function forNative(input: BirthFormInput, kantakaConvention: string | undefined,
   // Chandra-navamsha reading Vinay Aditya cites.
   const planets = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
   const longitudes = Object.fromEntries(planets.map((p) => [p, chart.grahas[p].longitude]));
-  const dasha = buildVimshottariDasha(chart.julianDay, chart.grahas.Moon.longitude, input.utcOffsetMinutes ?? 0, { depth: 1 });
+  const dasha = buildVimshottariDasha(chart.julianDay, chart.grahas.Moon.longitude, input.utcOffsetMinutes ?? 0, vimshottariOptions(1, dashaOptions, chart.ayanamsha));
   const jdToMs = (jd: number) => (jd - 2440587.5) * 86400000;
   const rahuDashas = dasha.dashas
     .filter((d: any) => d.lord === 'Rahu')
@@ -112,11 +115,11 @@ export async function computeSaturn(req: SaturnRequest) {
     try {
       const p = library.getProfile(req.profile.profileId, req.profile.revision);
       if (!p) throw new Error(`சுயவிவரம் கிடைக்கவில்லை: ${req.profile.profileId}`);
-      return forNative({ ...p.input, ...p.settings }, req.kantakaConvention, req.horizonYears, p);
+      return forNative({ ...p.input, ...p.settings }, req.kantakaConvention, req.horizonYears, p, req.dashaOptions);
     } finally {
       library.close();
     }
   }
-  if (req.form) return forNative(req.form, req.kantakaConvention, req.horizonYears, null);
+  if (req.form) return forNative(req.form, req.kantakaConvention, req.horizonYears, null, req.dashaOptions);
   throw new Error('ஒரு சுயவிவரம் அல்லது பிறப்பு விவரம் தேவை.');
 }
