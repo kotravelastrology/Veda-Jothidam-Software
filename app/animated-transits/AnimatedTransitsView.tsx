@@ -1,5 +1,6 @@
 'use client';
 
+import { useSettings } from '@/src/ui/SettingsPanel';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
@@ -32,10 +33,12 @@ const dmsOf = (d: number) => { const m = Math.floor((d % 1) * 60); const s = Mat
 const refOf = (p: Party): PartyRef => (p.kind === 'profile' ? { profile: { profileId: p.profileId, revision: p.revision } } : { form: p.input });
 
 /** Concentric wheel: houses from the birth lagna, counter-clockwise like PL9's, natal planets inside, transits outside. */
-function Wheel({ natal, transit, label }: { natal: any; transit: any; label: string }) {
+function Wheel({ natal, transit, label, lagnaAt = 'pl9' }: { natal: any; transit: any; label: string; lagnaAt?: 'pl9' | '9' | '12' }) {
   const S = 420; const c = S / 2;
   // angle on the wheel: PL9 puts house 1 low on the right and numbers the houses counter-clockwise; the birth lagna is 35 degrees below the east
-  const ang = (lon: number) => ((lon - natal.lagnaLongitude - 35) * Math.PI) / 180;
+  // System Options: the lagna at 9 o'clock is the west of the wheel (180 degrees from the east), at 12 o'clock the top (90 degrees)
+  const lagnaAngle = lagnaAt === '9' ? 180 : lagnaAt === '12' ? 90 : -35;
+  const ang = (lon: number) => ((lon - natal.lagnaLongitude + lagnaAngle) * Math.PI) / 180;
   const pt = (lon: number, r: number) => [c + r * Math.cos(ang(lon)), c - r * Math.sin(ang(lon))];
   const spread = (items: { id: string; lon: number }[], r: number) => {
     const sorted = [...items].sort((a, b) => a.lon - b.lon);
@@ -83,13 +86,15 @@ function Wheel({ natal, transit, label }: { natal: any; transit: any; label: str
 
 function PartyPanel({ data, title, compact = false, partner = false }: { data: any; title: string; compact?: boolean; partner?: boolean }) {
   const g = data.gochara;
+  const { settings } = useSettings();
+  const lagnaAt = settings.wheelAscendant;
   return (
     <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm">
       <h2 className={`font-semibold text-ink ${partner ? 'bg-saffron/35 -mx-4 -mt-4 mb-2 px-4 py-2 rounded-t-2xl' : ''}`}>{title}: {data.native.name ?? '(பெயர் இல்லை)'}</h2>
       <p className="text-xs text-ink-soft mb-3">உள்வட்டம்: ஜன்ம ஜாதகம் · வெளிவட்டம்: கோசாரம் · வீடுகள் ஜன்ம லக்னத்திலிருந்து</p>
       <div className={`grid ${compact ? '' : 'lg:grid-cols-2'} gap-4`}>
         <div className="flex flex-col items-center gap-3">
-          <Wheel natal={data.natal} transit={data.transit} label={title} />
+          <Wheel natal={data.natal} transit={data.transit} label={title} lagnaAt={lagnaAt} />
           <VedicChartBox
             lagnaRasiIndex={data.natal.lagnaSign}
             grahas={Object.entries(data.natal.grahas).map(([id, gr]: [string, any]) => ({ id, rasiIndex: gr.rasiIndex, degreeInSign: gr.degreeInSign }))}

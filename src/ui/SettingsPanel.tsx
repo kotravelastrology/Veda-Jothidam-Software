@@ -24,6 +24,8 @@ export interface Settings {
   printText: PrintText;
   /** Panchang Options (PL9 Options menu): what the printed panchang shows. */
   panchang: PanchangOptions;
+  /** System Options (PL9 Options menu), "ascendant at 9 or 12 o'clock": where the birth lagna sits on the transit wheel. */
+  wheelAscendant: 'pl9' | '9' | '12';
 }
 
 /** The columns of the printed panchang, the times to the second, the Indian calendar column and the lagna rising table. */
@@ -74,6 +76,7 @@ export const DEFAULT_SETTINGS: Settings = {
   astrologer: { name: '', address: '', phone: '', email: '' },
   printText: { cover: '', footer: '' },
   panchang: { columns: [...PANCHANG_COLUMN_KEYS], seconds: false, indian: false, lagnaTable: false },
+  wheelAscendant: 'pl9',
 };
 
 /** Keeps only string fields of the expected keys, so a damaged stored value cannot break a printout. */
@@ -149,6 +152,7 @@ function readStoredSettings(): Settings {
     merged.astrologer = cleanStrings(merged.astrologer, DEFAULT_SETTINGS.astrologer);
     merged.printText = cleanStrings(merged.printText, DEFAULT_SETTINGS.printText);
     merged.panchang = cleanPanchang(merged.panchang);
+    if (merged.wheelAscendant !== '9' && merged.wheelAscendant !== '12') merged.wheelAscendant = 'pl9';
     return isPlace(merged.astrologerPlace) ? merged : { ...merged, astrologerPlace: DEFAULT_SETTINGS.astrologerPlace };
   } catch (e) {
     console.error('Failed to load settings:', e);
@@ -400,6 +404,16 @@ export function SettingsForm() {
       </Group>
 
       <PanchangOptionsGroup />
+
+      <Group id="settings-system" title="அமைப்பு விருப்பங்கள்" en="System options">
+        <Row label="சக்கரத்தில் லக்னம்" en="Ascendant on the wheel">
+          <select value={settings.wheelAscendant} onChange={(e) => updateSettings({ wheelAscendant: e.target.value as Settings['wheelAscendant'] })} className={selectClass}>
+            <option value="pl9">PL9 போல் (கீழ் வலம்) · As PL9's animated transits (default)</option>
+            <option value="9">9 மணி (இடப்புறம்) · At 9 o'clock</option>
+            <option value="12">12 மணி (மேலே) · At 12 o'clock</option>
+          </select>
+        </Row>
+      </Group>
     </div>
   );
 }

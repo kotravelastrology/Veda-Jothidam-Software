@@ -111,5 +111,10 @@
  "அச்சிடும் பஞ்சாங்கத்தின் நெடுவரிசைகள்": "Columns of the printed panchang",
  "நேரம் வினாடி வரை": "Show seconds",
  "இந்திய நாட்காட்டி நெடுவரிசை": "Indian calendar column",
- "லக்ன உதய அட்டவணை": "Lagna rising table"
+ "லக்ன உதய அட்டவணை": "Lagna rising table",
+ "அமைப்பு விருப்பங்கள்": "System options",
+ "சக்கரத்தில் லக்னம்": "Ascendant on the wheel",
+ "PL9 போல் (கீழ் வலம்) · As PL9's animated transits (default)": "As PL9's animated transits (lower right; default)",
+ "9 மணி (இடப்புறம்) · At 9 o'clock": "At 9 o'clock (left)",
+ "12 மணி (மேலே) · At 12 o'clock": "At 12 o'clock (top)"
 }

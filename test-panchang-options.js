@@ -54,4 +54,12 @@ assert.match(panel, /PanchangOptionsGroup/);
 assert.match(panel, /cleanPanchang\(merged\.panchang\)/);
 assert.match(fs.readFileSync('app/print/actions.ts', 'utf8'), /options: req\.panchangOptions/);
 assert.match(fs.readFileSync('app/print/PrintView.tsx', 'utf8'), /panchangOptions: toPanchangOptions\(settings\)/);
+
+// System Options, "ascendant at 9 or 12 o'clock": the transit wheel's lagna angle comes from the setting; the default is the old fixed angle
+const wheel = fs.readFileSync('app/animated-transits/AnimatedTransitsView.tsx', 'utf8');
+assert.match(wheel, /lagnaAt === '9' \? 180 : lagnaAt === '12' \? 90 : -35/);
+assert.match(wheel, /lon - natal\.lagnaLongitude \+ lagnaAngle/);
+assert.match(wheel, /lagnaAt=\{lagnaAt\}/);
+assert.match(panel, /wheelAscendant: 'pl9'/);
+assert.match(panel, /merged\.wheelAscendant !== '9' && merged\.wheelAscendant !== '12'/);
 console.log('panchang options: ok');
