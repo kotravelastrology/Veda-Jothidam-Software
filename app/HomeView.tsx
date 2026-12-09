@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useNavigation } from '@/src/navigation/navigationContext';
 import { useWorkspace } from '@/src/workspace/workspaceContext';
 import { HOME_SECTIONS, allHomeLinks } from '@/src/navigation/homeSections';
+import { INTENTS } from '@/src/navigation/intents';
 import { useOpenChart } from '@/src/ui/useScreenPrefs';
 import { useRecentCharts, useRememberParty, inputFromSaved } from '@/src/ui/chartParty';
 import { clearStash } from '@/src/ui/openChartStore';
@@ -214,6 +215,51 @@ function PersonalToday() {
   return chart ? <PersonalTodayCard name={chart.name} /> : null;
 }
 
+/** "What do you want to do?": the six intents, each with its question and the pages to start with; the full lists are below. */
+function IntentCards() {
+  const byRoute = useMemo(() => new Map(allHomeLinks().map((l) => [l.route, l])), []);
+  return (
+    <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6" aria-labelledby="intent-heading" data-testid="intent-cards">
+      <h2 id="intent-heading" className="font-[family-name:var(--font-tamil-serif)] text-2xl font-bold text-ink">என்ன செய்ய வேண்டும்?</h2>
+      <p className="mb-4 text-xs text-ink-soft">What do you want to do? · ஒன்றைத் தொடுங்கள்</p>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {INTENTS.map((it) => {
+          const tone = TONE[it.tone];
+          const first = HOME_SECTIONS.find((s) => it.sections.includes(s.key));
+          return (
+            <div key={it.key} className={`flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 shadow-sm ${tone.ring}`} data-intent={it.key}>
+              <div className="flex items-start gap-3">
+                <span className={`icon-chip icon-chip-${it.tone} size-12 shrink-0 text-2xl`} aria-hidden><span>{it.icon}</span></span>
+                <div className="min-w-0">
+                  <h3 className="font-[family-name:var(--font-tamil-serif)] text-xl font-bold text-ink">{it.ta} <span className="text-xs font-normal text-ink-soft">· {it.en}</span></h3>
+                  <p className="text-sm text-ink-soft">{it.ask}</p>
+                </div>
+              </div>
+              <ul className="flex flex-wrap gap-2">
+                {it.featured.map((r) => {
+                  const l = byRoute.get(r);
+                  return l ? (
+                    <li key={r}>
+                      <Link href={r} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3 py-1.5 text-sm text-ink hover:border-saffron">
+                        <span aria-hidden>{l.icon}</span>{l.ta}
+                      </Link>
+                    </li>
+                  ) : null;
+                })}
+              </ul>
+              {first && (
+                <a href={`#${first.key}`} className="mt-auto text-xs text-saffron hover:underline">
+                  {`இதன் அனைத்துப் பக்கங்களும் (${it.sections.reduce((n, k) => n + (HOME_SECTIONS.find((s) => s.key === k)?.links.length ?? 0), 0)}) ↓`}
+                </a>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 export default function HomeView() {
   const [query, setQuery] = useState('');
   const needle = query.trim().toLowerCase();
@@ -242,6 +288,8 @@ export default function HomeView() {
           <TodayCard />
         </div>
       </section>
+
+      <IntentCards />
 
       {/* Every page, by the task it serves */}
       <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
