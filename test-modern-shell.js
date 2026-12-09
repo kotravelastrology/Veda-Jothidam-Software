@@ -12,7 +12,7 @@ const { allHomeLinks } = require('./src/navigation/homeSections');
 const routes = new Set(allHomeLinks().map((l) => l.route));
 assert.equal(BOTTOM_NAV.length, 4, 'four tabs and the ☰ button make the five places of a thumb bar');
 for (const t of BOTTOM_NAV) {
-  assert.ok(t.route === '/' || routes.has(t.route), `${t.route} is a page of the program`);
+  assert.ok(t.route === '/' || routes.has(t.route) || /^\/intent\/[a-z]+$/.test(t.route), `${t.route} is a page of the program or an intent page`);
   assert.ok(/[஀-௿]/.test(t.ta) && t.en && t.icon, `${t.key}: a Tamil name, an English name and an icon`);
 }
 assert.equal(new Set(BOTTOM_NAV.map((t) => t.route)).size, BOTTOM_NAV.length);

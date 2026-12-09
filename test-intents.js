@@ -31,4 +31,16 @@ for (const i of INTENTS) for (const r of i.featured) {
   assert.ok(fs.existsSync(path.join(__dirname, 'app', r, 'page.tsx')), `${i.key}: ${r} is not a page`);
   assert.ok(listed.has(r), `${i.key}: ${r} is not on the home page`);
 }
+
+// the intent pages exist for every intent, the drawer lists them, and the phone's tabs are intents or the chart's worksheet
+const read = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8');
+assert.match(read('app/intent/[key]/page.tsx'), /generateStaticParams/);
+assert.match(read('src/navigation/MenuDrawer.tsx'), /INTENTS\.map/);
+const { BOTTOM_NAV, isActiveTab } = require('./src/navigation/bottomNavItems');
+const intentKeys = new Set(INTENTS.map((i) => i.key));
+for (const t of BOTTOM_NAV) {
+  assert.ok(t.route === '/' || t.route === '/worksheet' || (t.route.startsWith('/intent/') && intentKeys.has(t.route.slice(8))), `${t.route}: a tab is home, the worksheet or an intent page`);
+}
+assert.ok(isActiveTab('/worksheet', '/intent/chart', ['/intent/chart']), "the chart tab is lit on the chart intent's page");
+assert.ok(!isActiveTab('/worksheet', '/intent/chart'));
 console.log('intents: ok');

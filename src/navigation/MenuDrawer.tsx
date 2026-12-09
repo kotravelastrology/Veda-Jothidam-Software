@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
+import { INTENTS } from './intents';
 
 /**
  * The menu drawer: the ☰ button opens it and every menu of the program is in it, top to bottom, one group each. A search
@@ -145,6 +147,17 @@ export function MenuDrawer({ menus, open, onClose, onSelect }: {
               </ul>
             )
           ) : (
+            <>
+            <ul className="mb-2 grid grid-cols-2 gap-1.5 border-b border-line pb-3" aria-label="நோக்கங்கள்" data-testid="drawer-intents">
+              {INTENTS.map((it) => (
+                <li key={it.key}>
+                  <Link href={`/intent/${it.key}`} onClick={onClose} className="flex items-center gap-2 rounded-xl border border-line bg-bg px-2.5 py-2 hover:border-saffron">
+                    <span aria-hidden className="text-lg">{it.icon}</span>
+                    <span className="min-w-0"><span className="block truncate text-sm font-semibold text-ink">{it.ta}</span><span className="block truncate text-[10px] text-ink-soft">{it.en}</span></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
             <ul className="space-y-1">
               {menus.map((m) => {
                 const meta = MENU_META[m.key];
@@ -195,6 +208,7 @@ export function MenuDrawer({ menus, open, onClose, onSelect }: {
                 );
               })}
             </ul>
+            </>
           )}
         </nav>
       </aside>
