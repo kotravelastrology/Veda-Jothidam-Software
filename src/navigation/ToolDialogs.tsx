@@ -163,7 +163,7 @@ function ColorsDialog({ onClose }: { onClose: () => void }) {
   const { prefs, setPrefs } = useScreenPrefs();
   return (
     <Shell title="Colors" ta="நிறங்கள்" onClose={onClose}>
-      <p className="text-xs text-ink-soft">The colour of each planet's name in the worksheet's charts and tables.</p>
+      <p className="text-xs text-ink-soft">The colour of each planet's name in the worksheet's charts and tables, and on the animated transits wheel.</p>
       <div className="grid grid-cols-1 gap-x-6 gap-y-1.5 sm:grid-cols-2">
         {(PLANET_KEYS as string[]).map((k) => {
           const value = prefs.planetColors[k as keyof typeof prefs.planetColors] ?? PLANET_COLOR[k];

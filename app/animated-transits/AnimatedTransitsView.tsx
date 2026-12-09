@@ -1,6 +1,7 @@
 'use client';
 
 import { useSettings } from '@/src/ui/SettingsPanel';
+import { usePlanetColor } from '@/src/ui/useScreenPrefs';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
@@ -25,6 +26,13 @@ import { useHerePlace } from '@/src/ui/useHerePlace';
 const P_TA: Record<string, string> = { Sun: 'சூரியன்', Moon: 'சந்திரன்', Mars: 'செவ்வாய்', Mercury: 'புதன்', Jupiter: 'குரு', Venus: 'சுக்கிரன்', Saturn: 'சனி', Rahu: 'ராகு', Ketu: 'கேது', Lagna: 'லக்னம்' };
 const P_SHORT: Record<string, string> = { Sun: 'சூ', Moon: 'சந்', Mars: 'செ', Mercury: 'பு', Jupiter: 'கு', Venus: 'சு', Saturn: 'சனி', Rahu: 'ரா', Ketu: 'கே', Lagna: 'லக்' };
 const P_COLOR: Record<string, string> = { Sun: '#d97706', Moon: '#64748b', Mars: '#dc2626', Mercury: '#16a34a', Jupiter: '#ca8a04', Venus: '#db2777', Saturn: '#2563eb', Rahu: '#7c3aed', Ketu: '#0891b2', Lagna: '#111827' };
+/** The Colors dialog's planet colours are kept by two-letter name; this page names the grahas in English. */
+const ABBR: Record<string, string> = { Sun: 'Su', Moon: 'Mo', Mars: 'Ma', Mercury: 'Me', Jupiter: 'Ju', Venus: 'Ve', Saturn: 'Sa', Rahu: 'Ra', Ketu: 'Ke', Lagna: 'As' };
+/** P_COLOR with the user's choices (Options > Color Coding / the Colors dialog) laid over it. */
+function useColors(): Record<string, string> {
+  const colorOf = usePlanetColor();
+  return Object.fromEntries(Object.entries(P_COLOR).map(([id, fallback]) => [id, colorOf(ABBR[id], fallback) ?? fallback]));
+}
 const LEVEL_TA: Record<string, string> = { Dasha: 'தசை', Bhukti: 'புக்தி', Antara: 'அந்தரம்', Sookshma: 'சூக்ஷ்மம்', Prana: 'பிராணன்' };
 const UNITS: [string, string][] = [['10 Years', '10 ஆண்டு'], ['Year', 'ஆண்டு'], ['Month', 'மாதம்'], ['Week', 'வாரம்'], ['Day', 'நாள்'], ['Ascendant', 'லக்னம்'], ['Navamsha', 'நவாம்சம்'], ['Hours', 'மணி'], ['10 Minutes', '10 நிமிடம்'], ['Minutes', 'நிமிடம்'], ['10 Seconds', '10 விநாடி'], ['Seconds', 'விநாடி']];
 const num = { fontVariantNumeric: 'tabular-nums' as const };
@@ -34,6 +42,7 @@ const refOf = (p: Party): PartyRef => (p.kind === 'profile' ? { profile: { profi
 
 /** Concentric wheel: houses from the birth lagna, counter-clockwise like PL9's, natal planets inside, transits outside. */
 function Wheel({ natal, transit, label, lagnaAt = 'pl9' }: { natal: any; transit: any; label: string; lagnaAt?: 'pl9' | '9' | '12' }) {
+  const colors = useColors();
   const S = 420; const c = S / 2;
   // angle on the wheel: PL9 puts house 1 low on the right and numbers the houses counter-clockwise; the birth lagna is 35 degrees below the east
   // System Options: the lagna at 9 o'clock is the west of the wheel (180 degrees from the east), at 12 o'clock the top (90 degrees)
@@ -70,14 +79,14 @@ function Wheel({ natal, transit, label, lagnaAt = 'pl9' }: { natal: any; transit
       })}
       {natalItems.map((p) => (
         <g key={`n${p.id}`}>
-          <line x1={p.tick[0][0]} y1={p.tick[0][1]} x2={p.tick[1][0]} y2={p.tick[1][1]} stroke={P_COLOR[p.id]} />
-          <text x={p.xy[0]} y={p.xy[1] + 4} textAnchor="middle" fontSize="11" fill={P_COLOR[p.id]}>{P_SHORT[p.id]}</text>
+          <line x1={p.tick[0][0]} y1={p.tick[0][1]} x2={p.tick[1][0]} y2={p.tick[1][1]} stroke={colors[p.id]} />
+          <text x={p.xy[0]} y={p.xy[1] + 4} textAnchor="middle" fontSize="11" fill={colors[p.id]}>{P_SHORT[p.id]}</text>
         </g>
       ))}
       {transitItems.map((p) => (
         <g key={`t${p.id}`}>
-          <line x1={p.tick[0][0]} y1={p.tick[0][1]} x2={p.tick[1][0]} y2={p.tick[1][1]} stroke={P_COLOR[p.id]} />
-          <text x={p.xy[0]} y={p.xy[1] + 4} textAnchor="middle" fontSize="12" fontWeight="600" fill={P_COLOR[p.id]}>{P_SHORT[p.id]}{transit.planets.find((q: any) => q.planet === p.id)?.retrograde && p.id !== 'Rahu' && p.id !== 'Ketu' ? 'வ' : ''}</text>
+          <line x1={p.tick[0][0]} y1={p.tick[0][1]} x2={p.tick[1][0]} y2={p.tick[1][1]} stroke={colors[p.id]} />
+          <text x={p.xy[0]} y={p.xy[1] + 4} textAnchor="middle" fontSize="12" fontWeight="600" fill={colors[p.id]}>{P_SHORT[p.id]}{transit.planets.find((q: any) => q.planet === p.id)?.retrograde && p.id !== 'Rahu' && p.id !== 'Ketu' ? 'வ' : ''}</text>
         </g>
       ))}
     </svg>
@@ -88,6 +97,7 @@ function PartyPanel({ data, title, compact = false, partner = false }: { data: a
   const g = data.gochara;
   const { settings } = useSettings();
   const lagnaAt = settings.wheelAscendant;
+  const colors = useColors();
   return (
     <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm">
       <h2 className={`font-semibold text-ink ${partner ? 'bg-saffron/35 -mx-4 -mt-4 mb-2 px-4 py-2 rounded-t-2xl' : ''}`}>{title}: {data.native.name ?? '(பெயர் இல்லை)'}</h2>
@@ -111,7 +121,7 @@ function PartyPanel({ data, title, compact = false, partner = false }: { data: a
                 <tr className="border-t border-line/40"><td className="py-0.5">லக்னம்</td><td>{dmsOf(data.transit.lagnaLongitude % 30)}</td><td>{SIGN_TA[data.transit.lagnaSign]}</td><td>{houseFrom(data.natal.lagnaSign, data.transit.lagnaSign)}</td><td colSpan={3} /></tr>
                 {data.transit.planets.map((p: any) => (
                   <tr key={p.planet} className="border-t border-line/40">
-                    <td className="py-0.5" style={{ color: P_COLOR[p.planet] }}>{P_TA[p.planet]}{p.retrograde && p.planet !== 'Rahu' && p.planet !== 'Ketu' ? ' (வ)' : ''}</td>
+                    <td className="py-0.5" style={{ color: colors[p.planet] }}>{P_TA[p.planet]}{p.retrograde && p.planet !== 'Rahu' && p.planet !== 'Ketu' ? ' (வ)' : ''}</td>
                     <td>{dmsOf(p.degree)}</td><td>{SIGN_TA[p.sign]}</td><td>{houseFrom(data.natal.lagnaSign, p.sign)}</td><td>{NAK_TA[p.nakshatraIndex]}</td><td>{p.pada}</td><td>{P_TA[p.nakshatraLord]}</td>
                   </tr>
                 ))}

@@ -114,7 +114,7 @@ The worksheet system behind the menu (not the 29 entries):
 | Chart Style | Chart Style | have |
 | Display Options (worksheet background, graphics, varga names, varga headers, cursor, Varshaphala headers) | — | missing |
 | Fonts (planet, sign, house number, screen, print, Roman, system) | Colors & Fonts | partial |
-| Color Coding (planet colours, screen and print) | Colors & Fonts | partial |
+| Color Coding (planet colours, screen and print) | Colors dialog (worksheet charts and tables; now also the animated transits wheel and table); print uses the page's own colours | partial |
 | Nature of Planets (natural and per-ascendant benefic/malefic) | — | missing |
 | Calculation Options (Ayanamsha, ayanamsha offset) | Settings | partial |
 | Miscellaneous Calculations (Paksha bala, Dig bala, Drig bala, Ekadhipatya, Varshaphala, Rashi multiplier for Virgo, Gulika method, Muhurta dates, Chara dasha, Drekkana bala, Ashtakavarga table choice, sunrise, Karakas with or without Rahu, Rahu and Ketu true or mean) | — | missing |
