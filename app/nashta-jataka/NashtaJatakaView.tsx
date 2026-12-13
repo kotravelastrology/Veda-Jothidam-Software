@@ -108,7 +108,7 @@ export default function NashtaJatakaView() {
         <p className="text-[11px] text-ink-soft mt-2">பிறந்த இடத்தை நூல் குறிப்பிடவில்லை; வேறு இடம் தராவிட்டால் வினவிய இடத்தின் சூரிய உதயம் எடுக்கப்படுகிறது. சூரிய உதயம் என்பது மென் விளிம்பு (upper limb) உதயம்.</p>
       </section>
 
-      {error && <p className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
+      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <>

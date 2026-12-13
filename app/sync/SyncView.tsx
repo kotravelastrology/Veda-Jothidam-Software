@@ -115,7 +115,7 @@ export default function SyncView() {
         முழுமையாக வேலை செய்யும், வரிசை காலியாகவே இருந்தாலும் பிரச்சினை இல்லை.
       </p>
 
-      {error && <p className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
+      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
       {status && <p className="text-sm text-teal mb-4">{status}</p>}
 
       {outbox && (

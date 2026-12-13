@@ -44,7 +44,7 @@ export default function NakshatraDeedsView() {
         </p>
       </header>
 
-      {error && <p className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
+      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm">
         <h2 className="text-sm font-semibold text-ink mb-2">காரியத்திலிருந்து நட்சத்திரம்</h2>

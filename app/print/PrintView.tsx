@@ -182,7 +182,7 @@ export default function PrintView() {
             </div>
           )}
           {!party && <p className="text-[11px] text-ink-soft mt-2">முதலில் மேலே யாருடைய ஜாதகம் என்பதைத் தேர்வு செய்யுங்கள்.</p>}
-          {error && <p className="text-rose text-sm mt-2">⚠️ {error}</p>}
+          {error && <p role="alert" className="text-rose text-sm mt-2">⚠️ {error}</p>}
           {note && <p className="text-xs text-ink mt-2">{note}</p>}
         </section>
       </div>

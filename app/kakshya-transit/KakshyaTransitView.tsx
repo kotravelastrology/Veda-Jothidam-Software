@@ -75,8 +75,8 @@ export default function KakshyaTransitView() {
         <span className="text-[11px] text-ink-soft">தேதி கொடுக்காவிட்டால் இப்போதைய நிலை.</span>
       </section>
 
-      {loading && <p className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
+      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
+      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <>

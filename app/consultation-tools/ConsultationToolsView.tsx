@@ -123,7 +123,7 @@ export default function ConsultationToolsView() {
       </header>
 
       {error && (
-        <div className="bg-rose/10 border border-rose rounded-lg p-4 mb-6 text-sm text-rose">{error}</div>
+        <div role="alert" className="bg-rose/10 border border-rose rounded-lg p-4 mb-6 text-sm text-rose">{error}</div>
       )}
 
       <div className="bg-surface border border-line rounded-2xl p-5 mb-6">

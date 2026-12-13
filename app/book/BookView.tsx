@@ -251,7 +251,7 @@ export default function BookView() {
             </label>
             {((fatherLagna === '') !== (fatherMoon === '')) && <span className="text-rose">இரண்டையும் தேர்ந்தால் மட்டுமே பயன்படும்.</span>}
           </div>
-          {error && <p className="mt-2 text-sm text-rose">⚠️ {error}</p>}
+          {error && <p role="alert" className="mt-2 text-sm text-rose">⚠️ {error}</p>}
         </section>
       </div>
 

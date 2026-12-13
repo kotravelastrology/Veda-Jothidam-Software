@@ -353,7 +353,7 @@ export default function PoruthamView() {
       {!girl || !boy ? (
         <p className="text-sm text-ink-soft mb-4">இரு நபர்களையும் தேர்ந்தெடுக்கவும்.</p>
       ) : null}
-      {error && <p className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
+      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result?.parties && (
         <div className="grid md:grid-cols-2 gap-4 mb-4">

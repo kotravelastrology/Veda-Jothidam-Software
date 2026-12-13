@@ -192,10 +192,10 @@ export default function EventsView() {
             ))}
           </ul>
         )}
-        {error && <p className="text-rose text-sm mt-2">⚠️ {error}</p>}
+        {error && <p role="alert" className="text-rose text-sm mt-2">⚠️ {error}</p>}
       </section>
 
-      {loading && <p className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
+      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
       {result && (() => {
         const { from, to } = slotRange(range, result.events.length);
         const shown = result.events.slice(from, to);

@@ -62,8 +62,8 @@ export default function TamilCalendarView() {
         </select>
       </div>
 
-      {loading && <p className="text-sm text-ink-soft">கணக்கிடுகிறது…</p>}
-      {error && <p className="text-rose-700 text-sm">⚠️ {error}</p>}
+      {loading && <p role="status" className="text-sm text-ink-soft">கணக்கிடுகிறது…</p>}
+      {error && <p role="alert" className="text-rose-700 text-sm">⚠️ {error}</p>}
 
       {t && (
         <section className="mb-8 bg-surface-soft border border-line rounded-lg p-5">

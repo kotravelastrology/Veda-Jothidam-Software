@@ -103,7 +103,7 @@ export default function KpTimeScanView() {
         </button>
       </div>
 
-      {error && <p className="text-rose-700 text-sm mb-4">⚠️ {error}</p>}
+      {error && <p role="alert" className="text-rose-700 text-sm mb-4">⚠️ {error}</p>}
 
       {result && (
         <section>

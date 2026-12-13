@@ -98,7 +98,7 @@ export default function KpLuckyTimeView() {
         </div>
         {topic?.noteTa && <p className="text-xs text-ink mt-2">நூல் குறிப்பு: {topic.noteTa}</p>}
         {!party && <p className="text-[11px] text-ink-soft mt-2">முதலில் மேலே யாருடைய ஜாதகம் என்பதைத் தேர்வு செய்யுங்கள். (நன்கொடை கேட்பதற்கு கொடுப்பவரின் ஜாதகத்தை எடுக்க.)</p>}
-        {error && <p className="text-rose text-sm mt-2">⚠️ {error}</p>}
+        {error && <p role="alert" className="text-rose text-sm mt-2">⚠️ {error}</p>}
       </section>
 
       {result && (

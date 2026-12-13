@@ -92,7 +92,7 @@ export default function KpHoraryView() {
           <button type="button" onClick={run} disabled={loading} className="px-4 py-1.5 rounded bg-saffron text-ink text-sm disabled:opacity-50">{loading ? 'கணக்கிடுகிறது…' : 'கணக்கிடு'}</button>
         </div>
         {sub && <p className="text-xs text-ink mt-2" style={num}>எண் {form.number}: {SIGN_TA[sub.sign]} · ராசி அதிபதி {pt(sub.signLord)} · நட்சத்திர அதிபதி {pt(sub.starLord)} · உப அதிபதி {pt(sub.subLord)} · {dms(sub.from)} – {dms(sub.to, true)}</p>}
-        {error && <p className="text-rose text-sm mt-2">⚠️ {error}</p>}
+        {error && <p role="alert" className="text-rose text-sm mt-2">⚠️ {error}</p>}
         <p className="text-[11px] text-ink-soft mt-2">தீர்ப்பு நேரத்தையே எடுக்க வேண்டும் (கேட்கும் நேரம் அல்ல) — நூல் ப.87.</p>
       </section>
 

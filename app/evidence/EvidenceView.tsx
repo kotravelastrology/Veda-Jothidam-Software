@@ -108,8 +108,8 @@ export default function EvidenceView() {
         </p>
       )}
 
-      {error && <div className="bg-rose/10 border border-rose rounded-lg p-4 mb-4 text-sm text-rose">{error}</div>}
-      {loading && <p className="text-sm text-ink-soft">கணக்கிடுகிறது…</p>}
+      {error && <div role="alert" className="bg-rose/10 border border-rose rounded-lg p-4 mb-4 text-sm text-rose">{error}</div>}
+      {loading && <p role="status" className="text-sm text-ink-soft">கணக்கிடுகிறது…</p>}
 
       {v && (
         <>

@@ -153,7 +153,7 @@ export default function WorksheetView() {
           </section>
         )}
         <PartyChooser party={party} setParty={setParty} loading={loading} startManual={isNew} auto={false} remember={false} />
-        {error && <p className="text-rose text-sm bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
+        {error && <p role="alert" className="text-rose text-sm bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
       </div>
     );
   }
@@ -216,8 +216,8 @@ export default function WorksheetView() {
         </nav>
       </header>
 
-      {loading && !data && <p className="text-sm text-ink-soft p-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p className="text-rose text-sm mb-3 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
+      {loading && !data && <p role="status" className="text-sm text-ink-soft p-4">கணக்கிடப்படுகிறது…</p>}
+      {error && <p role="alert" className="text-rose text-sm mb-3 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
       {data && onDevice && <DeviceChip className="mb-3" />}
 
       {data && <BirthDetails p={data.particulars} />}

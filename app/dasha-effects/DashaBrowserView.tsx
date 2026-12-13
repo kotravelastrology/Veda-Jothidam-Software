@@ -117,7 +117,7 @@ export default function DashaBrowserView() {
           </p>
         </header>
         <PartyChooser party={party} setParty={setParty} loading={loading} startManual={isNew} auto={false} remember={false} />
-        {error && <p className="text-rose text-sm bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
+        {error && <p role="alert" className="text-rose text-sm bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
       </div>
     );
   }
@@ -174,8 +174,8 @@ export default function DashaBrowserView() {
         )}
       </header>
 
-      {error && <p className="text-rose text-sm mb-3 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
-      {loading && !data && <p className="text-sm text-ink-soft p-4">கணக்கிடப்படுகிறது…</p>}
+      {error && <p role="alert" className="text-rose text-sm mb-3 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
+      {loading && !data && <p role="status" className="text-sm text-ink-soft p-4">கணக்கிடப்படுகிறது…</p>}
 
       {data && (
         <div className="grid gap-3 xl:grid-cols-12">

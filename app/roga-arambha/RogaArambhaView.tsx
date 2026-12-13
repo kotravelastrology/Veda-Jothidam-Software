@@ -98,7 +98,7 @@ export default function RogaArambhaView() {
         <div className="mt-3"><PartyChooser party={party} setParty={setParty} loading={loading} /></div>
       </section>
 
-      {error && <p className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
+      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && f && (
         <>

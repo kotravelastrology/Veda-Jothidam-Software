@@ -127,7 +127,7 @@ export default function KpRulingView() {
           </div>
         )}
         <div className="mt-3"><button type="button" onClick={run} disabled={loading} className="px-4 py-1.5 rounded bg-saffron text-ink text-sm disabled:opacity-50">{loading ? 'கணக்கிடுகிறது…' : 'கணக்கிடு'}</button></div>
-        {error && <p className="text-rose text-sm mt-2">⚠️ {error}</p>}
+        {error && <p role="alert" className="text-rose text-sm mt-2">⚠️ {error}</p>}
       </section>
 
       {result && (

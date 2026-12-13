@@ -2467,7 +2467,7 @@ export default function ReportBuilder() {
         <div className="bg-surface border border-line rounded-2xl p-5 mb-6">
           <BirthDataForm onSubmit={handleFormSubmit} isLoading={loading} initialData={loadedBirthData} />
         </div>
-        {error && <p className="text-rose text-sm mb-4">⚠️ பிழை: {error}</p>}
+        {error && <p role="alert" className="text-rose text-sm mb-4">⚠️ பிழை: {error}</p>}
 
       </section>
 

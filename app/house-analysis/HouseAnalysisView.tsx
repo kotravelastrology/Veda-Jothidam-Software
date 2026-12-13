@@ -111,7 +111,7 @@ export default function HouseAnalysisView() {
       </div>
 
       {error && (
-        <div className="bg-rose/10 border border-rose rounded-lg p-4 mb-6 text-sm text-rose">{error}</div>
+        <div role="alert" className="bg-rose/10 border border-rose rounded-lg p-4 mb-6 text-sm text-rose">{error}</div>
       )}
 
       {houses.length > 0 && (

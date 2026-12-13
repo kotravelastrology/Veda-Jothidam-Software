@@ -77,8 +77,8 @@ export default function AshtakavargaView() {
       </header>
 
       <div className="mb-4"><PartyChooser party={party} setParty={setParty} loading={loading} /></div>
-      {error && <p className="mb-3 rounded-xl bg-rose-soft p-3 text-sm text-rose">⚠️ {error}</p>}
-      {loading && !book && <p className="p-4 text-sm text-ink-soft">கணக்கிடப்படுகிறது…</p>}
+      {error && <p role="alert" className="mb-3 rounded-xl bg-rose-soft p-3 text-sm text-rose">⚠️ {error}</p>}
+      {loading && !book && <p role="status" className="p-4 text-sm text-ink-soft">கணக்கிடப்படுகிறது…</p>}
 
       {book && (
         <>

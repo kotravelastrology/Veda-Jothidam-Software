@@ -87,7 +87,7 @@ export default function JamakkolView() {
           {loading ? 'கணக்கிடுகிறது…' : 'கணக்கிடு'}
         </button>
       </div>
-      {error && <p className="text-rose text-sm mb-4">⚠️ {error}</p>}
+      {error && <p role="alert" className="text-rose text-sm mb-4">⚠️ {error}</p>}
 
       {result?.available && (
         <div className="space-y-6">

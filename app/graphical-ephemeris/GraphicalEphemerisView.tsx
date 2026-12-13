@@ -73,7 +73,7 @@ export default function GraphicalEphemerisView() {
         <button type="button" onClick={run} disabled={loading || planets.length === 0} className="mt-3 px-3 py-1.5 rounded bg-saffron text-ink text-sm disabled:opacity-50">
           {loading ? 'கணக்கிடுகிறது…' : 'வரைபடம் காட்டு'}
         </button>
-        {error && <p className="text-rose text-sm mt-2">⚠️ {error}</p>}
+        {error && <p role="alert" className="text-rose text-sm mt-2">⚠️ {error}</p>}
       </section>
 
       {data && <Chart data={data} ayanamsha={form.ayanamsha} nodeType={form.nodeType} />}

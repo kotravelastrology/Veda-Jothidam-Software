@@ -170,7 +170,7 @@ export default function ConflictsView() {
         </p>
       </header>
 
-      {error && <p className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
+      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {open.length === 0 ? (
         <p className="text-sm text-ink-soft mb-6">முரண்பாடு எதுவும் இல்லை.</p>

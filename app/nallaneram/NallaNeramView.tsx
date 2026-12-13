@@ -94,7 +94,7 @@ export default function NallaNeramView() {
         </button>
       </div>
 
-      {error && <p className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
+      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result?.available && (
         <div className="bg-surface border border-line rounded-2xl p-5">

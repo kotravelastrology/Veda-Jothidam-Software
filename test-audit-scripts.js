@@ -14,4 +14,20 @@ assert.deepEqual(rows.filter((r) => !r.ok).map((r) => `${r.theme} ${r.fg} on ${r
 
 assert.ok(pages.rows.length >= 70, `every page is audited (${pages.rows.length})`);
 for (const r of pages.rows) assert.ok(r.page && Number.isInteger(r.score) && r.lines > 0, r.page);
+// phase 2: an error shown by a page is announced to a screen reader (role="alert"), a loading line is a status; a new page must do the same
+const fs = require('node:fs');
+const path = require('node:path');
+const tsx = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+  const p = path.join(dir, e.name);
+  return e.isDirectory() ? tsx(p) : p.endsWith('.tsx') ? [p] : [];
+});
+for (const f of tsx(path.join(__dirname, 'app'))) {
+  const text = fs.readFileSync(f, 'utf8');
+  for (const m of text.matchAll(/\{error && (<(?:p|div)\b[^>]*>|\(\s*<div\b[^>]*>)/g)) {
+    assert.match(m[0], /role="alert"/, `${path.relative(__dirname, f)}: an error line without role="alert"`);
+  }
+  for (const m of text.matchAll(/\{loading(?: && !(?:book|data))? && <p\b[^>]*>/g)) {
+    assert.match(m[0], /role="status"/, `${path.relative(__dirname, f)}: a loading line without role="status"`);
+  }
+}
 console.log('audit scripts: ok');

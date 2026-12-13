@@ -39,8 +39,8 @@ export default function NatureView() {
       {!profileInput && (
         <p className="text-sm text-ink-soft">Open a saved chart (File → Open) to see its nature.</p>
       )}
-      {loading && <p className="text-sm text-ink-soft">Calculating…</p>}
-      {error && <p className="text-sm text-rose">{error}</p>}
+      {loading && <p role="status" className="text-sm text-ink-soft">Calculating…</p>}
+      {error && <p role="alert" className="text-sm text-rose">{error}</p>}
 
       {data && (
         <section className="bg-surface border border-line rounded-2xl p-5 space-y-3">

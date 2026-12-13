@@ -165,7 +165,7 @@ export default function LearningResourcesView() {
         </p>
       </header>
 
-      {error && <p className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
+      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       <div className="flex gap-1 mb-4 text-sm">
         {([['terms', `சொற்கள் (${terms.length})`], ['sources', `நூல்கள் (${sources.length})`]] as const).map(([k, l]) => (

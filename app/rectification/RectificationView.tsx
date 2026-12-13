@@ -50,7 +50,7 @@ export default function RectificationView() {
       </header>
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading || inputLoading} />
-      {error && <p className="text-rose text-sm mb-4">⚠️ {error}</p>}
+      {error && <p role="alert" className="text-rose text-sm mb-4">⚠️ {error}</p>}
 
       {result && (
         <div className="space-y-6">

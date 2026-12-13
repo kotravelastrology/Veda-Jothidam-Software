@@ -283,7 +283,7 @@ export default function AnimatedTransitsView() {
           </label>
           {busy && <span className="text-ink-soft">கணக்கிடுகிறது…</span>}
         </div>
-        {error && <p className="text-rose text-sm mt-2">⚠️ {error}</p>}
+        {error && <p role="alert" className="text-rose text-sm mt-2">⚠️ {error}</p>}
         {!party && <p className="text-[11px] text-ink-soft mt-2">முதலில் யாருடைய ஜாதகம் என்பதைத் தேர்வு செய்யுங்கள்.</p>}
       </section>
 

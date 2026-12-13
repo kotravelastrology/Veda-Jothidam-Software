@@ -270,11 +270,11 @@ export default function ClientManagementView() {
       </div>
 
       {error && (
-        <div className="bg-rose/10 border border-rose rounded-lg p-4 mb-6 text-sm text-rose">{error}</div>
+        <div role="alert" className="bg-rose/10 border border-rose rounded-lg p-4 mb-6 text-sm text-rose">{error}</div>
       )}
 
       <div className="space-y-3">
-        {loading && <p className="text-sm text-ink-soft text-center py-8">ஏற்றுகிறது…</p>}
+        {loading && <p role="status" className="text-sm text-ink-soft text-center py-8">ஏற்றுகிறது…</p>}
 
         {!loading && clients.map((client) => (
           <div key={client.profileId}

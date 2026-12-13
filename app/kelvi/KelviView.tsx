@@ -107,7 +107,7 @@ export default function KelviView() {
         </div>
       </section>
 
-      {error && <p className="text-rose-700 text-sm mb-4">⚠️ {error}</p>}
+      {error && <p role="alert" className="text-rose-700 text-sm mb-4">⚠️ {error}</p>}
 
       {result && result.chart && (
         <section className="mb-6 flex flex-col items-center bg-surface-soft border border-line rounded-lg p-5">

@@ -71,8 +71,8 @@ export default function DashaCalendarView() {
         <button type="button" onClick={() => step(1)} className="px-3 py-1 rounded border border-line text-sm">▶</button>
       </div>
 
-      {loading && <p className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
+      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
+      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <section className="bg-surface border border-line rounded-2xl p-3 text-xs">

@@ -94,7 +94,7 @@ export default function KpTransitView() {
           <button type="button" onClick={run} disabled={!party || loading} className="px-4 py-1.5 rounded bg-saffron text-ink text-sm disabled:opacity-50">{loading ? 'கணக்கிடுகிறது…' : 'கணக்கிடு'}</button>
         </div>
         {!party && <p className="text-[11px] text-ink-soft mt-2">முதலில் மேலே யாருடைய ஜாதகம் என்பதைத் தேர்வு செய்யுங்கள்.</p>}
-        {error && <p className="text-rose text-sm mt-2">⚠️ {error}</p>}
+        {error && <p role="alert" className="text-rose text-sm mt-2">⚠️ {error}</p>}
         <p className="text-[11px] text-ink-soft mt-2">நூல்: லக்னத்தை எப்போதும் பிறந்த ஊருக்குக் கணக்கிடக் கூடாது; ஜாதகர் இப்போது இருக்கும் ஊருக்கே (ப.162).</p>
       </section>
 

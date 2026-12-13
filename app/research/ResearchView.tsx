@@ -229,7 +229,7 @@ export default function ResearchView() {
         கீழே குறிக்கப்படுகிறார்கள்.
       </p>
 
-      {error && <p className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
+      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
       {status && <p className="text-sm mb-4 text-ink-soft">{status}</p>}
 
       {result && (

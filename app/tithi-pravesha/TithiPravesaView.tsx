@@ -97,7 +97,7 @@ export default function TithiPravesaView() {
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm">
         <label className="text-ink">ஆண்டு <input className="ml-2 w-24 px-2 py-1 border border-line rounded bg-bg tabular-nums" value={year} onChange={(e) => setYear(e.target.value)} /></label>
-        {error && <p className="text-rose mt-2">⚠️ {error}</p>}
+        {error && <p role="alert" className="text-rose mt-2">⚠️ {error}</p>}
       </section>
 
       {result && (
