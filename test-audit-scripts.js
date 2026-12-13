@@ -1,0 +1,15 @@
+// The phase-0 audit scripts (scripts/audit): the contrast maths against known values, and the page audit reading every page.
+const assert = require('node:assert/strict');
+const { ratio, rows } = require('./scripts/audit/contrast');
+const pages = require('./scripts/audit/pages');
+
+assert.ok(Math.abs(ratio('#000000', '#ffffff') - 21) < 1e-9, 'black on white is 21:1');
+assert.ok(Math.abs(ratio('#777777', '#ffffff') - 4.48) < 0.01, '#777 on white is 4.48:1');
+assert.equal(ratio('#123456', '#123456'), 1);
+assert.ok(rows.length > 40, 'both themes, every text colour on every background');
+assert.ok(rows.some((r) => r.theme === 'dark' && r.kind === 'planet'), 'the planet colours are checked in the dark theme');
+assert.ok(rows.filter((r) => r.theme === 'light' && r.kind === 'text' && r.fg.startsWith('ink')).every((r) => r.ok), 'the body text passes in the light theme');
+
+assert.ok(pages.rows.length >= 70, `every page is audited (${pages.rows.length})`);
+for (const r of pages.rows) assert.ok(r.page && Number.isInteger(r.score) && r.lines > 0, r.page);
+console.log('audit scripts: ok');
