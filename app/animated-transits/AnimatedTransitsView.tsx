@@ -28,10 +28,10 @@ const P_SHORT: Record<string, string> = { Sun: 'சூ', Moon: 'சந்', Mars
 const P_COLOR: Record<string, string> = { Sun: '#d97706', Moon: '#64748b', Mars: '#dc2626', Mercury: '#16a34a', Jupiter: '#ca8a04', Venus: '#db2777', Saturn: '#2563eb', Rahu: '#7c3aed', Ketu: '#0891b2', Lagna: '#111827' };
 /** The Colors dialog's planet colours are kept by two-letter name; this page names the grahas in English. */
 const ABBR: Record<string, string> = { Sun: 'Su', Moon: 'Mo', Mars: 'Ma', Mercury: 'Me', Jupiter: 'Ju', Venus: 'Ve', Saturn: 'Sa', Rahu: 'Ra', Ketu: 'Ke', Lagna: 'As' };
-/** P_COLOR with the user's choices (Options > Color Coding / the Colors dialog) laid over it. */
+/** The user's colours (Options > Color Coding / the Colors dialog), else the theme's own (globals.css --pl-*, lighter on the dark theme); P_COLOR is only the last fallback. */
 function useColors(): Record<string, string> {
   const colorOf = usePlanetColor();
-  return Object.fromEntries(Object.entries(P_COLOR).map(([id, fallback]) => [id, colorOf(ABBR[id], fallback) ?? fallback]));
+  return Object.fromEntries(Object.entries(P_COLOR).map(([id, fallback]) => [id, colorOf(ABBR[id], `var(--pl-${ABBR[id]})`) ?? fallback]));
 }
 const LEVEL_TA: Record<string, string> = { Dasha: 'தசை', Bhukti: 'புக்தி', Antara: 'அந்தரம்', Sookshma: 'சூக்ஷ்மம்', Prana: 'பிராணன்' };
 const UNITS: [string, string][] = [['10 Years', '10 ஆண்டு'], ['Year', 'ஆண்டு'], ['Month', 'மாதம்'], ['Week', 'வாரம்'], ['Day', 'நாள்'], ['Ascendant', 'லக்னம்'], ['Navamsha', 'நவாம்சம்'], ['Hours', 'மணி'], ['10 Minutes', '10 நிமிடம்'], ['Minutes', 'நிமிடம்'], ['10 Seconds', '10 விநாடி'], ['Seconds', 'விநாடி']];

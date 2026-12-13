@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { childrenOf, chainAt, localText, MAX_LEVELS } from '@/src/dasha/dashaDrill';
 import { DASHA_LEVEL_TA } from '@/src/sources/tamilNames';
 import { ABBR } from '@/src/worksheet/dashaList';
-import { PLANET_COLOR, PLANET_TA } from '../worksheet/worksheetStyle';
+import { PLANET_TA } from '../worksheet/worksheetStyle';
+import { useWorksheetColor } from '../worksheet/useWorksheetColor';
 
 /**
  * The dasha periods to five levels, one tap at a time: a tap on a period opens the nine inside it (தசை → புக்தி → அந்தரம் →
@@ -57,10 +58,11 @@ interface NodeProps {
 }
 
 function Node({ period, level, path, open, toggle, nowJd, offset }: NodeProps) {
+  const colorOf = useWorksheetColor();
   const isOpen = open.has(path);
   const leaf = level >= MAX_LEVELS;
   const running = period.startJd <= nowJd && nowJd < period.endJd;
-  const color = PLANET_COLOR[ABBR[period.lord]];
+  const color = colorOf(ABBR[period.lord]);
   const kids = isOpen && !leaf ? childrenOf(period) : [];
   const started = period.fullStartJd !== undefined;
   return (

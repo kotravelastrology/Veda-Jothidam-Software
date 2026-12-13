@@ -9,6 +9,8 @@ assert.equal(ratio('#123456', '#123456'), 1);
 assert.ok(rows.length > 40, 'both themes, every text colour on every background');
 assert.ok(rows.some((r) => r.theme === 'dark' && r.kind === 'planet'), 'the planet colours are checked in the dark theme');
 assert.ok(rows.filter((r) => r.theme === 'light' && r.kind === 'text' && r.fg.startsWith('ink')).every((r) => r.ok), 'the body text passes in the light theme');
+// phase 2: every token pair and every planet colour keeps 4.5:1 in both themes (a new colour that fails breaks the build)
+assert.deepEqual(rows.filter((r) => !r.ok).map((r) => `${r.theme} ${r.fg} on ${r.bg}`), []);
 
 assert.ok(pages.rows.length >= 70, `every page is audited (${pages.rows.length})`);
 for (const r of pages.rows) assert.ok(r.page && Number.isInteger(r.score) && r.lines > 0, r.page);

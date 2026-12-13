@@ -4,7 +4,7 @@ import { PLANET_TA as BASE_PLANET_TA } from '@/src/sources/tamilNames';
 
 /** Planet colours, close to PL9's (Mars red, Mercury green, Jupiter orange, Venus magenta, Saturn blue). */
 export const PLANET_COLOR: Record<string, string> = {
-  Su: '#b45309', Mo: '#374151', Ma: '#dc2626', Me: '#15803d', Ju: '#d97706', Ve: '#c026d3', Sa: '#2563eb',
+  Su: '#b45309', Mo: '#374151', Ma: '#dc2626', Me: '#15803d', Ju: '#8a6a00', Ve: '#c026d3', Sa: '#2563eb',
   Ra: '#6b7280', Ke: '#6b7280', As: '#7c2d12', Gk: '#78716c',
 };
 

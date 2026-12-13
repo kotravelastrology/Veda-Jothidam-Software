@@ -21,11 +21,12 @@ const TEXT = ['ink', 'ink-soft', 'saffron', 'indigo', 'rose', 'teal'];
 const BG = ['bg', 'surface', 'surface-2'];
 const SOFT = { saffron: 'saffron-soft', indigo: 'indigo-soft', rose: 'rose-soft', teal: 'teal-soft' };
 
-const planetColours = () => {
-  const out = {};
-  const ws = fs.readFileSync(path.join(__dirname, '../../app/worksheet/worksheetStyle.ts'), 'utf8');
-  for (const m of ws.matchAll(/\b([A-Z][a-z]):\s*'(#[0-9a-fA-F]{6})'/g)) out[m[1]] = m[2];
-  return out;
+// the planet colours are theme variables (--pl-Su ...): the :root set for the light theme, the data-theme="dark" set for the dark one
+const planetColours = (theme) => {
+  const re = theme === 'dark' ? /:root\[data-theme="dark"\]\s*\{([^}]*--pl-[^}]*)\}/ : /(?:^|\n):root\s*\{([^}]*--pl-[^}]*)\}/;
+  const m = css.match(re);
+  if (!m) throw new Error(`planet colours not found for ${theme}`);
+  return Object.fromEntries([...m[1].matchAll(/--pl-([A-Za-z]+):\s*(#[0-9a-fA-F]{6})/g)].map((x) => [x[1], x[2]]));
 };
 
 const rows = [];
@@ -35,7 +36,7 @@ for (const [theme, t] of [['light', light], ['dark', dark]]) {
     rows.push({ theme, kind: 'text', fg: `${fg} ${t[fg]}`, bg: `${bg} ${t[bg]}`, ratio: ratio(t[fg], t[bg]), need: 4.5 });
   }
   for (const [fg, soft] of Object.entries(SOFT)) if (t[fg] && t[soft]) rows.push({ theme, kind: 'chip', fg: `${fg} ${t[fg]}`, bg: `${soft} ${t[soft]}`, ratio: ratio(t[fg], t[soft]), need: 4.5 });
-  for (const [k, c] of Object.entries(planetColours())) rows.push({ theme, kind: 'planet', fg: `${k} ${c}`, bg: `surface ${t.surface}`, ratio: ratio(c, t.surface), need: 4.5 });
+  for (const [k, c] of Object.entries(planetColours(theme))) rows.push({ theme, kind: 'planet', fg: `${k} ${c}`, bg: `surface ${t.surface}`, ratio: ratio(c, t.surface), need: 4.5 });
 }
 rows.forEach((r) => { r.ok = r.ratio >= r.need; });
 

@@ -9,7 +9,8 @@ import { citeTa } from '@/src/sources/citeTa';
 import { ABBR } from '@/src/worksheet/dashaList';
 import { chainAt, columns, localText, MAX_LEVELS } from '@/src/dasha/dashaDrill';
 import { WorksheetChart, type ChartEntry, type HouseBadge } from '../worksheet/WorksheetChart';
-import { DIGNITY_TA, PLANET_COLOR, TONE_CLASS } from '../worksheet/worksheetStyle';
+import { DIGNITY_TA, TONE_CLASS } from '../worksheet/worksheetStyle';
+import { useWorksheetColor } from '../worksheet/useWorksheetColor';
 import { computeDashaBrowser, computeDashaMoment } from './actions';
 import { PageEyebrow } from '@/src/ui/PageEyebrow';
 import { DASHA_LEVEL_TA as LEVEL_TA } from '@/src/sources/tamilNames';
@@ -25,6 +26,7 @@ import { dmyHm } from '../dasha-timeline/DashaTree';
 interface Period { lord: string; startJd: number; endJd: number; selected?: boolean; current?: boolean }
 
 export default function DashaBrowserView() {
+  const colorOf = useWorksheetColor();
   const { settings } = useSettings();
   const { party, setParty, isNew } = useChartParty();
   const [data, setData] = useState<any>(null);
@@ -163,7 +165,7 @@ export default function DashaBrowserView() {
             {chain.map((p, i) => (
               <span key={i}>
                 {i > 0 && <span className="text-ink-soft"> › </span>}
-                <span className="font-semibold" style={{ color: PLANET_COLOR[ABBR[p.lord]] }}>{data.planetTa[p.lord]}</span>
+                <span className="font-semibold" style={{ color: colorOf(ABBR[p.lord]) }}>{data.planetTa[p.lord]}</span>
                 <span className="text-[10px] text-ink-soft"> ({LEVEL_TA[i]})</span>
               </span>
             ))}
@@ -196,7 +198,7 @@ export default function DashaBrowserView() {
                           className={`w-full text-left rounded-lg border px-2 py-1 leading-tight transition ${p.selected ? 'border-saffron bg-saffron/25 shadow-sm' : 'border-line bg-surface hover:border-saffron/60 hover:bg-saffron/10'}`}
                         >
                           <span className="flex items-center justify-between gap-1">
-                            <span className="text-sm font-semibold" style={{ color: PLANET_COLOR[ABBR[p.lord]] }}>{data.planetTa[p.lord]}</span>
+                            <span className="text-sm font-semibold" style={{ color: colorOf(ABBR[p.lord]) }}>{data.planetTa[p.lord]}</span>
                             {p.current && <span className="text-[9px] rounded-full bg-rose/15 text-rose px-1.5">நடப்பு</span>}
                           </span>
                           <span className="block text-[10px] leading-snug text-ink-soft tabular-nums">{dmyHm(localText(p.startJd, offset))}</span>
@@ -240,7 +242,7 @@ export default function DashaBrowserView() {
                       const isLord = chain.some((p) => p.lord === m.id);
                       return (
                         <tr key={m.id} className={`border-b border-line/40 ${isLord ? 'bg-saffron/15 font-semibold' : ''}`}>
-                          <td className="py-0.5 pr-1" style={{ color: PLANET_COLOR[m.abbr] }}>{m.abbr}</td>
+                          <td className="py-0.5 pr-1" style={{ color: colorOf(m.abbr) }}>{m.abbr}</td>
                           <td className="py-0.5 pr-1">{m.signTa}</td>
                           <td className="py-0.5 pr-1 tabular-nums">{m.house}</td>
                           <td className={`py-0.5 ${d ? TONE_CLASS[d.tone] : 'text-ink-soft'}`}>{d?.label ?? '—'}</td>

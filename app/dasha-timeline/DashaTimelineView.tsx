@@ -9,7 +9,8 @@ import { citeTa } from '@/src/sources/citeTa';
 import { chainAt, localText, MAX_LEVELS } from '@/src/dasha/dashaDrill';
 import { DASHA_LEVEL_TA, NAKSHATRA_TA } from '@/src/sources/tamilNames';
 import { ABBR } from '@/src/worksheet/dashaList';
-import { PLANET_COLOR, PLANET_TA } from '../worksheet/worksheetStyle';
+import { PLANET_TA } from '../worksheet/worksheetStyle';
+import { useWorksheetColor } from '../worksheet/useWorksheetColor';
 import { computeDashaTimeline } from './actions';
 import { withLocalFallback, localDashaTimeline } from '@/src/offline/localEngine';
 import { DeviceChip } from '@/src/offline/DeviceChip';
@@ -33,6 +34,7 @@ function fieldToJd(value: string, offsetMinutes: number): number | null {
 const jdToField = (jd: number, offsetMinutes: number) => localText(jd, offsetMinutes).replace(' ', 'T');
 
 export default function DashaTimelineView() {
+  const colorOf = useWorksheetColor();
   const { settings } = useSettings();
   // The chart: the open chart by itself, or one chosen here (src/ui/PartyChooser.tsx); a hand-entered chart takes the settings'
   // ayanamsha, house system and nodes, a saved profile the ones it was saved with.
@@ -103,7 +105,7 @@ export default function DashaTimelineView() {
             </div>
             <div className="rounded-xl border border-line bg-surface px-3 py-2">
               <p className="text-[11px] font-semibold text-ink-soft">பிறந்த தசை</p>
-              <p className="text-[15px] font-bold" style={{ color: PLANET_COLOR[ABBR[data.startingLord]] }}>{PLANET_TA[data.startingLord]}</p>
+              <p className="text-[15px] font-bold" style={{ color: colorOf(ABBR[data.startingLord]) }}>{PLANET_TA[data.startingLord]}</p>
             </div>
             <div className="rounded-xl border border-line bg-surface px-3 py-2">
               <p className="text-[11px] font-semibold text-ink-soft">பிறப்பில் தசா இருப்பு</p>
@@ -132,7 +134,7 @@ export default function DashaTimelineView() {
               {chain.map((p, i) => (
                 <li key={i} className="min-w-0 rounded-xl border border-line bg-surface-2/40 px-2.5 py-1.5">
                   <p className="text-[10px] font-semibold text-ink-soft">{DASHA_LEVEL_TA[i]}</p>
-                  <p className="text-sm font-bold" style={{ color: PLANET_COLOR[ABBR[p.lord]] }}>{PLANET_TA[p.lord]}</p>
+                  <p className="text-sm font-bold" style={{ color: colorOf(ABBR[p.lord]) }}>{PLANET_TA[p.lord]}</p>
                   <p className="text-[11px] leading-snug tabular-nums text-ink">{dmyHm(localText(p.startJd, offset))}</p>
                   <p className="text-[11px] leading-snug tabular-nums text-ink">→ {dmyHm(localText(p.endJd, offset))}</p>
                   <p className="text-[10px] text-ink-soft">{spanText(p.endJd - p.startJd)}</p>

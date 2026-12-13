@@ -8,13 +8,13 @@
   --ink-soft: #5b4636;
   --line: #ecdcc0;
 
-  --saffron: #c96a12;
+  --saffron: #9f540e; /* was #c96a12 (3.3-3.8:1 as text); 4.5:1 on every light background, and white on it too */
   --saffron-soft: #fbe4bf;
   --indigo: #4b3f72;
   --indigo-soft: #e8e3f5;
   --rose: #b23a2e;
   --rose-soft: #f6ddd8;
-  --teal: #1f7a5c;
+  --teal: #1e785a;
   --teal-soft: #dcf0e7;
 
   /* the top bar and the status bar: dark in both themes */
@@ -155,7 +155,7 @@ body { text-rendering: optimizeLegibility; font-kerning: normal; }
 
 /* Planet colours on the charts (app/worksheet/useWorksheetColor.ts); lighter ones in the dark theme so the Moon and the lagna stay
    readable. A colour chosen in the Colors dialog replaces these. */
-:root { --pl-Su: #b45309; --pl-Mo: #374151; --pl-Ma: #dc2626; --pl-Me: #15803d; --pl-Ju: #d97706; --pl-Ve: #c026d3; --pl-Sa: #2563eb; --pl-Ra: #6b7280; --pl-Ke: #6b7280; --pl-As: #7c2d12; --pl-Gk: #78716c; }
+:root { --pl-Su: #b45309; --pl-Mo: #374151; --pl-Ma: #dc2626; --pl-Me: #15803d; --pl-Ju: #8a6a00; --pl-Ve: #c026d3; --pl-Sa: #2563eb; --pl-Ra: #6b7280; --pl-Ke: #6b7280; --pl-As: #7c2d12; --pl-Gk: #78716c; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pl-Su: #f59e0b; --pl-Mo: #e5e7eb; --pl-Ma: #f87171; --pl-Me: #4ade80; --pl-Ju: #fbbf24; --pl-Ve: #e879f9; --pl-Sa: #60a5fa; --pl-Ra: #a8a29e; --pl-Ke: #a8a29e; --pl-As: #fdba74; --pl-Gk: #d6d3d1; } }
 :root[data-theme="dark"] { --pl-Su: #f59e0b; --pl-Mo: #e5e7eb; --pl-Ma: #f87171; --pl-Me: #4ade80; --pl-Ju: #fbbf24; --pl-Ve: #e879f9; --pl-Sa: #60a5fa; --pl-Ra: #a8a29e; --pl-Ke: #a8a29e; --pl-As: #fdba74; --pl-Gk: #d6d3d1; }
 

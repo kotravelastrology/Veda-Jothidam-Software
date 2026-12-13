@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { childrenOf, localText } from '@/src/dasha/dashaDrill';
 import { ABBR } from '@/src/worksheet/dashaList';
-import { PLANET_COLOR, PLANET_TA } from '../worksheet/worksheetStyle';
+import { PLANET_TA } from '../worksheet/worksheetStyle';
+import { useWorksheetColor } from '../worksheet/useWorksheetColor';
 import { dmyHm, spanText, type TreePeriod } from './DashaTree';
 
 const YEAR_DAYS = 365.2425;
@@ -15,6 +16,7 @@ function Bar({ segs, spanStart, spanDays, markJd, markLabel, selected, onPick, o
   segs: Seg[]; spanStart: number; spanDays: number; markJd: number; markLabel: string;
   selected: number | null; onPick?: (i: number) => void; offset: number; ageOf: (jd: number) => number; height: string;
 }) {
+  const colorOf = useWorksheetColor();
   const markPct = ((markJd - spanStart) / spanDays) * 100;
   const inside = markPct >= 0 && markPct <= 100;
   return (
@@ -41,7 +43,7 @@ function Bar({ segs, spanStart, spanDays, markJd, markLabel, selected, onPick, o
               aria-label={label}
               title={label}
               className={`relative flex min-w-0 items-center justify-center overflow-hidden text-[11px] font-bold text-white transition-[opacity,filter] enabled:hover:brightness-110 disabled:cursor-default ${selected === i ? 'ring-2 ring-inset ring-ink' : ''}`}
-              style={{ width: `${widthPct}%`, backgroundColor: PLANET_COLOR[abbr], opacity: here || selected === i ? 1 : 0.62 }}
+              style={{ width: `${widthPct}%`, backgroundColor: colorOf(abbr), opacity: here || selected === i ? 1 : 0.62 }}
             >
               <span className="truncate px-0.5">{widthPct > 6 ? PLANET_TA[s.lord] : widthPct > 3 ? abbr : ''}</span>
             </button>
@@ -61,6 +63,7 @@ function Bar({ segs, spanStart, spanDays, markJd, markLabel, selected, onPick, o
 export function DashaLifeMap({ mahadashas, birthJd, asOfJd, offset, asOfLabel }: {
   mahadashas: TreePeriod[]; birthJd: number; asOfJd: number; offset: number; asOfLabel: string;
 }) {
+  const colorOf = useWorksheetColor();
   const runningIndex = useMemo(() => {
     const i = mahadashas.findIndex((m) => m.startJd <= asOfJd && asOfJd < m.endJd);
     return i >= 0 ? i : null;
@@ -108,14 +111,14 @@ export function DashaLifeMap({ mahadashas, birthJd, asOfJd, offset, asOfLabel }:
       {sel && subs.length > 0 && (
         <div className="mt-2 rounded-xl border border-line bg-surface-2/40 p-2.5" data-testid="dasha-life-map-detail">
           <p className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3 text-xs text-ink">
-            <span><strong style={{ color: PLANET_COLOR[ABBR[sel.lord as keyof typeof ABBR]] }}>{PLANET_TA[sel.lord]} தசை</strong> · {dmyHm(localText(sel.startJd, offset)).slice(0, 10)} → {dmyHm(localText(sel.endJd, offset)).slice(0, 10)}</span>
+            <span><strong style={{ color: colorOf(ABBR[sel.lord as keyof typeof ABBR]) }}>{PLANET_TA[sel.lord]} தசை</strong> · {dmyHm(localText(sel.startJd, offset)).slice(0, 10)} → {dmyHm(localText(sel.endJd, offset)).slice(0, 10)}</span>
             <span className="tabular-nums text-ink-soft">வயது {ageOf(sel.startJd).toFixed(1)} – {ageOf(sel.endJd).toFixed(1)} · {spanText(sel.endJd - sel.startJd)}</span>
           </p>
           <Bar segs={subs} spanStart={subStart} spanDays={subDays} markJd={asOfJd} markLabel={asOfLabel} selected={null} offset={offset} ageOf={ageOf} height="h-8" />
           <div className="mt-1.5 grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10px] tabular-nums text-ink-soft sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9">
             {subs.map((s) => (
               <span key={`${s.lord}-${s.startJd}`} className={`whitespace-nowrap ${s.startJd <= asOfJd && asOfJd < s.endJd ? 'font-semibold text-ink' : ''}`}>
-                <span style={{ color: PLANET_COLOR[ABBR[s.lord as keyof typeof ABBR]] }}>●</span> {PLANET_TA[s.lord]} {dmyHm(localText(s.startJd, offset)).slice(3, 10)}
+                <span style={{ color: colorOf(ABBR[s.lord as keyof typeof ABBR]) }}>●</span> {PLANET_TA[s.lord]} {dmyHm(localText(s.startJd, offset)).slice(3, 10)}
               </span>
             ))}
           </div>

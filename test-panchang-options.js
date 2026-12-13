@@ -64,6 +64,6 @@ assert.match(panel, /wheelAscendant: 'pl9'/);
 assert.match(panel, /merged\.wheelAscendant !== '9' && merged\.wheelAscendant !== '12'/);
 // Color Coding: the transit wheel and its table take the Colors dialog's planet colours (two-letter names), the old list only as the fallback
 assert.match(wheel, /usePlanetColor/);
-assert.match(wheel, /colorOf\(ABBR\[id\], fallback\)/);
+assert.match(wheel, /colorOf\(ABBR\[id\], `var\(--pl-\$\{ABBR\[id\]\}\)`\)/, 'the theme colour (--pl-*) is the default, so the dark theme gets its lighter one');
 assert.doesNotMatch(wheel.slice(wheel.indexOf('function Wheel')), /[^.]P_COLOR\[/, 'no direct P_COLOR lookups left in the wheel or the panel');
 console.log('panchang options: ok');
