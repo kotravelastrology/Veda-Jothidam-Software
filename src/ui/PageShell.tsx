@@ -16,6 +16,7 @@ export function PageShell({
   loadingText = 'கணக்கிடப்படுகிறது…',
   error,
   source,
+  width = 'wide',
   children,
 }: {
   title: ReactNode;
@@ -25,10 +26,12 @@ export function PageShell({
   loadingText?: string;
   error?: string | null;
   source?: ReactNode;
+  /** narrow = the calculation pages of one column (max-w-3xl); wide = the tables and the worksheet (max-w-5xl) */
+  width?: 'narrow' | 'wide';
   children?: ReactNode;
 }) {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6">
+    <div className={`mx-auto min-h-screen px-4 py-6 ${width === 'narrow' ? 'max-w-3xl' : 'max-w-5xl'}`}>
       <PageEyebrow fallback={eyebrowFallback} />
       <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">{title}</h1>
       {intro && <p className="mt-1 max-w-2xl text-sm text-ink-soft">{intro}</p>}

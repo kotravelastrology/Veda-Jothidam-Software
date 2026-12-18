@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeNavamshaYears } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * Navamsha counts ("Navamsha Ages"): the 108 navamshas of 3d20' round the zodiac from Aries; the count from the
@@ -32,19 +32,18 @@ export default function NavamshaYearsView() {
   }, [party]);
 
   return (
-    <div className="min-h-screen p-6 max-w-3xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Navamsha counts" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">நவாம்ச எண்ணிக்கை (நவாம்ச வயது)</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-2xl">
+    <PageShell
+        width="narrow"
+        eyebrowFallback="Navamsha counts"
+        title={'நவாம்ச எண்ணிக்கை (நவாம்ச வயது)'}
+        intro={<>
           ராசி மண்டலத்தின் 108 நவாம்சங்களை (ஒவ்வொன்றும் 3°20′) மேஷத்திலிருந்து எண்ணி, லக்ன நவாம்சத்திலிருந்து ஒவ்வொரு கிரகத்தின் நவாம்சம் வரை இரு முனையும் சேர்த்து எண்ணுவது (லக்னம் = 1 — PL9 காட்டும் எண்); அதேபோல் கிரகத்திலிருந்து லக்னம் வரை.
-          ஒரு நவாம்சம் ஒரு வயது என்று நூல்கள் எடுக்கின்றன. எந்த நூல் எதைச் சொல்கிறது என்பது கீழே; இங்கே பலன் சொல்லப்படவில்லை.
-        </p>
-      </header>
-
+            ஒரு நவாம்சம் ஒரு வயது என்று நூல்கள் எடுக்கின்றன. எந்த நூல் எதைச் சொல்கிறது என்பது கீழே; இங்கே பலன் சொல்லப்படவில்லை.
+          </>}
+        loading={loading}
+        error={error}
+      >
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <>
@@ -80,6 +79,6 @@ export default function NavamshaYearsView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }
