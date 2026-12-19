@@ -5,7 +5,7 @@ import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeKpLuckyTime, loadKpLuckyTopics } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
 import { RASI_TA as SIGN_TA } from '@/src/sources/tamilNames';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 import { useHerePlace } from '@/src/ui/useHerePlace';
 import { useSettings, toDashaOptions } from '@/src/ui/SettingsPanel';
 
@@ -67,15 +67,15 @@ export default function KpLuckyTimeView() {
   const asc = result?.ascendant ? result.ascendant.filter((a: any) => !onlyBoth || !result.moon || a.withinMoonWindow) : null;
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="KP · Reader V · lucky timings" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">KP நல்ல நேரம் — தொடங்க வேண்டிய தருணம்</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          ஒரு செயலுக்கு நூல் சொல்லும் வீடுகளைக் குறிக்கும் கிரகங்களே (நூல் தவிர்க்கச் சொல்லும் வீடுகளைக் குறிக்காதவை) காலத்தைத் தருகின்றன: தசை-புக்தி-அந்தரம் அவர்களாக இருக்கும் காலம்; சந்திரன் அவர்களின் நட்சத்திரம்-உபத்தில் செல்லும் நாளும் மணிகளும்;
-          லக்னம் அவர்களின் ராசி-நட்சத்திரம்-உபத்தில் எழும் நிமிடங்கள் (நூல் ப.219-234). இங்கு இந்த நிபந்தனைகள் மட்டும் பட்டியலிடப்படுகின்றன; செயல் வெற்றி பெறும் என்று சொல்வதில்லை — நூலே "ஜாதகம் அனுமதித்தால் மட்டும்" என்கிறது.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="KP · Reader V · lucky timings"
+      title={'KP நல்ல நேரம் — தொடங்க வேண்டிய தருணம்'}
+      intro={<>
+            ஒரு செயலுக்கு நூல் சொல்லும் வீடுகளைக் குறிக்கும் கிரகங்களே (நூல் தவிர்க்கச் சொல்லும் வீடுகளைக் குறிக்காதவை) காலத்தைத் தருகின்றன: தசை-புக்தி-அந்தரம் அவர்களாக இருக்கும் காலம்; சந்திரன் அவர்களின் நட்சத்திரம்-உபத்தில் செல்லும் நாளும் மணிகளும்;
+            லக்னம் அவர்களின் ராசி-நட்சத்திரம்-உபத்தில் எழும் நிமிடங்கள் (நூல் ப.219-234). இங்கு இந்த நிபந்தனைகள் மட்டும் பட்டியலிடப்படுகின்றன; செயல் வெற்றி பெறும் என்று சொல்வதில்லை — நூலே "ஜாதகம் அனுமதித்தால் மட்டும்" என்கிறது.
+      </>}
+    >
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); setResult(null); }} loading={loading} />
 
@@ -149,6 +149,6 @@ export default function KpLuckyTimeView() {
           <p className="text-[11px] text-ink-soft">நூல்: இதே நேரம் மற்றவருக்கும் நல்லதாகாது — அவரவர் ஜாதகத்தின் குறிகாட்டிகளே (ப.229).</p>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

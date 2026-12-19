@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { computeKpRuling, type KpRulingMode } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
 import { RASI_TA as SIGN_TA } from '@/src/sources/tamilNames';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 import { useHerePlace } from '@/src/ui/useHerePlace';
 
 /**
@@ -93,15 +93,15 @@ export default function KpRulingView() {
   );
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="KP · Reader VI · ruling planets" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">ஆளும் கிரகங்கள் — நேரம் காணுதல்</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          தீர்ப்பு நேரத்தின் ஆளும் கிரகங்களையே ராசி, நட்சத்திரம், உப அதிபதிகளாகக் கொண்ட இராசிப் புள்ளியை, நிகழ்வின் கால அளவுக்கேற்ப லக்னம் / சந்திரன் / சூரியன் / குரு எப்போது அடைகிறது என்று நூல் (ப.123-142) பார்க்கிறது.
-          பிறந்த நேரம் தெரியாதபோது, தெரிந்த நேர வரம்புக்குள் எந்த லக்னப் புள்ளிகள் எழுந்தன என்றும் இதே முறையால் காணலாம். பதில் அல்ல; புள்ளிகளையும் நேரங்களையும் மட்டும் காட்டுகிறது.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="KP · Reader VI · ruling planets"
+      title={'ஆளும் கிரகங்கள் — நேரம் காணுதல்'}
+      intro={<>
+            தீர்ப்பு நேரத்தின் ஆளும் கிரகங்களையே ராசி, நட்சத்திரம், உப அதிபதிகளாகக் கொண்ட இராசிப் புள்ளியை, நிகழ்வின் கால அளவுக்கேற்ப லக்னம் / சந்திரன் / சூரியன் / குரு எப்போது அடைகிறது என்று நூல் (ப.123-142) பார்க்கிறது.
+            பிறந்த நேரம் தெரியாதபோது, தெரிந்த நேர வரம்புக்குள் எந்த லக்னப் புள்ளிகள் எழுந்தன என்றும் இதே முறையால் காணலாம். பதில் அல்ல; புள்ளிகளையும் நேரங்களையும் மட்டும் காட்டுகிறது.
+      </>}
+    >
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm">
         <div className="flex flex-wrap gap-3 items-end text-xs text-ink-soft">
@@ -144,6 +144,6 @@ export default function KpRulingView() {
           <p className="text-[11px] text-ink-soft">நூலின் நேரங்கள் அட்டவணைக் கணக்கால் வந்தவை; இங்கு துல்லியக் கணக்கு என்பதால் சில நொடிகள் முதல் ஓரிரு நிமிடம் வரை வேறுபடலாம். நூல் மேலும் கேட்கும் நிபந்தனைகளை (கேள்வியின் வீடுகளைக் குறிக்கும் கிரகங்கள்) <a className="underline" href="/kp-horary">KP பிரச்னம்</a> பக்கத்தில் காணலாம்.</p>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

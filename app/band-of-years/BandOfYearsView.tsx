@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeBandOfYears } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * The band of years: Lal Kitab's 35-year cycle of planets, each ruling a band
@@ -59,20 +59,20 @@ export default function BandOfYearsView() {
   const now = O?.now;
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Band of Years" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">ஆண்டுப் பட்டை — 35 ஆண்டுச் சுற்று</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          லால் கிதாப்: ஒவ்வொரு கிரகமும் வாழ்க்கையின் சில ஆண்டுகளை ஆள்கிறது; ஒன்பது கிரகங்களும் சேர்ந்து 35 ஆண்டு, வாழ்நாளில் மூன்று சுற்று.
-          காலங்கள் கணக்கு; பலன்கள் நூல்களின் கூற்று — இந்த மென்பொருளின் முன்கணிப்பு அல்ல.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Band of Years"
+      title={'ஆண்டுப் பட்டை — 35 ஆண்டுச் சுற்று'}
+      intro={<>
+            லால் கிதாப்: ஒவ்வொரு கிரகமும் வாழ்க்கையின் சில ஆண்டுகளை ஆள்கிறது; ஒன்பது கிரகங்களும் சேர்ந்து 35 ஆண்டு, வாழ்நாளில் மூன்று சுற்று.
+            காலங்கள் கணக்கு; பலன்கள் நூல்களின் கூற்று — இந்த மென்பொருளின் முன்கணிப்பு அல்ல.
+      </>}
+      loading={loading}
+      error={error}
+    >
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
 
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <>
@@ -180,6 +180,6 @@ export default function BandOfYearsView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

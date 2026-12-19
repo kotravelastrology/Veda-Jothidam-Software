@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeBphsRashiDasha, loadBphsRashiDeclared, loadBphsRashiSystems } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * The sign dashas of BPHS chapter 46 with a complete printed rule: Chara, Sthira (Brahma Graha), Yogardha and
@@ -44,14 +44,16 @@ export default function BphsRashiDashasView() {
   const running = (p: any) => p.startDate <= today && today < p.endDate;
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="BPHS chapter 46 sign dashas" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">ராசி தசைகள் — பராசரர் (BPHS அத்.46)</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          சர, ஸ்திர, யோகார்த்த, மண்டூக, தீர்க்க, லக்னாதி தசைகள் — நூலில் அச்சிட்ட விதிப்படி. லக்னாதி தவிர மற்றவை பிறப்பிலிருந்தே தொடங்கும் (இருப்பு இல்லை); லக்னாதியில் முதல் தசையின் இருப்பு உண்டு. நூலின் எடுத்துக்காட்டு அட்டவணையுடன் ஒத்துப்போகாத கட்டங்கள் (சர: விருச்சிகம், மகரம்; யோகார்த்த: சிம்மம்) சோதனைக் கோப்பில் பதிவு செய்யப்பட்டுள்ளன.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="BPHS chapter 46 sign dashas"
+      title={'ராசி தசைகள் — பராசரர் (BPHS அத்.46)'}
+      intro={<>
+            சர, ஸ்திர, யோகார்த்த, மண்டூக, தீர்க்க, லக்னாதி தசைகள் — நூலில் அச்சிட்ட விதிப்படி. லக்னாதி தவிர மற்றவை பிறப்பிலிருந்தே தொடங்கும் (இருப்பு இல்லை); லக்னாதியில் முதல் தசையின் இருப்பு உண்டு. நூலின் எடுத்துக்காட்டு அட்டவணையுடன் ஒத்துப்போகாத கட்டங்கள் (சர: விருச்சிகம், மகரம்; யோகார்த்த: சிம்மம்) சோதனைக் கோப்பில் பதிவு செய்யப்பட்டுள்ளன.
+      </>}
+      loading={loading}
+      error={error}
+    >
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm">
         <div className="flex flex-wrap gap-1.5 mb-2">
@@ -64,8 +66,6 @@ export default function BphsRashiDashasView() {
       </section>
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm">
@@ -103,6 +103,6 @@ export default function BphsRashiDashasView() {
           {Object.entries(declared).map(([k, v]) => <li key={k}><strong className="text-ink">{k}</strong>: {v}</li>)}
         </ul>
       </section>
-    </div>
+    </PageShell>
   );
 }

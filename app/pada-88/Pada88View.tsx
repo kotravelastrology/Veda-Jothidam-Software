@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computePada88 } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * The 88th nakshatra pada: 87 quarters on from the natal Moon's. Raj Kumar and
@@ -50,20 +50,20 @@ export default function Pada88View() {
   const s = result?.statements;
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="88th Nakshatra Pada" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">88-வது நட்சத்திர பாதம்</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          பிறப்பில் சந்திரன் இருந்த பாதத்திலிருந்து (அதுவே 1) 88-வது பாதம் — ஒரு கிரகம் அதைக் கடக்கும் காலம், சந்திரன் அதில் இருக்கும் நேரம்.
-          காலங்கள் வானியல் கணக்கு; பலன்கள் நூல்களின் கூற்று — இந்த மென்பொருளின் முன்கணிப்பு அல்ல.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="88th Nakshatra Pada"
+      title={'88-வது நட்சத்திர பாதம்'}
+      intro={<>
+            பிறப்பில் சந்திரன் இருந்த பாதத்திலிருந்து (அதுவே 1) 88-வது பாதம் — ஒரு கிரகம் அதைக் கடக்கும் காலம், சந்திரன் அதில் இருக்கும் நேரம்.
+            காலங்கள் வானியல் கணக்கு; பலன்கள் நூல்களின் கூற்று — இந்த மென்பொருளின் முன்கணிப்பு அல்ல.
+      </>}
+      loading={loading}
+      error={error}
+    >
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
 
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <>
@@ -153,6 +153,6 @@ export default function Pada88View() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

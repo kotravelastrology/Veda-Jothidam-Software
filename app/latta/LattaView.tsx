@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeLatta } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * Latta: the star each transiting planet kicks, and when one kicks the natal
@@ -101,20 +101,20 @@ export default function LattaView() {
   );
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Latta" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">லத்தை — கிரகங்களின் "உதை"</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          கோசாரத்தில் ஒவ்வொரு கிரகமும் தான் இருக்கும் நட்சத்திரத்திலிருந்து குறிப்பிட்ட எண்ணிக்கையில் உள்ள நட்சத்திரத்தை "உதைக்கிறது". அது ஜன்ம நட்சத்திரமானால் தீய பலன் என்கின்றன நூல்கள் (பலதீபிகை 26.42-47).
-          காலங்கள் வானியல் கணக்கு; பலன்கள் நூல்களின் கூற்று — இந்த மென்பொருளின் முன்கணிப்பு அல்ல.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Latta"
+      title={'லத்தை — கிரகங்களின் "உதை"'}
+      intro={<>
+            கோசாரத்தில் ஒவ்வொரு கிரகமும் தான் இருக்கும் நட்சத்திரத்திலிருந்து குறிப்பிட்ட எண்ணிக்கையில் உள்ள நட்சத்திரத்தை "உதைக்கிறது". அது ஜன்ம நட்சத்திரமானால் தீய பலன் என்கின்றன நூல்கள் (பலதீபிகை 26.42-47).
+            காலங்கள் வானியல் கணக்கு; பலன்கள் நூல்களின் கூற்று — இந்த மென்பொருளின் முன்கணிப்பு அல்ல.
+      </>}
+      loading={loading}
+      error={error}
+    >
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
 
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <>
@@ -212,6 +212,6 @@ export default function LattaView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

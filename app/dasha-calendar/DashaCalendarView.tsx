@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { useSettings, toDashaOptions } from '@/src/ui/SettingsPanel';
 import { computeDashaCalendar } from './actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * PL9's Calendar worksheet: a month laid out as a calendar, with the dasha combination (Mahadasha-Antardasha) written on
@@ -53,15 +53,17 @@ export default function DashaCalendarView() {
   for (const d of result?.days ?? []) changesByDay.set(d.day, d.changes);
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Calendar" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">தசா நாட்காட்டி (Calendar)</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-2xl">
-          ஒவ்வொரு நாளிலும் புதிய மகாதசை–அந்தரதசை தொடங்கினால் அந்த நாளில் அது குறிக்கப்படும் (PL9 "Calendar" வடிவம்: "Su-Ra" = சூரிய மகாதசை, ராகு அந்தரதசை).
-          தசை ஆண்டு, சமன் முறை ஆகியவை அமைப்புகளில் உள்ளபடி.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Calendar"
+      title={'தசா நாட்காட்டி (Calendar)'}
+      intro={<>
+            ஒவ்வொரு நாளிலும் புதிய மகாதசை–அந்தரதசை தொடங்கினால் அந்த நாளில் அது குறிக்கப்படும் (PL9 "Calendar" வடிவம்: "Su-Ra" = சூரிய மகாதசை, ராகு அந்தரதசை).
+            தசை ஆண்டு, சமன் முறை ஆகியவை அமைப்புகளில் உள்ளபடி.
+      </>}
+      loading={loading}
+      error={error}
+    >
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
 
@@ -71,8 +73,6 @@ export default function DashaCalendarView() {
         <button type="button" onClick={() => step(1)} className="px-3 py-1 rounded border border-line text-sm">▶</button>
       </div>
 
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <section className="bg-surface border border-line rounded-2xl p-3 text-xs">
@@ -98,6 +98,6 @@ export default function DashaCalendarView() {
           </div>
         </section>
       )}
-    </div>
+    </PageShell>
   );
 }

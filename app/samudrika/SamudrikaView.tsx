@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const S = require('../../src/report/samudrika');
 
@@ -35,15 +35,15 @@ export default function SamudrikaView() {
   }, [hits]);
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Samudrika" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">உடல் அடையாளங்கள், மச்சம் (சாமுத்திரிகா)</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          பிருஹத் பராசர ஹோரா சாஸ்திரம் அத். 81 (பெண்ணின் உடல் — உள்ளங்கால் முதல் தலைமுடி வரை) மற்றும் அத். 82 (மச்சம், குறிகள், முடிச்சுழி). ஜாதகத்திலிருந்து கணிக்கப்படுவதில்லை: உடலில் காணும் அடையாளத்தைத் தேடிப் பார்க்கும் நூற்குறிப்பு.
-          நூலின் சொற்கள் மாற்றப்படவில்லை; இது ஜோதிடர் பயன்பாட்டுக்கு; தீர்ப்பு அல்ல.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Samudrika"
+      title={'உடல் அடையாளங்கள், மச்சம் (சாமுத்திரிகா)'}
+      intro={<>
+            பிருஹத் பராசர ஹோரா சாஸ்திரம் அத். 81 (பெண்ணின் உடல் — உள்ளங்கால் முதல் தலைமுடி வரை) மற்றும் அத். 82 (மச்சம், குறிகள், முடிச்சுழி). ஜாதகத்திலிருந்து கணிக்கப்படுவதில்லை: உடலில் காணும் அடையாளத்தைத் தேடிப் பார்க்கும் நூற்குறிப்பு.
+            நூலின் சொற்கள் மாற்றப்படவில்லை; இது ஜோதிடர் பயன்பாட்டுக்கு; தீர்ப்பு அல்ல.
+      </>}
+    >
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm">
         <div className="flex flex-wrap gap-3 items-end text-xs">
@@ -85,6 +85,6 @@ export default function SamudrikaView() {
       <section className="bg-surface border border-line rounded-2xl p-4 mt-4 text-xs text-ink-soft">
         <p>{S.DATA.scopeTa}</p>
       </section>
-    </div>
+    </PageShell>
   );
 }

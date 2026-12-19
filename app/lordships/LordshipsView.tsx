@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeLordships } from './actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * PL9's Lordships worksheet: for each of the twelve houses, the sign it holds, that sign's lord and the house the lord
@@ -37,19 +37,19 @@ export default function LordshipsView() {
   }, [party]);
 
   return (
-    <div className="min-h-screen p-6 max-w-4xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Lordships" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">பாவாதிபதிகள் (Lordships)</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-2xl">
-          ஒவ்வொரு பாவமும் எந்த ராசியைக் கொண்டுள்ளது, அந்த ராசியின் அதிபதி எந்தப் பாவத்தில் இருக்கிறார் என்பது.
-          இரு அதிபதிகளும் ஒருவர் வீட்டில் ஒருவர் இருந்தால் (பரிவர்த்தனை) இரு பாவங்களிலும் * குறி இடப்படும் (PL9 வடிவம்: "3 - Me in 4 *").
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Lordships"
+      title={'பாவாதிபதிகள் (Lordships)'}
+      intro={<>
+            ஒவ்வொரு பாவமும் எந்த ராசியைக் கொண்டுள்ளது, அந்த ராசியின் அதிபதி எந்தப் பாவத்தில் இருக்கிறார் என்பது.
+            இரு அதிபதிகளும் ஒருவர் வீட்டில் ஒருவர் இருந்தால் (பரிவர்த்தனை) இரு பாவங்களிலும் * குறி இடப்படும் (PL9 வடிவம்: "3 - Me in 4 *").
+      </>}
+      loading={loading}
+      error={error}
+    >
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <>
@@ -84,6 +84,6 @@ export default function LordshipsView() {
           </p>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

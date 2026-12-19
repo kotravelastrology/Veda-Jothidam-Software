@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeNakshatraGochara } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * Nakshatra gochara: each planet's star counted from the natal star. The
@@ -58,20 +58,20 @@ export default function NakshatraGocharaView() {
   const p = result?.planets[planet];
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Nakshatra Gochara" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">நட்சத்திரக் கோசாரம் — தாரை, அங்க பலன்</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          ஒவ்வொரு கிரகமும் இருக்கும் நட்சத்திரம், ஜன்ம நட்சத்திரத்திலிருந்து எண்ணி: தாரை, புலிப்பாணியின் நல்ல/தீய நட்சத்திரம், உடலின் எந்த உறுப்பில் என்பது (நான்கு நூல்கள்),
-          ஜன்ம நட்சத்திரம் வரும் கிழமை. காலங்கள் வானியல் கணக்கு; பலன்கள் நூல்களின் கூற்று — இந்த மென்பொருளின் முன்கணிப்பு அல்ல.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Nakshatra Gochara"
+      title={'நட்சத்திரக் கோசாரம் — தாரை, அங்க பலன்'}
+      intro={<>
+            ஒவ்வொரு கிரகமும் இருக்கும் நட்சத்திரம், ஜன்ம நட்சத்திரத்திலிருந்து எண்ணி: தாரை, புலிப்பாணியின் நல்ல/தீய நட்சத்திரம், உடலின் எந்த உறுப்பில் என்பது (நான்கு நூல்கள்),
+            ஜன்ம நட்சத்திரம் வரும் கிழமை. காலங்கள் வானியல் கணக்கு; பலன்கள் நூல்களின் கூற்று — இந்த மென்பொருளின் முன்கணிப்பு அல்ல.
+      </>}
+      loading={loading}
+      error={error}
+    >
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
 
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && p && (
         <>
@@ -194,6 +194,6 @@ export default function NakshatraGocharaView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

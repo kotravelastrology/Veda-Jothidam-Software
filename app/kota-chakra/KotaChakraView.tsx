@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeKotaSanghatta } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * The Kota Chakra (fort) and the Nakshatra Sanghatta Chakra of Narapati's Svarodaya, with the planets of a chosen moment
@@ -47,15 +47,17 @@ export default function KotaChakraView() {
   }, [mode, when, party, focus]);
 
   return (
-    <div className="min-h-screen p-6 max-w-4xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Kota Chakra · Sanghatta Chakra" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">கோட்டா சக்கரம், சங்கட்ட சக்கரம் — நரபதி ஜயாசார்யர்</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          நரபதியின் ஸ்வரோதயம் இவற்றைப் போர், முற்றுகை, அன்றைய வானிலை ஆகியவற்றுக்காகச் சொல்கிறது. அதனால் இயல்பான பயன்பாடு ஒரு குறிப்பிட்ட நேரத்தின் கிரக நிலை. பிறப்பு ஜாதகத்தில் வைத்துப் பார்ப்பது நவீன பயன்பாடு — இந்த நூலில் இல்லை; தேர்ந்தெடுத்தால் அப்படியே குறிக்கப்படும்.
-          நூல் எந்த விதியையும் மற்றதைவிட மேலானது என்று சொல்லவில்லை; பொருந்தும் விதிகள் அனைத்தும் பாடல் எண்ணுடன் காட்டப்படுகின்றன, தீர்ப்பு சொல்லப்படவில்லை.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Kota Chakra · Sanghatta Chakra"
+      title={'கோட்டா சக்கரம், சங்கட்ட சக்கரம் — நரபதி ஜயாசார்யர்'}
+      intro={<>
+            நரபதியின் ஸ்வரோதயம் இவற்றைப் போர், முற்றுகை, அன்றைய வானிலை ஆகியவற்றுக்காகச் சொல்கிறது. அதனால் இயல்பான பயன்பாடு ஒரு குறிப்பிட்ட நேரத்தின் கிரக நிலை. பிறப்பு ஜாதகத்தில் வைத்துப் பார்ப்பது நவீன பயன்பாடு — இந்த நூலில் இல்லை; தேர்ந்தெடுத்தால் அப்படியே குறிக்கப்படும்.
+            நூல் எந்த விதியையும் மற்றதைவிட மேலானது என்று சொல்லவில்லை; பொருந்தும் விதிகள் அனைத்தும் பாடல் எண்ணுடன் காட்டப்படுகின்றன, தீர்ப்பு சொல்லப்படவில்லை.
+      </>}
+      loading={loading}
+      error={error}
+    >
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm">
         <div className="flex flex-wrap gap-2 mb-3">
@@ -78,8 +80,6 @@ export default function KotaChakraView() {
       </section>
 
       {mode === 'birth' && <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />}
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <>
@@ -136,6 +136,6 @@ export default function KotaChakraView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

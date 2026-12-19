@@ -4,7 +4,7 @@ import { Fragment, useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeBphsDasha, loadBphsDashaSystems } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * The nakshatra dashas of BPHS chapter 46 beside Vimshottari: Ashtottari, Shodashottari, Dwadashottari, Panchottari,
@@ -44,15 +44,17 @@ export default function BphsDashasView() {
   const running = (p: any) => p.startDate <= today && today < p.endDate;
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="BPHS chapter 46 dashas" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">தசைகள் — பராசரர் (BPHS அத்.46)</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          விம்சோத்தரி தவிர்த்து, பராசரர் நட்சத்திரத்தின்படி சொல்லும் எட்டு தசைகள். ஒவ்வொன்றும் யாருக்குப் பொருந்தும் என்று ஸ்லோகம் சொல்லும் நிபந்தனையை உங்கள் ஜாதகத்துடன் சரிபார்க்கிறது.
-          "விம்சோத்தரியே எல்லாருக்கும் முதன்மை; மற்றவை சிறப்புச் சூழ்நிலைகளுக்கு" என்று பராசரரே சொல்கிறார். நூலின் முறை — முன்கணிப்பு அல்ல.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="BPHS chapter 46 dashas"
+      title={'தசைகள் — பராசரர் (BPHS அத்.46)'}
+      intro={<>
+            விம்சோத்தரி தவிர்த்து, பராசரர் நட்சத்திரத்தின்படி சொல்லும் எட்டு தசைகள். ஒவ்வொன்றும் யாருக்குப் பொருந்தும் என்று ஸ்லோகம் சொல்லும் நிபந்தனையை உங்கள் ஜாதகத்துடன் சரிபார்க்கிறது.
+            "விம்சோத்தரியே எல்லாருக்கும் முதன்மை; மற்றவை சிறப்புச் சூழ்நிலைகளுக்கு" என்று பராசரரே சொல்கிறார். நூலின் முறை — முன்கணிப்பு அல்ல.
+      </>}
+      loading={loading}
+      error={error}
+    >
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm">
         <div className="flex flex-wrap gap-1.5 mb-2">
@@ -73,8 +75,6 @@ export default function BphsDashasView() {
       </section>
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <>
@@ -120,6 +120,6 @@ export default function BphsDashasView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }
