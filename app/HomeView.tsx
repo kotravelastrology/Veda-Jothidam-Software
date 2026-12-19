@@ -8,6 +8,9 @@ import { useWorkspace } from '@/src/workspace/workspaceContext';
 import { HOME_SECTIONS, allHomeLinks } from '@/src/navigation/homeSections';
 import { INTENTS } from '@/src/navigation/intents';
 import { HomeSectionCard, TONE } from '@/src/ui/HomeSectionCard';
+import { AudienceSwitch } from '@/src/ui/AudienceSwitch';
+import { useAudience } from '@/src/ui/useAudience';
+import { simpleSections, isSimpleRoute } from '@/src/navigation/simplePages';
 import { useOpenChart } from '@/src/ui/useScreenPrefs';
 import { useRecentCharts, useRememberParty, inputFromSaved } from '@/src/ui/chartParty';
 import { clearStash } from '@/src/ui/openChartStore';
@@ -213,6 +216,7 @@ function PersonalToday() {
 /** "What do you want to do?": the six intents, each with its question and the pages to start with; the full lists are below. */
 function IntentCards() {
   const byRoute = useMemo(() => new Map(allHomeLinks().map((l) => [l.route, l])), []);
+  const simple = useAudience().audience === 'simple';
   return (
     <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6" aria-labelledby="intent-heading" data-testid="intent-cards">
       <h2 id="intent-heading" className="font-[family-name:var(--font-tamil-serif)] text-2xl font-bold text-ink">என்ன செய்ய வேண்டும்?</h2>
@@ -231,7 +235,7 @@ function IntentCards() {
                 </div>
               </div>
               <ul className="flex flex-wrap gap-2">
-                {it.featured.map((r) => {
+                {(simple && it.featured.some(isSimpleRoute) ? it.featured.filter(isSimpleRoute) : it.featured).map((r) => {
                   const l = byRoute.get(r);
                   return l ? (
                     <li key={r}>
@@ -257,11 +261,15 @@ function IntentCards() {
 
 export default function HomeView() {
   const [query, setQuery] = useState('');
+  const { audience } = useAudience();
+  const simple = audience === 'simple';
   const needle = query.trim().toLowerCase();
   const hits = useMemo(
     () => (needle ? allHomeLinks().filter((l) => l.ta.toLowerCase().includes(needle) || l.en.toLowerCase().includes(needle)) : []),
     [needle],
   );
+  const sections = useMemo(() => (simple ? simpleSections(HOME_SECTIONS) : HOME_SECTIONS), [simple]);
+  const shown = sections.reduce((n, x) => n + x.links.length, 0);
 
   return (
     <div className="pb-10">
@@ -275,6 +283,7 @@ export default function HomeView() {
               <p className="text-sm text-ink-soft">🕉️ வணக்கம்</p>
               <h1 className="font-[family-name:var(--font-tamil-serif)] text-4xl font-bold leading-tight text-ink sm:text-5xl">வேத ஜோதிடம்</h1>
               <p className="mt-1 text-sm text-ink-soft">ஒவ்வொரு கணக்கும் நூல் ஆதாரத்துடன் · Kotravel Vedic Astrology</p>
+              <AudienceSwitch className="mt-3" />
               <InstallApp className="mt-3" />
             </div>
             <ChartCard />
@@ -291,7 +300,7 @@ export default function HomeView() {
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="font-[family-name:var(--font-tamil-serif)] text-2xl font-bold text-ink">அனைத்துப் பக்கங்களும்</h2>
-            <p className="text-xs text-ink-soft">வேலையின் வரிசைப்படி · {allHomeLinks().length} பக்கங்கள்</p>
+            <p className="text-xs text-ink-soft">{simple ? `தேவையான ${shown} பக்கங்கள் · மற்றவை “ஜோதிடர் பார்வை”யில்` : `வேலையின் வரிசைப்படி · ${allHomeLinks().length} பக்கங்கள்`}</p>
           </div>
           <label className="flex w-full items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 shadow-sm sm:w-80">
             <span aria-hidden>🔎</span>
@@ -317,7 +326,7 @@ export default function HomeView() {
           </div>
         ) : (
           <div className="columns-1 gap-4 lg:columns-2 [&>*]:mb-4">
-            {HOME_SECTIONS.map((s) => <HomeSectionCard key={s.key} section={s} />)}
+            {sections.map((s) => <HomeSectionCard key={s.key} section={s} />)}
           </div>
         )}
       </section>
