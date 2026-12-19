@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 import { computeTithiPravesha } from './actions';
 import { usePartyInput } from '@/src/ui/chartParty';
 import { NativePlaceRow, useNativePlace } from '@/src/ui/NativePlace';
@@ -78,14 +78,14 @@ export default function TithiPravesaView() {
   }, [party, year, castAt]);
 
   return (
-    <div className="min-h-screen p-6 max-w-4xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Tithi Pravesha" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">திதி பிரவேசம்</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          ஆண்டுதோறும், பிறந்த சாந்திரமான மாதத்திலேயே, சூரியனிலிருந்து சந்திரன் பிறந்த நேரத்தின் அதே கோணத்தில் மீண்டும் அமையும் நேரத்தின் ஜாதகம். அந்த நேரத்து ஹோரை அதிபதியே அந்த ஆண்டின் அதிபதி. ஜாதகம் பிறந்த ஊரில் கணிக்கப்படுகிறது (தற்போதைய ஊரைத் தேர்ந்தாலன்றி). இது பலன் தீர்ப்பு அல்ல.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Tithi Pravesha"
+      title={'திதி பிரவேசம்'}
+      intro={<>
+            ஆண்டுதோறும், பிறந்த சாந்திரமான மாதத்திலேயே, சூரியனிலிருந்து சந்திரன் பிறந்த நேரத்தின் அதே கோணத்தில் மீண்டும் அமையும் நேரத்தின் ஜாதகம். அந்த நேரத்து ஹோரை அதிபதியே அந்த ஆண்டின் அதிபதி. ஜாதகம் பிறந்த ஊரில் கணிக்கப்படுகிறது (தற்போதைய ஊரைத் தேர்ந்தாலன்றி). இது பலன் தீர்ப்பு அல்ல.
+      </>}
+    >
 
       <PartyChooser party={party} setParty={setParty} loading={loading} />
 
@@ -111,6 +111,6 @@ export default function TithiPravesaView() {
           <p className="text-xs text-ink-soft">{citeTa(result.source)}</p>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { PLANETS, grahaDevataBooks } = require('@/src/report/grahaDevata');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -29,14 +29,14 @@ interface Book {
 export default function GrahaDevataPage() {
   const books: Book[] = grahaDevataBooks();
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Planetary deities" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">கிரக தேவதைகள்</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          ஒவ்வொரு கிரகத்துக்கும் நூல்கள் சொல்லும் தேவதைகள், நூல் வாரியாகத் தனித்தனியே. அதிகம் விளக்கும் நூல் முதலில். இது ஒரு குறிப்பு அட்டவணை; எந்த ஜாதகத்துக்கும் எந்தத் தேவதையையும் பரிந்துரைக்கவில்லை.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Planetary deities"
+      title={'கிரக தேவதைகள்'}
+      intro={<>
+            ஒவ்வொரு கிரகத்துக்கும் நூல்கள் சொல்லும் தேவதைகள், நூல் வாரியாகத் தனித்தனியே. அதிகம் விளக்கும் நூல் முதலில். இது ஒரு குறிப்பு அட்டவணை; எந்த ஜாதகத்துக்கும் எந்தத் தேவதையையும் பரிந்துரைக்கவில்லை.
+      </>}
+    >
 
       {books.map((b) => (
         <section key={b.id} className="bg-surface border border-line rounded-2xl p-4 mb-4">
@@ -74,6 +74,6 @@ export default function GrahaDevataPage() {
       <p className="text-xs text-ink-soft">
         பிருஹத் பராசரரும் ஹோரா ரத்னமும் சூரியன் முதல் சனி வரை ஏழு கிரகங்களுக்கு ஒரே தேவதைகளைச் சொல்கின்றன. அண்ணாமலை நூலின் "அதி தேவதை" நிரல் சூரியன், சந்திரன், புதன், குரு, சுக்கிரன் ஆகிய ஐந்துக்கும் அவற்றோடு ஒத்துப்போகிறது. சனிக்கு அது பிரஜாபதி என்கிறது (பராசரர்: பிரம்மா). செவ்வாய்க்கு அது பூமி என்கிறது; பராசரரின் சுப்பிரமணியர் அந்நூலின் "தேவதை" நிரலில் உள்ளார்.
       </p>
-    </div>
+    </PageShell>
   );
 }
