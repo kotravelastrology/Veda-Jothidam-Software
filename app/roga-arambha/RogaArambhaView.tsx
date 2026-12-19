@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeRogaArambha, computeRogaArambhaTable } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 import { useHerePlace } from '@/src/ui/useHerePlace';
 
 /**
@@ -72,15 +72,15 @@ export default function RogaArambhaView() {
   const f = result?.facts;
 
   return (
-    <div className="min-h-screen p-6 max-w-6xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Onset of Illness" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">நோய்த் தொடக்கம்</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          நோய் தொடங்கிய நேரம் அதன் முடிவைக் காட்டும் என்பது நூல்களின் கூற்று: அப்போது சந்திரன் இருக்கும் நட்சத்திரம், கிழமை, திதி, கரணம், நோயாளியின் ஜன்ம நட்சத்திரம்.
-          எட்டு நூல்கள் அருகருகே — ஒவ்வொன்றும் அச்சில் உள்ளபடி. இது முன்கணிப்பு அல்ல; மருத்துவ ஆலோசனைக்கு மாற்றும் அல்ல.
-        </p>
-      </header>
+    <PageShell
+      width="full"
+      eyebrowFallback="Onset of Illness"
+      title={'நோய்த் தொடக்கம்'}
+      intro={<>
+            நோய் தொடங்கிய நேரம் அதன் முடிவைக் காட்டும் என்பது நூல்களின் கூற்று: அப்போது சந்திரன் இருக்கும் நட்சத்திரம், கிழமை, திதி, கரணம், நோயாளியின் ஜன்ம நட்சத்திரம்.
+            எட்டு நூல்கள் அருகருகே — ஒவ்வொன்றும் அச்சில் உள்ளபடி. இது முன்கணிப்பு அல்ல; மருத்துவ ஆலோசனைக்கு மாற்றும் அல்ல.
+      </>}
+    >
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm">
         <h2 className="text-sm font-semibold text-ink mb-2">நோய் தொடங்கிய கணம்</h2>
@@ -253,6 +253,6 @@ export default function RogaArambhaView() {
           <ul className="list-disc ml-5 space-y-1 text-ink-soft">{table.ourReadingsTa.map((t: string, i: number) => <li key={i}>{t}</li>)}</ul>
         </section>
       )}
-    </div>
+    </PageShell>
   );
 }

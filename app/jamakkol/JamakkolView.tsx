@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { computeJamakkol, type JamakkolQuery } from './actions';
 import { JamakkolChartBox } from '@/src/charts/kattam/JamakkolChartBox';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 import { useHerePlace } from '@/src/ui/useHerePlace';
 
 const POINT_TA: Record<string, string> = {
@@ -54,15 +54,15 @@ export default function JamakkolView() {
   };
 
   return (
-    <div className="min-h-screen p-6 max-w-3xl mx-auto">
-      <header className="mb-6">
-        <PageEyebrow fallback="Jamakkol Prasnam" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">ஜாமக்கோள் ப்ரசன்னம்</h1>
-        <p className="text-sm text-ink-soft mt-1">
-          சூரிய உதயத்தை அடிப்படையாகக் கொண்ட தமிழ் ப்ரசன்னம் — கேள்வி நேரம் + இடம் மட்டும் தேவை.
-          உதயம் / ஆரூடம் / கவிப்பு, 8 ஜாமக் கிரகங்கள், நோக்கி வரும் கோள் %.
-        </p>
-      </header>
+    <PageShell
+      width="narrow"
+      eyebrowFallback="Jamakkol Prasnam"
+      title={'ஜாமக்கோள் ப்ரசன்னம்'}
+      intro={<>
+            சூரிய உதயத்தை அடிப்படையாகக் கொண்ட தமிழ் ப்ரசன்னம் — கேள்வி நேரம் + இடம் மட்டும் தேவை.
+            உதயம் / ஆரூடம் / கவிப்பு, 8 ஜாமக் கிரகங்கள், நோக்கி வரும் கோள் %.
+      </>}
+    >
 
       <div className="bg-surface border border-line rounded-2xl p-5 mb-6 grid sm:grid-cols-4 gap-3 text-sm">
         <label className="sm:col-span-1">
@@ -157,6 +157,6 @@ export default function JamakkolView() {
           </p>
         </div>
       )}
-    </div>
+    </PageShell>
   );
 }

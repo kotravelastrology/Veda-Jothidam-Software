@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeKakshyaTransit } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * The seven planets' transit by Kakshya (C.S. Patel and Subramania Aiyar, Ashtakavarga ch. V): for each planet the bhava
@@ -51,15 +51,17 @@ export default function KakshyaTransitView() {
   const order = result ? result.planets.map((p: any) => p.planet) : [];
 
   return (
-    <div className="min-h-screen p-6 max-w-6xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Kakshya Transit" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">கோசாரக் காக்ஷ்யா</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          ஒவ்வொரு கிரகமும் ஒரு பாவத்தின் எட்டு காக்ஷ்யைகளில் ஒன்றைக் கடக்கிறது. அந்தக் காக்ஷ்யையின் அதிபதி கிரகத்தின் சொந்த அஷ்டகவர்க்கத்தில் அந்தப் பாவத்தில் பிந்து தந்திருந்தால் நன்மை; இல்லாவிட்டால் பயன் இல்லை (படேல் அத்.V).
-          சனிக்கு இது `/saturn-transit` இல் உள்ளது; இங்கே ஏழு கிரகங்களும் ஒன்றாக. நூலின் கூற்று — இந்த மென்பொருளின் முன்கணிப்பு அல்ல.
-        </p>
-      </header>
+    <PageShell
+      width="full"
+      eyebrowFallback="Kakshya Transit"
+      title={'கோசாரக் காக்ஷ்யா'}
+      intro={<>
+            ஒவ்வொரு கிரகமும் ஒரு பாவத்தின் எட்டு காக்ஷ்யைகளில் ஒன்றைக் கடக்கிறது. அந்தக் காக்ஷ்யையின் அதிபதி கிரகத்தின் சொந்த அஷ்டகவர்க்கத்தில் அந்தப் பாவத்தில் பிந்து தந்திருந்தால் நன்மை; இல்லாவிட்டால் பயன் இல்லை (படேல் அத்.V).
+            சனிக்கு இது `/saturn-transit` இல் உள்ளது; இங்கே ஏழு கிரகங்களும் ஒன்றாக. நூலின் கூற்று — இந்த மென்பொருளின் முன்கணிப்பு அல்ல.
+      </>}
+      loading={loading}
+      error={error}
+    >
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
 
@@ -75,8 +77,6 @@ export default function KakshyaTransitView() {
         <span className="text-[11px] text-ink-soft">தேதி கொடுக்காவிட்டால் இப்போதைய நிலை.</span>
       </section>
 
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <>
@@ -187,6 +187,6 @@ export default function KakshyaTransitView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

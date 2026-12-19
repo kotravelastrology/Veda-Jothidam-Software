@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { computeReturns, type ReturnQuery } from './actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * Solar returns — annual, monthly and daily, at the birthplace and at where
@@ -63,18 +63,16 @@ export default function SolarReturnsView() {
   const deg = (d: number) => `${Math.floor(d)}°${String(Math.floor((d % 1) * 60)).padStart(2, '0')}'`;
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Solar returns" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">
-          வருஷ · மாத · தின பிரவேசம்
-        </h1>
-        <p className="text-sm text-ink-soft mt-1">
-          சூரியன் ஜனன நீள்கோட்டை அடையும் தருணங்கள். ஒரே தருணத்தை இரு இடங்களில்
-          அமைத்துப் பார்க்கலாம் — கிரகங்கள் ஒரே இடத்தில் இருக்கும், லக்னமும்
-          பாவங்களும் மாறும்.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Solar returns"
+      title={'வருஷ · மாத · தின பிரவேசம்'}
+      intro={<>
+            சூரியன் ஜனன நீள்கோட்டை அடையும் தருணங்கள். ஒரே தருணத்தை இரு இடங்களில்
+            அமைத்துப் பார்க்கலாம் — கிரகங்கள் ஒரே இடத்தில் இருக்கும், லக்னமும்
+            பாவங்களும் மாறும்.
+      </>}
+    >
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4">
         <h2 className="text-sm font-semibold text-ink mb-2">பிறப்பு விவரம்</h2>
@@ -204,6 +202,6 @@ export default function SolarReturnsView() {
           )}
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

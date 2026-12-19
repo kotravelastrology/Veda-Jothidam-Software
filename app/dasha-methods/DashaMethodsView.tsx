@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { loadDashaMethods } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * VJ-027 — what this software knows about each dasha method, and how far that
@@ -109,18 +109,16 @@ export default function DashaMethodsView() {
   const shown = showAll ? methods : methods.filter((m) => m.promoted);
 
   return (
-    <div className="min-h-screen p-6 max-w-3xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Dasha methods" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">
-          தசை முறைகள் — சரிபார்ப்பு நிலை
-        </h1>
-        <p className="text-sm text-ink-soft mt-1">
-          ஒவ்வொரு தசை முறையும் எந்த அளவுக்குச் சரிபார்க்கப்பட்டுள்ளது என்பது.
-          எத்தனை முறைகள் உள்ளன என்பதல்ல முக்கியம் — எத்தனை முறைகளின் தேதிகளை
-          நம்பி ஒருவர் செயல்படலாம் என்பதுதான்.
-        </p>
-      </header>
+    <PageShell
+      width="narrow"
+      eyebrowFallback="Dasha methods"
+      title={'தசை முறைகள் — சரிபார்ப்பு நிலை'}
+      intro={<>
+            ஒவ்வொரு தசை முறையும் எந்த அளவுக்குச் சரிபார்க்கப்பட்டுள்ளது என்பது.
+            எத்தனை முறைகள் உள்ளன என்பதல்ல முக்கியம் — எத்தனை முறைகளின் தேதிகளை
+            நம்பி ஒருவர் செயல்படலாம் என்பதுதான்.
+      </>}
+    >
 
       {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
@@ -168,6 +166,6 @@ export default function DashaMethodsView() {
       <ul className="space-y-2">
         {shown.map((m) => <MethodRow key={m.id} m={m} />)}
       </ul>
-    </div>
+    </PageShell>
   );
 }

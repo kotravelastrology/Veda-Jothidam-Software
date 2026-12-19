@@ -5,7 +5,7 @@ import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeMuhurtaStars } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
 import { RASI_TA } from '@/src/sources/tamilNames';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * The star of a muhurta over a period, for one person: Latta (a planet kicks
@@ -404,17 +404,19 @@ export default function MuhurtaStarsView() {
   }
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Muhurta star" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">முகூர்த்த நட்சத்திரம் — லத்தை, திருமணத்தின் பத்து தோஷங்கள், தாரா பலம், சந்திர பலம், வைநாசிகம், 88/108-வது பாதம்</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          முகூர்த்த நட்சத்திரம் என்பது அந்த நேரத்தில் சந்திரன் நிற்கும் நட்சத்திரம். ஒரு கிரகம் அதை "உதைத்தால்" (லத்தை) யாருக்கும் விலக்கு;
-          திருமணத்துக்கு லத்தையோடு மேலும் ஒன்பது தோஷங்கள் (பாதம், யுதி, வேதை, ஜாமித்ரம், பாணம், ஏகார்கலம், உபக்கிரகம், க்ராந்தி சாம்யம், தக்த திதி);
-          இவருக்கு — தாரா பலம் (ஜன்ம நட்சத்திரத்திலிருந்து), சந்திர பலம் (ஜன்ம ராசியிலிருந்து), ஜன்ம நட்சத்திரம், 88-வது, 108-வது பாதம், வைநாசிகம்.
-          நூல்கள் வேறுபடும் இடங்களில் எல்லா வாசிப்புகளும் கணிக்கப்படுகின்றன; அதிகம் விளக்கும் நூலின் வாசிப்பு இயல்பு.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Muhurta star"
+      title={'முகூர்த்த நட்சத்திரம் — லத்தை, திருமணத்தின் பத்து தோஷங்கள், தாரா பலம், சந்திர பலம், வைநாசிகம், 88/108-வது பாதம்'}
+      intro={<>
+            முகூர்த்த நட்சத்திரம் என்பது அந்த நேரத்தில் சந்திரன் நிற்கும் நட்சத்திரம். ஒரு கிரகம் அதை "உதைத்தால்" (லத்தை) யாருக்கும் விலக்கு;
+            திருமணத்துக்கு லத்தையோடு மேலும் ஒன்பது தோஷங்கள் (பாதம், யுதி, வேதை, ஜாமித்ரம், பாணம், ஏகார்கலம், உபக்கிரகம், க்ராந்தி சாம்யம், தக்த திதி);
+            இவருக்கு — தாரா பலம் (ஜன்ம நட்சத்திரத்திலிருந்து), சந்திர பலம் (ஜன்ம ராசியிலிருந்து), ஜன்ம நட்சத்திரம், 88-வது, 108-வது பாதம், வைநாசிகம்.
+            நூல்கள் வேறுபடும் இடங்களில் எல்லா வாசிப்புகளும் கணிக்கப்படுகின்றன; அதிகம் விளக்கும் நூலின் வாசிப்பு இயல்பு.
+      </>}
+      loading={loading}
+      error={error}
+    >
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4">
         <h2 className="text-sm font-semibold text-ink mb-2">யாருக்கு?</h2>
@@ -442,8 +444,6 @@ export default function MuhurtaStarsView() {
         )}
       </section>
 
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <>
@@ -976,6 +976,6 @@ export default function MuhurtaStarsView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

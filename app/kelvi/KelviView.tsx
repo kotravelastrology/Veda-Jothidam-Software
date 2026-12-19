@@ -7,7 +7,7 @@ import { VedicChartBox } from '@/src/charts/kattam/VedicChartBox';
 import { fromParashariChart } from '@/src/charts/kattam/rasiNames';
 import { computeAnswer } from './actions';
 import type { BirthFormInput } from '../report/actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 const SUGGESTIONS = [
   'இந்த வருடம் வேலை கிடைக்குமா?',
@@ -58,17 +58,17 @@ export default function KelviView() {
   };
 
   return (
-    <div className="min-h-screen p-6 max-w-3xl mx-auto">
-      <header className="mb-6">
-        <PageEyebrow fallback="Prashna reading" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">கேள்வி–விடை</h1>
-        <p className="text-sm text-ink-soft mt-1">
-          ஒரு கேள்வியை பாரம்பரிய நியாய முறையில் ஆராய்கிறது: ஜாதகம் என்ன <strong>வாக்குறுதி</strong> தருகிறது,
-          நடக்கும் <strong>தசை</strong> அதைக் கொடுக்குமா, இப்போதைய <strong>கோசாரம்</strong> உறுதிப்படுத்துகிறதா
-          (BPHS 11, 32, 46-47 · பலதீபிகா 2, 19, 26). ஆம்/இல்லை என்று தீர்ப்பு சொல்லாது — சாட்சியங்கள் எப்படி
-          நின்றன என்பதை மட்டுமே காட்டும்.
-        </p>
-      </header>
+    <PageShell
+      width="narrow"
+      eyebrowFallback="Prashna reading"
+      title={'கேள்வி–விடை'}
+      intro={<>
+            ஒரு கேள்வியை பாரம்பரிய நியாய முறையில் ஆராய்கிறது: ஜாதகம் என்ன <strong>வாக்குறுதி</strong> தருகிறது,
+            நடக்கும் <strong>தசை</strong> அதைக் கொடுக்குமா, இப்போதைய <strong>கோசாரம்</strong> உறுதிப்படுத்துகிறதா
+            (BPHS 11, 32, 46-47 · பலதீபிகா 2, 19, 26). ஆம்/இல்லை என்று தீர்ப்பு சொல்லாது — சாட்சியங்கள் எப்படி
+            நின்றன என்பதை மட்டுமே காட்டும்.
+      </>}
+    >
 
       <section className="mb-6">
         <h2 className="font-semibold text-ink mb-2">பிறப்பு விவரம்</h2>
@@ -177,6 +177,6 @@ export default function KelviView() {
           </div>
         </article>
       ))}
-    </div>
+    </PageShell>
   );
 }

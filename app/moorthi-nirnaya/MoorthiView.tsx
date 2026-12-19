@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeMoorthi } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * Moorthi Nirnaya: the form a planet takes when it enters a sign, from the
@@ -74,20 +74,20 @@ export default function MoorthiView() {
   const keep = (es: any[]) => (all ? es : es.filter((e) => e.current || (Date.parse(e.utc) > at - 30 * 86400000 && Date.parse(e.utc) < at + 2 * 365.25 * 86400000)));
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Moorthi Nirnaya" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">மூர்த்தி நிர்ணயம் — பொன், வெள்ளி, செம்பு, இரும்பு</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          ஒரு கிரகம் புதிய ராசியில் நுழையும் நேரத்தில் கோசாரச் சந்திரன் ஜன்ம ராசியிலிருந்து எத்தனையாவது இடத்தில் இருக்கிறது என்பதைக் கொண்டு, அந்த ராசியில் அதன் பயணம் முழுவதற்குமான
-          "மூர்த்தி". நுழைவு நேரம் வானியல் கணக்கு; பலன்கள் நூல்களின் கூற்று — இந்த மென்பொருளின் முன்கணிப்பு அல்ல.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Moorthi Nirnaya"
+      title={'மூர்த்தி நிர்ணயம் — பொன், வெள்ளி, செம்பு, இரும்பு'}
+      intro={<>
+            ஒரு கிரகம் புதிய ராசியில் நுழையும் நேரத்தில் கோசாரச் சந்திரன் ஜன்ம ராசியிலிருந்து எத்தனையாவது இடத்தில் இருக்கிறது என்பதைக் கொண்டு, அந்த ராசியில் அதன் பயணம் முழுவதற்குமான
+            "மூர்த்தி". நுழைவு நேரம் வானியல் கணக்கு; பலன்கள் நூல்களின் கூற்று — இந்த மென்பொருளின் முன்கணிப்பு அல்ல.
+      </>}
+      loading={loading}
+      error={error}
+    >
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
 
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && p && (
         <>
@@ -259,6 +259,6 @@ export default function MoorthiView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

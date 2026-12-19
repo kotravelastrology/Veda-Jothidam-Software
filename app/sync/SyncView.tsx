@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { loadSyncState, addSyncDevice, revokeSyncDevice } from './actions';
 import { hasThisComputerRegistered, registerThisComputerNow } from '@/src/sync/thisComputer';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * VJ-024 — devices, their scopes, and the local outbox.
@@ -95,17 +95,15 @@ export default function SyncView() {
     setChosen(chosen.includes(s) ? chosen.filter((x) => x !== s) : [...chosen, s]);
 
   return (
-    <div className="min-h-screen p-6 max-w-3xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Sync" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">
-          சாதனங்களும் அனுப்பு வரிசையும்
-        </h1>
-        <p className="text-sm text-ink-soft mt-1">
-          எந்தச் சாதனத்துக்கு என்ன அனுமதி உள்ளது, எது நீக்கப்பட்டுள்ளது, உள்ளூரில்
-          எவை அனுப்பக் காத்திருக்கின்றன என்பது.
-        </p>
-      </header>
+    <PageShell
+      width="narrow"
+      eyebrowFallback="Sync"
+      title={'சாதனங்களும் அனுப்பு வரிசையும்'}
+      intro={<>
+            எந்தச் சாதனத்துக்கு என்ன அனுமதி உள்ளது, எது நீக்கப்பட்டுள்ளது, உள்ளூரில்
+            எவை அனுப்பக் காத்திருக்கின்றன என்பது.
+      </>}
+    >
 
       {/* Saying what does not exist is part of the feature. */}
       <p className="text-xs bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-3 mb-4">
@@ -236,6 +234,6 @@ export default function SyncView() {
           </ul>
         </section>
       )}
-    </div>
+    </PageShell>
   );
 }

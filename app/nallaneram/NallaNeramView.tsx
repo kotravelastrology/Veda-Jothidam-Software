@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { computeDailyMuhurta, type DayQuery } from './actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 import { useHerePlace } from '@/src/ui/useHerePlace';
 
 const POINT_TA: Record<string, string> = {
@@ -69,14 +69,14 @@ export default function NallaNeramView() {
   };
 
   return (
-    <div className="min-h-screen p-6 max-w-3xl mx-auto">
-      <header className="mb-6">
-        <PageEyebrow fallback="Nalla Neram" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">நல்ல நேரம்</h1>
-        <p className="text-sm text-ink-soft mt-1">
-          கௌரி பஞ்சாங்கம் · சோகதியா · ஹோரை — சூரிய உதயம்/அஸ்தமனம் அடிப்படையில் 8+8 (ஹோரை 12+12) பகுதிகள்.
-        </p>
-      </header>
+    <PageShell
+      width="narrow"
+      eyebrowFallback="Nalla Neram"
+      title={'நல்ல நேரம்'}
+      intro={<>
+            கௌரி பஞ்சாங்கம் · சோகதியா · ஹோரை — சூரிய உதயம்/அஸ்தமனம் அடிப்படையில் 8+8 (ஹோரை 12+12) பகுதிகள்.
+      </>}
+    >
 
       <div className="bg-surface border border-line rounded-2xl p-5 mb-6 grid sm:grid-cols-3 lg:grid-cols-6 gap-3 text-sm">
         <label><span className="block text-ink-soft mb-1">தேதி</span>
@@ -212,6 +212,6 @@ export default function NallaNeramView() {
           </p>
         </div>
       )}
-    </div>
+    </PageShell>
   );
 }

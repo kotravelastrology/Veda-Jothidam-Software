@@ -5,7 +5,7 @@ import { useSettings, toEngineOptions } from '@/src/ui/SettingsPanel';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { usePartyInput } from '@/src/ui/chartParty';
 import { detectYogas } from './actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 interface Formation {
   key: string;
@@ -124,17 +124,15 @@ export default function YogaDetectionView() {
     .filter(label => formations.some(f => f.category === label));
 
   return (
-    <div className="min-h-screen p-6 max-w-6xl mx-auto">
-      <header className="mb-6">
-        <PageEyebrow fallback="Yoga Detection" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">
-          யோக பகுப்பாய்வு (Yoga & Dosha)
-        </h1>
-        <p className="text-sm text-ink-soft mt-1">
-          Swiss Ephemeris கணக்கீடு — BPHS விதிகளின்படி அமைந்த யோக/தோஷ சேர்க்கைகள் மட்டும்.
-          {lagnaRasi && <> லக்னம்: <strong>{lagnaRasi}</strong></>}
-        </p>
-      </header>
+    <PageShell
+      width="full"
+      eyebrowFallback="Yoga Detection"
+      title={'யோக பகுப்பாய்வு (Yoga & Dosha)'}
+      intro={<>
+            Swiss Ephemeris கணக்கீடு — BPHS விதிகளின்படி அமைந்த யோக/தோஷ சேர்க்கைகள் மட்டும்.
+            {lagnaRasi && <> லக்னம்: <strong>{lagnaRasi}</strong></>}
+      </>}
+    >
 
       <div className="mb-6">
         <PartyChooser party={party} setParty={setParty} loading={loading || partyLoading} />
@@ -229,6 +227,6 @@ export default function YogaDetectionView() {
           கணக்கிடப்படாத வலிமை எண்கள் காட்டப்படுவதில்லை.
         </p>
       </footer>
-    </div>
+    </PageShell>
   );
 }

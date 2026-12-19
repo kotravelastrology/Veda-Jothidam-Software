@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { computeNashtaJataka } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * Lost horoscopy (Nashta Jataka), BPHS ch.78: the birth moment of one who does not know it, from the chart of the moment of the question and the querist's approximate age.
@@ -74,15 +74,15 @@ export default function NashtaJatakaView() {
   ] : [];
 
   return (
-    <div className="min-h-screen p-6 max-w-6xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Lost Horoscopy" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">நஷ்ட ஜாதகம் — பிறந்த நேரம் தெரியாதபோது</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          பிருஹத் பராசர ஹோரா சாஸ்திரம் அத். 78: வினவும் நேரத்தின் பிரசன்ன லக்னத்திலிருந்தும் வினவுபவரின் தோராய வயதிலிருந்தும் பிறந்த ஆண்டு, அயனம், ருது, மாதம், சூரியனின் பாகை, இஷ்டகாலம் ஆகியவற்றை நூல் படிப்படியாகக் காண்கிறது.
-          ஒவ்வொரு படியும் இங்கே நூலின் வரிகளுடன் காட்டப்படுகிறது; பிறந்த ஆண்டுகளில் எதையும் நாங்கள் தேர்ந்தெடுக்கவில்லை. இது முடிவு அல்ல — விசாரித்து உறுதிசெய்ய வேண்டிய வேட்பாளர்கள்.
-        </p>
-      </header>
+    <PageShell
+      width="full"
+      eyebrowFallback="Lost Horoscopy"
+      title={'நஷ்ட ஜாதகம் — பிறந்த நேரம் தெரியாதபோது'}
+      intro={<>
+            பிருஹத் பராசர ஹோரா சாஸ்திரம் அத். 78: வினவும் நேரத்தின் பிரசன்ன லக்னத்திலிருந்தும் வினவுபவரின் தோராய வயதிலிருந்தும் பிறந்த ஆண்டு, அயனம், ருது, மாதம், சூரியனின் பாகை, இஷ்டகாலம் ஆகியவற்றை நூல் படிப்படியாகக் காண்கிறது.
+            ஒவ்வொரு படியும் இங்கே நூலின் வரிகளுடன் காட்டப்படுகிறது; பிறந்த ஆண்டுகளில் எதையும் நாங்கள் தேர்ந்தெடுக்கவில்லை. இது முடிவு அல்ல — விசாரித்து உறுதிசெய்ய வேண்டிய வேட்பாளர்கள்.
+      </>}
+    >
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm">
         <h2 className="text-sm font-semibold text-ink mb-2">வினவிய கணம், வினவுபவரின் வயது</h2>
@@ -172,6 +172,6 @@ export default function NashtaJatakaView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

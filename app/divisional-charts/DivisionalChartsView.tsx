@@ -7,7 +7,7 @@ import { usePartyInput } from '@/src/ui/chartParty';
 import { VedicChartBox } from '@/src/charts/kattam/VedicChartBox';
 import type { ChartGraha } from '@/src/charts/kattam/rasiNames';
 import { computeDivisionalCharts } from './actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 const VARGA_INFO: Record<string, { tamil: string; purpose: string }> = {
   D1: { tamil: 'ராசி', purpose: 'Birth chart — body, life as a whole' },
@@ -110,16 +110,14 @@ export default function DivisionalChartsView() {
   const info = VARGA_INFO[activeKey];
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-6">
-        <PageEyebrow fallback="Divisional Charts" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">
-          வர்க கட்டங்கள் (Divisional Charts)
-        </h1>
-        <p className="text-sm text-ink-soft mt-1">
-          Swiss Ephemeris நிலைகளிலிருந்து BPHS Ch.6 விதிகளின்படி கணக்கிடப்பட்ட வர்கங்கள்.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Divisional Charts"
+      title={'வர்க கட்டங்கள் (Divisional Charts)'}
+      intro={<>
+            Swiss Ephemeris நிலைகளிலிருந்து BPHS Ch.6 விதிகளின்படி கணக்கிடப்பட்ட வர்கங்கள்.
+      </>}
+    >
 
       <div className="mb-6">
         <PartyChooser party={party} setParty={setParty} loading={loading || partyLoading} />
@@ -216,6 +214,6 @@ export default function DivisionalChartsView() {
       <footer className="mt-12 pt-6 border-t border-line text-xs text-ink-soft text-center">
         <p>BPHS Ch.6 — வர்க பிரிவு விதிகள்; D30 மற்றும் D60 சம பிரிவு அல்லாத சிறப்பு விதிகளைப் பின்பற்றுகின்றன.</p>
       </footer>
-    </div>
+    </PageShell>
   );
 }

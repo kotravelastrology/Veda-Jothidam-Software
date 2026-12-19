@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { loadGlossary } from './actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * VJ-026 — the source-aware glossary.
@@ -152,18 +152,16 @@ export default function LearningResourcesView() {
   const unverified = terms.filter((t) => !t.locatorComplete).length;
 
   return (
-    <div className="min-h-screen p-6 max-w-4xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Glossary" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">
-          சொல் · விதி · ஆதாரம்
-        </h1>
-        <p className="text-sm text-ink-soft mt-1">
-          ஒவ்வொரு தமிழ்ச் சொல்லுக்கும் — அதைப் பயன்படுத்தும் விதி எந்தக் கோப்பில்
-          உள்ளது, அந்த விதி எந்த நூலின் எந்தப் பக்கத்தைச் சுட்டுகிறது, அந்த நூலை
-          மறுவிநியோகம் செய்ய முடியுமா என்பதும்.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Glossary"
+      title={'சொல் · விதி · ஆதாரம்'}
+      intro={<>
+            ஒவ்வொரு தமிழ்ச் சொல்லுக்கும் — அதைப் பயன்படுத்தும் விதி எந்தக் கோப்பில்
+            உள்ளது, அந்த விதி எந்த நூலின் எந்தப் பக்கத்தைச் சுட்டுகிறது, அந்த நூலை
+            மறுவிநியோகம் செய்ய முடியுமா என்பதும்.
+      </>}
+    >
 
       {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
@@ -251,6 +249,6 @@ export default function LearningResourcesView() {
           ))}
         </ul>
       )}
-    </div>
+    </PageShell>
   );
 }

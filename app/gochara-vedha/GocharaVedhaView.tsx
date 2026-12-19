@@ -5,7 +5,7 @@ import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeVedha } from './actions';
 import type { BirthFormInput } from '../report/actions';
 import { PLANET_TA, NATURE_TA, REASON_TA, cite, Cites, verdictTa, aspectTa, dignityTa, PhaladeepikaNowCell, Verse41Lines, BinduTablePicker } from './PhaladeepikaNow';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * Gochara vedha for all nine planets.
@@ -522,21 +522,21 @@ export default function GocharaVedhaView() {
   const m = result?.methods[method];
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Gochara Vedha" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">கோசார வேதை — ஒன்பது கிரகங்களும்</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          ஜன்ம சந்திரனிலிருந்து ஒரு கிரகம் நல்ல இடத்தில் இருக்கும்போது வேறொரு கிரகம் அதன் இணை இடத்தில் இருந்தால் நல்ல பலன் தடைபடும் (வேதை);
-          தீய இடத்தில் இருக்கும்போது இணை இடத்தில் கிரகம் இருந்தால் தீமை நீங்கும் (விபரீத வேதை). காலங்கள் வானியல் கணக்கு; இணை இடங்கள் நூல்களுடையவை —
-          எட்டு நூல்கள் ஒப்பிடப்படுகின்றன; மூல நூலான பலதீபிகை இயல்பு.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Gochara Vedha"
+      title={'கோசார வேதை — ஒன்பது கிரகங்களும்'}
+      intro={<>
+            ஜன்ம சந்திரனிலிருந்து ஒரு கிரகம் நல்ல இடத்தில் இருக்கும்போது வேறொரு கிரகம் அதன் இணை இடத்தில் இருந்தால் நல்ல பலன் தடைபடும் (வேதை);
+            தீய இடத்தில் இருக்கும்போது இணை இடத்தில் கிரகம் இருந்தால் தீமை நீங்கும் (விபரீத வேதை). காலங்கள் வானியல் கணக்கு; இணை இடங்கள் நூல்களுடையவை —
+            எட்டு நூல்கள் ஒப்பிடப்படுகின்றன; மூல நூலான பலதீபிகை இயல்பு.
+      </>}
+      loading={loading}
+      error={error}
+    >
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
 
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && m && (
         <>
@@ -651,6 +651,6 @@ export default function GocharaVedhaView() {
           {result.sapta && <SaptashalakaSection s={result.sapta} />}
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

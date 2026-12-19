@@ -6,7 +6,7 @@ import {
   deleteResearchCohort, replayResearchCohort, type CohortSettings,
 } from './actions';
 import { RASI_TA, NAKSHATRA_TA } from '@/src/sources/tamilNames';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 const GRAHAS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'];
 const GRAHA_TA: Record<string, string> = {
@@ -174,18 +174,16 @@ export default function ResearchView() {
   };
 
   return (
-    <div className="min-h-screen p-6 max-w-4xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Research" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">
-          ஆராய்ச்சி — சேமித்த குழுக்கள்
-        </h1>
-        <p className="text-sm text-ink-soft mt-1">
-          நூலகத்தில் உள்ள ஜாதகங்களில் ஒரு நிபந்தனைக்குப் பொருந்துபவற்றைக் கண்டறியும் முறை.
-          ஒவ்வொரு குழுவும் ஒரு கையொப்பத்தைச் (signature) சுமக்கிறது — அதே கேள்வியை
-          மீண்டும் இயக்கினால் உறுப்பினர்கள் மாறியுள்ளார்களா என்பதைத் துல்லியமாகச் சொல்ல.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Research"
+      title={'ஆராய்ச்சி — சேமித்த குழுக்கள்'}
+      intro={<>
+            நூலகத்தில் உள்ள ஜாதகங்களில் ஒரு நிபந்தனைக்குப் பொருந்துபவற்றைக் கண்டறியும் முறை.
+            ஒவ்வொரு குழுவும் ஒரு கையொப்பத்தைச் (signature) சுமக்கிறது — அதே கேள்வியை
+            மீண்டும் இயக்கினால் உறுப்பினர்கள் மாறியுள்ளார்களா என்பதைத் துல்லியமாகச் சொல்ல.
+      </>}
+    >
 
       <section className="mb-4">
         <div className="space-y-2 mb-2">
@@ -324,6 +322,6 @@ export default function ResearchView() {
           </ul>
         </section>
       )}
-    </div>
+    </PageShell>
   );
 }

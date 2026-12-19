@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { buildPrintableReport, type ReportRequest } from './actions';
 import { useActiveBirthInput } from '@/src/workspace/useActiveBirthInput';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * The report, built here and printed from here.
@@ -81,17 +81,15 @@ export default function PdfReportsView() {
   const field = 'w-full px-2 py-1.5 text-sm bg-surface border border-line rounded text-ink';
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Report" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">
-          அறிக்கை
-        </h1>
-        <p className="text-sm text-ink-soft mt-1">
-          கீழே காணும் அறிக்கையே அச்சிடப்படுவது — அதன் ஒரு நகல் அல்ல.
-          நீங்கள் பார்த்து ஒப்புக்கொள்வதுதான் வாடிக்கையாளருக்குச் செல்லும்.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Report"
+      title={'அறிக்கை'}
+      intro={<>
+            கீழே காணும் அறிக்கையே அச்சிடப்படுவது — அதன் ஒரு நகல் அல்ல.
+            நீங்கள் பார்த்து ஒப்புக்கொள்வதுதான் வாடிக்கையாளருக்குச் செல்லும்.
+      </>}
+    >
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4">
         <div className="grid sm:grid-cols-3 lg:grid-cols-4 gap-3 text-sm mb-3">
@@ -163,6 +161,6 @@ export default function PdfReportsView() {
           </div>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

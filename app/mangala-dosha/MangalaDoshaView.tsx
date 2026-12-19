@@ -7,7 +7,7 @@ import { listCharts, searchCharts } from '../library/actions';
 import { computeMangala, type MangalaSide } from './actions';
 import type { BirthFormInput } from '../report/actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * Mangala (Kuja) dosha for a bride, a groom, or both.
@@ -299,16 +299,18 @@ export default function MangalaDoshaView() {
   }, [girl, boy]);
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Mangala (Kuja) dosha" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">மங்கள (செவ்வாய்) தோஷம்</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          மணமகள், மணமகன் அல்லது இருவரின் ஜாதகத்தில் செவ்வாய் தோஷம். நூல்கள் இடங்களிலும் நீக்கும் நிபந்தனைகளிலும்
-          ஒத்துப்போவதில்லை; அதனால் ஒவ்வொரு நூலின் முறையும் அதன் பக்கத்துடன் தனித்தனியாகக் காட்டப்படுகிறது — ஒரே தீர்ப்பு தரப்படுவதில்லை.
-          ஒருவரை மட்டும் தேர்ந்தெடுத்தாலும் பார்க்கலாம்; இருவரையும் தேர்ந்தெடுத்தால் துணை ஜாதகம் தேவைப்படும் நிபந்தனைகளும் அலகு ஒப்பீடும் சேரும்.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Mangala (Kuja) dosha"
+      title={'மங்கள (செவ்வாய்) தோஷம்'}
+      intro={<>
+            மணமகள், மணமகன் அல்லது இருவரின் ஜாதகத்தில் செவ்வாய் தோஷம். நூல்கள் இடங்களிலும் நீக்கும் நிபந்தனைகளிலும்
+            ஒத்துப்போவதில்லை; அதனால் ஒவ்வொரு நூலின் முறையும் அதன் பக்கத்துடன் தனித்தனியாகக் காட்டப்படுகிறது — ஒரே தீர்ப்பு தரப்படுவதில்லை.
+            ஒருவரை மட்டும் தேர்ந்தெடுத்தாலும் பார்க்கலாம்; இருவரையும் தேர்ந்தெடுத்தால் துணை ஜாதகம் தேவைப்படும் நிபந்தனைகளும் அலகு ஒப்பீடும் சேரும்.
+      </>}
+      loading={loading}
+      error={error}
+    >
 
       <input value={query} onChange={(e) => setQuery(e.target.value)}
         placeholder="சேமித்த சுயவிவரங்களில் தேடு (பெயர் / இடம்)"
@@ -321,8 +323,6 @@ export default function MangalaDoshaView() {
           onPick={(p) => setBoy(p)} onClear={() => setBoy(null)} />
       </div>
 
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <>
@@ -381,6 +381,6 @@ export default function MangalaDoshaView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

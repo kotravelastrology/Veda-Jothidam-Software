@@ -6,7 +6,7 @@ import { computeSaturn } from './actions';
 import AshtakavargaSection from './AshtakavargaSection';
 import type { BirthFormInput } from '../report/actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 import { useSettings, toDashaOptions } from '@/src/ui/SettingsPanel';
 
 /**
@@ -572,24 +572,22 @@ export default function SaturnTransitView() {
   const now = result?.now;
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Saturn transit · Sade Sati" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">
-          ஏழரைச் சனி · அஷ்டமச் சனி · கண்டகச் சனி
-        </h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          ஜனன சந்திரன் இருக்கும் ராசியிலிருந்து கோசாரச் சனி எந்த இடத்தில் இருக்கிறது என்பதைக்
-          கணக்கிடுகிறது. தேதிகள் கிரக நிலைப்படி கணிக்கப்பட்டவை; பெயர்கள் நூல்களின் பக்கங்களிலிருந்து
-          எடுக்கப்பட்டவை. நூல்கள் கண்டகச் சனியில் ஒத்துப்போவதில்லை — அதனால் அந்த முறையை
-          நீங்களே தேர்ந்தெடுக்கலாம்.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Saturn transit · Sade Sati"
+      title={'ஏழரைச் சனி · அஷ்டமச் சனி · கண்டகச் சனி'}
+      intro={<>
+            ஜனன சந்திரன் இருக்கும் ராசியிலிருந்து கோசாரச் சனி எந்த இடத்தில் இருக்கிறது என்பதைக்
+            கணக்கிடுகிறது. தேதிகள் கிரக நிலைப்படி கணிக்கப்பட்டவை; பெயர்கள் நூல்களின் பக்கங்களிலிருந்து
+            எடுக்கப்பட்டவை. நூல்கள் கண்டகச் சனியில் ஒத்துப்போவதில்லை — அதனால் அந்த முறையை
+            நீங்களே தேர்ந்தெடுக்கலாம்.
+      </>}
+      loading={loading}
+      error={error}
+    >
 
       <PartyChooser party={party} setParty={(x) => { if (x) pick(x); else { setParty(null); setResult(null); } }} loading={loading} />
 
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <>
@@ -769,6 +767,6 @@ export default function SaturnTransitView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

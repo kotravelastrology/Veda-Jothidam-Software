@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { loadConflicts, applyConflictResolution } from './conflictActions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * VJ-025 — the review screen.
@@ -157,18 +157,16 @@ export default function ConflictsView() {
   };
 
   return (
-    <div className="min-h-screen p-6 max-w-3xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Conflicts" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">
-          முரண்பாடுகள்
-        </h1>
-        <p className="text-sm text-ink-soft mt-1">
-          இரு சாதனங்கள் ஒரே ஜாதகத்தை வெவ்வேறு விதமாகத் திருத்தியிருந்தால், எது
-          நிற்க வேண்டும் என்பதை நீங்கள் முடிவு செய்ய வேண்டும். தானாக எதுவும்
-          தேர்ந்தெடுக்கப்படுவதில்லை.
-        </p>
-      </header>
+    <PageShell
+      width="narrow"
+      eyebrowFallback="Conflicts"
+      title={'முரண்பாடுகள்'}
+      intro={<>
+            இரு சாதனங்கள் ஒரே ஜாதகத்தை வெவ்வேறு விதமாகத் திருத்தியிருந்தால், எது
+            நிற்க வேண்டும் என்பதை நீங்கள் முடிவு செய்ய வேண்டும். தானாக எதுவும்
+            தேர்ந்தெடுக்கப்படுவதில்லை.
+      </>}
+    >
 
       {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
@@ -199,6 +197,6 @@ export default function ConflictsView() {
           </p>
         </section>
       )}
-    </div>
+    </PageShell>
   );
 }

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { computeNakshatraDeedsTable, searchNakshatraDeeds } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * The deeds each nakshatra suits (Kalyanraman, Muhoortha Sangraha vol. 1 ch. 9): pick a star to read its two
@@ -34,15 +34,15 @@ export default function NakshatraDeedsView() {
   const mk = star?.mukhaKey ? table.mukha[star.mukhaKey] : null;
 
   return (
-    <div className="min-h-screen p-6 max-w-6xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Nakshatras and Suitable Deeds" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">நட்சத்திரமும் காரியமும்</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          கல்யாணராமன் (முகூர்த்த சங்கிரகம், தொகுதி 1, அத்தியாயம் 9): ஒவ்வொரு நட்சத்திரமும் எந்தக் காரியங்களுக்கு ஏற்றது. மற்ற நூல்கள் காரியத்துக்கு நட்சத்திரம் தருகின்றன; இது நட்சத்திரத்துக்குக் காரியம் தருகிறது — அதே பொருள் தலைகீழாக.
-          காரியங்கள் நூலின் ஆங்கிலச் சொற்களிலேயே; தலைப்புகளும் குறிப்புகளும் தமிழில்.
-        </p>
-      </header>
+    <PageShell
+      width="full"
+      eyebrowFallback="Nakshatras and Suitable Deeds"
+      title={'நட்சத்திரமும் காரியமும்'}
+      intro={<>
+            கல்யாணராமன் (முகூர்த்த சங்கிரகம், தொகுதி 1, அத்தியாயம் 9): ஒவ்வொரு நட்சத்திரமும் எந்தக் காரியங்களுக்கு ஏற்றது. மற்ற நூல்கள் காரியத்துக்கு நட்சத்திரம் தருகின்றன; இது நட்சத்திரத்துக்குக் காரியம் தருகிறது — அதே பொருள் தலைகீழாக.
+            காரியங்கள் நூலின் ஆங்கிலச் சொற்களிலேயே; தலைப்புகளும் குறிப்புகளும் தமிழில்.
+      </>}
+    >
 
       {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
@@ -143,6 +143,6 @@ export default function NakshatraDeedsView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }
