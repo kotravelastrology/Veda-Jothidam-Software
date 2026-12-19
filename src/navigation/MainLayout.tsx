@@ -10,6 +10,7 @@ import { Translator } from '../i18n/Translator';
 import { ActiveProfileBar } from '../workspace/ActiveProfileBar';
 import { CommandPalette } from '../workspace/CommandPalette';
 import { useApplyAppearance } from '../ui/SettingsPanel';
+import { MeetingExit } from '../ui/MeetingExit';
 
 export function MainLayout({ children }: { children: ReactNode }) {
   // Settings > Theme and Font size, on every page
@@ -22,19 +23,21 @@ export function MainLayout({ children }: { children: ReactNode }) {
       {/* A faint zodiac wheel and South Indian chart behind every page (globals.css) */}
       <div aria-hidden className="kotravel-watermark" />
       {/* Top Menu Bar */}
-      <TopMenuBar />
+      <div data-chrome className="contents"><TopMenuBar /></div>
 
       {/* The icon toolbar of the open chart (PL9's top toolbar) */}
-      <Suspense fallback={null}>
-        <WorksheetToolbar />
-      </Suspense>
+      <div data-chrome className="contents">
+        <Suspense fallback={null}>
+          <WorksheetToolbar />
+        </Suspense>
+      </div>
 
       {/* Main Content Area (the menus are in the drawer the ☰ button opens, see TopMenuBar) */}
       <div className="flex flex-1 overflow-hidden">
         {/* Main Content */}
         <div className="flex-1 flex flex-col overflow-hidden">
           {/* Which person the workspace is working on (VJ-015) */}
-          <ActiveProfileBar />
+          <div data-chrome className="contents"><ActiveProfileBar /></div>
 
           {/* Content Area */}
           {/* On a phone the bottom bar (BottomNav) takes the place of the status bar, so the page keeps clear of it */}
@@ -45,8 +48,11 @@ export function MainLayout({ children }: { children: ReactNode }) {
       </div>
 
       {/* Status Bar (larger screens) and the bottom tabs (phones) */}
-      <StatusBar />
-      <BottomNav />
+      <div data-chrome className="contents">
+        <StatusBar />
+        <BottomNav />
+      </div>
+      <MeetingExit />
 
       {/* Ctrl+K command search (VJ-015) */}
       <CommandPalette />

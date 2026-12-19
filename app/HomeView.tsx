@@ -10,6 +10,7 @@ import { INTENTS } from '@/src/navigation/intents';
 import { HomeSectionCard, TONE } from '@/src/ui/HomeSectionCard';
 import { AudienceSwitch } from '@/src/ui/AudienceSwitch';
 import { useAudience } from '@/src/ui/useAudience';
+import { useMeetingMode } from '@/src/ui/useMeetingMode';
 import { simpleSections, isSimpleRoute } from '@/src/navigation/simplePages';
 import { useOpenChart } from '@/src/ui/useScreenPrefs';
 import { useRecentCharts, useRememberParty, inputFromSaved } from '@/src/ui/chartParty';
@@ -149,6 +150,8 @@ function ChartCard() {
   const { setActiveProfile } = useWorkspace();
   const recent = useRecentCharts(6);
   const remember = useRememberParty();
+  const meeting = useMeetingMode();
+  const pro = useAudience().audience === 'pro';
 
   if (chart) {
     return (
@@ -168,6 +171,14 @@ function ChartCard() {
           <Link href="/report" className="rounded-xl border border-line bg-surface px-3 py-2 text-sm hover:border-saffron">📖 முழு அறிக்கை</Link>
           <Link href="/dasha-timeline" className="rounded-xl border border-line bg-surface px-3 py-2 text-sm hover:border-saffron">⏳ தசை</Link>
           <Link href="/animated-transits" className="rounded-xl border border-line bg-surface px-3 py-2 text-sm hover:border-saffron">🪐 கோசாரம்</Link>
+          {pro && (
+            <button
+              type="button"
+              onClick={() => { meeting.start(); router.push('/worksheet'); }}
+              className="rounded-xl border border-line bg-surface px-3 py-2 text-sm hover:border-saffron"
+              data-testid="start-meeting"
+            >🖥️ சந்திப்பு முறை</button>
+          )}
           <button
             type="button"
             onClick={() => { clearStash(); setActiveProfile(null); }}
