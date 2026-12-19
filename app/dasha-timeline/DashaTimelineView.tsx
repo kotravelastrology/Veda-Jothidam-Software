@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSettings, toEngineOptions, toDashaOptions } from '@/src/ui/SettingsPanel';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { usePartyInput } from '@/src/ui/chartParty';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 import { citeTa } from '@/src/sources/citeTa';
 import { chainAt, localText, MAX_LEVELS } from '@/src/dasha/dashaDrill';
 import { DASHA_LEVEL_TA, NAKSHATRA_TA } from '@/src/sources/tamilNames';
@@ -78,16 +78,14 @@ export default function DashaTimelineView() {
   );
 
   return (
-    <div className="min-h-screen p-3 sm:p-6 max-w-5xl mx-auto">
-      <header className="mb-4">
-        <PageEyebrow fallback="Dasha Timeline" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-2xl sm:text-3xl font-bold text-ink">
-          தசா புக்தி — ஐந்து நிலைகள்
-        </h1>
-        <p className="text-sm text-ink-soft mt-1">
-          விம்சோத்தரி: தசை › புக்தி (அந்தர்தசை) › அந்தரம் › சூட்சமம் › பிராணன். ஒன்றைத் தொட்டால் அதற்குள் உள்ள அடுத்த நிலை திறக்கும்; ஒவ்வொன்றும் எந்தத் தேதி, நேரம் முதல் எந்தத் தேதி, நேரம் வரை என்று காட்டும்.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Dasha Timeline"
+      title={'தசா புக்தி — ஐந்து நிலைகள்'}
+      intro={<>
+            விம்சோத்தரி: தசை › புக்தி (அந்தர்தசை) › அந்தரம் › சூட்சமம் › பிராணன். ஒன்றைத் தொட்டால் அதற்குள் உள்ள அடுத்த நிலை திறக்கும்; ஒவ்வொன்றும் எந்தத் தேதி, நேரம் முதல் எந்தத் தேதி, நேரம் வரை என்று காட்டும்.
+      </>}
+    >
 
       <div className="mb-4">
         <PartyChooser party={party} setParty={setParty} loading={loading || partyLoading} />
@@ -160,6 +158,6 @@ export default function DashaTimelineView() {
           நேரங்கள் பிறந்த ஊர் நேரத்தில், நிமிடம் வரை.
         </p>
       </footer>
-    </div>
+    </PageShell>
   );
 }

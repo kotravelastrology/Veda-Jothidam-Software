@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { useSettings, toDashaOptions, toEngineOptions } from '@/src/ui/SettingsPanel';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 import { computeBook } from '../book/actions';
 import { BlockView, groupBlocks, TONE } from '../book/blocks';
 import { PLANET_TA } from '../worksheet/worksheetStyle';
@@ -67,14 +67,14 @@ export default function AshtakavargaView() {
   const pill = (on: boolean) => `rounded-full border px-4 py-1.5 text-sm transition ${on ? 'border-saffron bg-saffron/20 font-semibold text-ink' : 'border-line bg-surface text-ink hover:border-saffron'}`;
 
   return (
-    <div className="mx-auto min-h-screen max-w-6xl p-3 sm:p-6">
-      <header className="mb-4">
-        <PageEyebrow fallback="Ashtakavarga" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-2xl font-bold text-ink sm:text-3xl">அஷ்டகவர்க்கம்</h1>
-        <p className="mt-1 max-w-3xl text-sm text-ink-soft">
-          ஒவ்வொரு கிரகத்துக்கும் தனிக் கட்டம்: எந்த ராசியில் எத்தனை பிந்துக்கள், எந்தக் கிரகம் தந்தது என்ற அட்டவணையுடன். ஜாதக நூலின் 14–17 பக்கங்களில் உள்ளபடியே.
-        </p>
-      </header>
+    <PageShell
+      width="full"
+      eyebrowFallback="Ashtakavarga"
+      title={'அஷ்டகவர்க்கம்'}
+      intro={<>
+            ஒவ்வொரு கிரகத்துக்கும் தனிக் கட்டம்: எந்த ராசியில் எத்தனை பிந்துக்கள், எந்தக் கிரகம் தந்தது என்ற அட்டவணையுடன். ஜாதக நூலின் 14–17 பக்கங்களில் உள்ளபடியே.
+      </>}
+    >
 
       <div className="mb-4"><PartyChooser party={party} setParty={setParty} loading={loading} /></div>
       {error && <p role="alert" className="mb-3 rounded-xl bg-rose-soft p-3 text-sm text-rose">⚠️ {error}</p>}
@@ -107,6 +107,6 @@ export default function AshtakavargaView() {
           ))}
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

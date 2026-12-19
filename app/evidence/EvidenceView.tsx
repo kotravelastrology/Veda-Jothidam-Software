@@ -6,7 +6,7 @@ import type { ChartGraha } from '@/src/charts/kattam/rasiNames';
 import { useActiveBirthInput } from '@/src/workspace/useActiveBirthInput';
 import { computeEvidenceSnapshot, citeEvidenceInConsultation } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 type Panel = 'natal' | 'varga' | 'bala';
 
@@ -89,17 +89,15 @@ export default function EvidenceView() {
     : 0;
 
   return (
-    <div className="min-h-screen p-6 max-w-6xl mx-auto">
-      <header className="mb-4">
-        <PageEyebrow fallback="Evidence" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">
-          ஆதாரப் பலகைகள்
-        </h1>
-        <p className="text-sm text-ink-soft mt-1">
-          {profile.name} (v{profile.revision}) — மூன்று பலகைகளும் <strong>ஒரே</strong> snapshot-இலிருந்து
-          படிக்கின்றன, எனவே கட்டம், அட்டவணை, அறிக்கை மூன்றிலும் ஒரே எண்.
-        </p>
-      </header>
+    <PageShell
+      width="full"
+      eyebrowFallback="Evidence"
+      title={'ஆதாரப் பலகைகள்'}
+      intro={<>
+            {profile.name} (v{profile.revision}) — மூன்று பலகைகளும் <strong>ஒரே</strong> snapshot-இலிருந்து
+            படிக்கின்றன, எனவே கட்டம், அட்டவணை, அறிக்கை மூன்றிலும் ஒரே எண்.
+      </>}
+    >
 
       {snapshot && (
         <p className="font-mono text-[11px] text-ink-soft mb-4 break-all">
@@ -259,6 +257,6 @@ export default function EvidenceView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }
