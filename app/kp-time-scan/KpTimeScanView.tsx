@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { listKpEvents, computeKpTimeScan } from './actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 const CH = { lat: 13.0827, lon: 80.2707 };
 
@@ -51,16 +51,16 @@ export default function KpTimeScanView() {
   const isAward = events.find((e) => e.key === eventKey)?.name === 'Apply for Getting an Award/Prize';
 
   return (
-    <div className="min-h-screen p-6 max-w-3xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="KP Muhurta time scan" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">KP முகூர்த்த நேரம் தேடல்</h1>
-        <p className="text-sm text-ink-soft mt-1">
-          தேர்ந்த நிகழ்விற்கு, தேதி வரம்பில் லக்ன துணை-அதிபதி மாறும் ஒவ்வொரு துல்லியமான நேர இடைவெளியையும்
-          (விநாடி வரை) கணக்கிட்டு, நிகழ்வு விதிகள் + சிறப்பு நிபந்தனைகள் + பாதக/மாரக தடையின்றி இருக்கும்
-          சிறந்த நேரங்களைத் தரவரிசைப்படுத்துகிறது. (சென்னை; அதிகபட்சம் 4 நாட்கள்)
-        </p>
-      </header>
+    <PageShell
+      width="narrow"
+      eyebrowFallback="KP Muhurta time scan"
+      title={'KP முகூர்த்த நேரம் தேடல்'}
+      intro={<>
+            தேர்ந்த நிகழ்விற்கு, தேதி வரம்பில் லக்ன துணை-அதிபதி மாறும் ஒவ்வொரு துல்லியமான நேர இடைவெளியையும்
+            (விநாடி வரை) கணக்கிட்டு, நிகழ்வு விதிகள் + சிறப்பு நிபந்தனைகள் + பாதக/மாரக தடையின்றி இருக்கும்
+            சிறந்த நேரங்களைத் தரவரிசைப்படுத்துகிறது. (சென்னை; அதிகபட்சம் 4 நாட்கள்)
+      </>}
+    >
 
       <div className="space-y-3 mb-4">
         <label className="block text-sm">
@@ -153,6 +153,6 @@ export default function KpTimeScanView() {
       )}
 
       <p className="text-[11px] text-ink-soft mt-6">முந்தைய kp-muhurat-workspace sub_level_analysis / search_candidate_windows-லிருந்து port.</p>
-    </div>
+    </PageShell>
   );
 }

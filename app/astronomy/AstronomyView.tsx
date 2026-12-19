@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { computeSky, type SkyQuery } from './actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * The astronomy behind a chart.
@@ -49,18 +49,16 @@ export default function AstronomyView() {
   const field = 'w-full px-2 py-1.5 text-sm bg-surface border border-line rounded text-ink';
 
   return (
-    <div className="min-h-screen p-6 max-w-4xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Astronomy" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">
-          வானியல் விவரம்
-        </h1>
-        <p className="text-sm text-ink-soft mt-1">
-          ஜாதகத்தின் பின்னால் உள்ள வானியல் அளவுகள் — நீள்கோடு, வான் அட்சரேகை,
-          தூரம், நாளொன்றுக்கான நகர்வு. வக்ரம் (retrograde) நகர்வின் குறியிலிருந்து
-          நேரடியாகக் கணிக்கப்படுகிறது.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Astronomy"
+      title={'வானியல் விவரம்'}
+      intro={<>
+            ஜாதகத்தின் பின்னால் உள்ள வானியல் அளவுகள் — நீள்கோடு, வான் அட்சரேகை,
+            தூரம், நாளொன்றுக்கான நகர்வு. வக்ரம் (retrograde) நகர்வின் குறியிலிருந்து
+            நேரடியாகக் கணிக்கப்படுகிறது.
+      </>}
+    >
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4">
         <div className="grid sm:grid-cols-3 lg:grid-cols-6 gap-3 text-sm mb-3">
@@ -227,6 +225,6 @@ export default function AstronomyView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }
