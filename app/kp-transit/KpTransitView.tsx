@@ -5,7 +5,7 @@ import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeKpTransit } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
 import { RASI_TA as SIGN_TA } from '@/src/sources/tamilNames';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 import { useHerePlace } from '@/src/ui/useHerePlace';
 import { useSettings, toDashaOptions } from '@/src/ui/SettingsPanel';
 
@@ -68,15 +68,15 @@ export default function KpTransitView() {
   const off = result?.place?.utcOffsetMinutes ?? 0;
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="KP transit · Reader V" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">KP கோசாரம் — கோசாரபல நிர்ணயம்</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          நட்சத்திர அதிபதி ஜாதகத்தில் குறிக்கும் வீடுகளே கோசாரத்தில் அந்த நட்சத்திரத்தில் செல்லும் கிரகம் தரும் விஷயம்; செல்லும் கிரகத்தின் சொந்த வீடுகள் அது வரும் வழி; உப அதிபதியின் வீடுகள் அது நிறைவேறுமா என்பதைக் காட்டும் (நூல் ப.157-161).
+    <PageShell
+      width="wide"
+      eyebrowFallback="KP transit · Reader V"
+      title={'KP கோசாரம் — கோசாரபல நிர்ணயம்'}
+      intro={<>
+        நட்சத்திர அதிபதி ஜாதகத்தில் குறிக்கும் வீடுகளே கோசாரத்தில் அந்த நட்சத்திரத்தில் செல்லும் கிரகம் தரும் விஷயம்; செல்லும் கிரகத்தின் சொந்த வீடுகள் அது வரும் வழி; உப அதிபதியின் வீடுகள் அது நிறைவேறுமா என்பதைக் காட்டும் (நூல் ப.157-161).
           நடக்கும் தசை-புக்தி-அந்தர அதிபதிகள் மூவரும் ராசி-நட்சத்திர-உப அதிபதிகளாக அமையும் இடங்களே உணர்திறன் புள்ளிகள்; அவற்றை சூரியன், சந்திரன், லக்னம் கடக்கும் நேரங்கள் (ப.161-163). தீர்ப்பு இல்லை.
-        </p>
-      </header>
+      </>}
+    >
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); setResult(null); }} loading={loading} />
 
@@ -173,7 +173,7 @@ export default function KpTransitView() {
           )}
         </>
       )}
-    </div>
+    </PageShell>
   );
 }
 

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { computeGraphicalEphemeris } from './actions';
 import { RASI_TA as SIGN_TA } from '@/src/sources/tamilNames';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * Sidereal longitude against time for the slow and middle planets. Pure astronomy (Swiss Ephemeris), so no book is cited; the
@@ -43,15 +43,15 @@ export default function GraphicalEphemerisView() {
   const field = 'px-2 py-1.5 text-sm bg-surface border border-line rounded text-ink';
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Graphical ephemeris" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">வரைபட எபிமெரிஸ்</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          கிரகங்களின் நிரயன நீள்கோடு காலத்தோடு எப்படி நகர்கிறது என்பதை வரைபடமாகக் காட்டுகிறது ("3 மாதம்" தேர்ந்தால் சந்திரனும், கால் நாள் இடைவெளியில்); ராசி மாற்றங்களும் வக்ரம், வக்ர நிவர்த்தி நாட்களும் கீழே பட்டியலாக.
+    <PageShell
+      width="wide"
+      eyebrowFallback="Graphical ephemeris"
+      title={'வரைபட எபிமெரிஸ்'}
+      intro={<>
+        கிரகங்களின் நிரயன நீள்கோடு காலத்தோடு எப்படி நகர்கிறது என்பதை வரைபடமாகக் காட்டுகிறது ("3 மாதம்" தேர்ந்தால் சந்திரனும், கால் நாள் இடைவெளியில்); ராசி மாற்றங்களும் வக்ரம், வக்ர நிவர்த்தி நாட்களும் கீழே பட்டியலாக.
           இது வானியல் கணக்கு (Swiss Ephemeris) — எந்த நூலின் விதியும் இல்லை; அயனாம்சமும் ராகு-கேது வகையும் நீங்கள் தேர்வது.
-        </p>
-      </header>
+      </>}
+    >
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm">
         <div className="flex flex-wrap gap-3 items-end">
@@ -78,7 +78,7 @@ export default function GraphicalEphemerisView() {
 
       {data && <Chart data={data} ayanamsha={form.ayanamsha} nodeType={form.nodeType} />}
       {data && <EventTable data={data} />}
-    </div>
+    </PageShell>
   );
 }
 

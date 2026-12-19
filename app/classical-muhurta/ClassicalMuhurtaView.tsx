@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { computePanchaPakshi, computeYatra, computeEclipses } from './actions';
 import { NAKSHATRA_TA as NAKSHATRAS, RASI_TA as RASIS } from '@/src/sources/tamilNames';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 const DIRS: Array<{ k: 'east' | 'south' | 'west' | 'north'; ta: string }> = [
   { k: 'east', ta: 'கிழக்கு' }, { k: 'south', ta: 'தெற்கு' }, { k: 'west', ta: 'மேற்கு' }, { k: 'north', ta: 'வடக்கு' },
@@ -57,12 +57,14 @@ export default function ClassicalMuhurtaView() {
   useEffect(() => { if (tab === 'eclipse' && !ecl) computeEclipses(Date.now(), 10).then(setEcl); }, [tab, ecl]);
 
   return (
-    <div className="min-h-screen p-6 max-w-3xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Classical muhurta" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">பாரம்பரிய முகூர்த்தம்</h1>
-        <p className="text-sm text-ink-soft mt-1">பஞ்சபட்சி · யாத்ரா முகூர்த்தம் · கிரகணம் (சென்னை)</p>
-      </header>
+    <PageShell
+      width="narrow"
+      eyebrowFallback="Classical muhurta"
+      title={'பாரம்பரிய முகூர்த்தம்'}
+      intro={<>
+        பஞ்சபட்சி · யாத்ரா முகூர்த்தம் · கிரகணம் (சென்னை)
+      </>}
+    >
 
       <div className="flex gap-1 mb-4 text-xs">
         {([['panchapakshi', 'பஞ்சபட்சி'], ['yatra', 'யாத்ரா முகூர்த்தம்'], ['eclipse', 'கிரகணம்']] as const).map(([k, l]) => (
@@ -184,6 +186,6 @@ export default function ClassicalMuhurtaView() {
       )}
 
       <p className="text-[11px] text-ink-soft mt-6">முந்தைய AstrologicLab src/timing/* -லிருந்து port செய்யப்பட்டது.</p>
-    </div>
+    </PageShell>
   );
 }
