@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeSripatiBhava } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * Sripatipaddhati I.6-11: the trisected points are the bhavas themselves (their middles), half the sum of two contiguous bhavas is
@@ -34,19 +34,16 @@ export default function SripatiBhavaView() {
   }, [party]);
 
   return (
-    <div className="min-h-screen p-6 max-w-4xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Sripati bhava · Sripatipaddhati I.6-11" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">ஸ்ரீபதி பாவம் — பாவ மையங்கள், சந்திகள், கிரக பலன் அளவு</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          லக்னம், 4, 7, 10 ஆகியவற்றின் இடையே மூன்றில் ஒரு பங்கு, மூன்றில் இரண்டு பங்கு சேர்த்துப் பெறும் பன்னிரண்டு புள்ளிகளே பாவங்கள் (அவற்றின் நடுவு); இரண்டு அடுத்த பாவங்களின் கூட்டுத்தொகையின் பாதி சந்தி.
-          சந்திக்கு முன் உள்ள கிரகம் முந்தைய பாவத்தின் பலனையும், சந்தியைக் கடந்தால் அடுத்த பாவத்தின் பலனையும் தரும்; பாவ நடுவில் முழுப் பலன், சந்தியை நோக்கிக் குறையும் (மூன்றின் விதி).
-        </p>
-      </header>
-
+    <PageShell
+      width="wide"
+      eyebrowFallback="Sripati bhava · Sripatipaddhati I.6-11"
+      title={'ஸ்ரீபதி பாவம் — பாவ மையங்கள், சந்திகள், கிரக பலன் அளவு'}
+      intro={<>
+            லக்னம், 4, 7, 10 ஆகியவற்றின் இடையே மூன்றில் ஒரு பங்கு, மூன்றில் இரண்டு பங்கு சேர்த்துப் பெறும் பன்னிரண்டு புள்ளிகளே பாவங்கள் (அவற்றின் நடுவு); இரண்டு அடுத்த பாவங்களின் கூட்டுத்தொகையின் பாதி சந்தி.
+            சந்திக்கு முன் உள்ள கிரகம் முந்தைய பாவத்தின் பலனையும், சந்தியைக் கடந்தால் அடுத்த பாவத்தின் பலனையும் தரும்; பாவ நடுவில் முழுப் பலன், சந்தியை நோக்கிக் குறையும் (மூன்றின் விதி).
+      </>}
+      >
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <>
@@ -90,6 +87,6 @@ export default function SripatiBhavaView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeSpecialLagnas } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * BPHS chapter 5: Bhava Lagna (one sign per 5 ghatis from sunrise), Hora Lagna (per 2½ ghatis), Ghatika Lagna (per ghati) added to
@@ -47,15 +47,15 @@ export default function SpecialLagnasView() {
   }, [party, kind]);
 
   return (
-    <div className="min-h-screen p-6 max-w-4xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Special lagnas · BPHS chapter 5" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">சிறப்பு லக்னங்கள் — பராசரர் (BPHS அத்.5)</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          சூரிய உதயத்திலிருந்து பிறப்பு வரை: பாவ லக்னம் 5 கடிகைக்கு ஒரு ராசி, ஹோரா லக்னம் 2½ கடிகைக்கு ஒரு ராசி, கடிகா லக்னம் ஒரு கடிகைக்கு ஒரு ராசி (ஒரு விகடிகை = அரை டிகிரி); ஒவ்வொன்றும் உதயத்தில் சூரியனின் தீர்க்கத்துடன் கூட்டப்படுகிறது.
-          கிரகங்கள் பிறப்பில் இருந்தபடியே இருக்கும்; ஒவ்வொரு லக்னத்திலிருந்தும் வீடுகள் எண்ணப்படுகின்றன (நூல் பா.9). வர்ணத லக்னம் பா.10-13 முறைப்படி.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Special lagnas · BPHS chapter 5"
+      title={'சிறப்பு லக்னங்கள் — பராசரர் (BPHS அத்.5)'}
+      intro={<>
+            சூரிய உதயத்திலிருந்து பிறப்பு வரை: பாவ லக்னம் 5 கடிகைக்கு ஒரு ராசி, ஹோரா லக்னம் 2½ கடிகைக்கு ஒரு ராசி, கடிகா லக்னம் ஒரு கடிகைக்கு ஒரு ராசி (ஒரு விகடிகை = அரை டிகிரி); ஒவ்வொன்றும் உதயத்தில் சூரியனின் தீர்க்கத்துடன் கூட்டப்படுகிறது.
+            கிரகங்கள் பிறப்பில் இருந்தபடியே இருக்கும்; ஒவ்வொரு லக்னத்திலிருந்தும் வீடுகள் எண்ணப்படுகின்றன (நூல் பா.9). வர்ணத லக்னம் பா.10-13 முறைப்படி.
+      </>}
+      >
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm">
         <p className="text-xs text-ink-soft mb-2">நூல் "சூரிய உதயம்" என்பதை வரையறுக்கவில்லை. இரண்டு முறைகள்:</p>
@@ -67,8 +67,6 @@ export default function SpecialLagnasView() {
       </section>
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <>
@@ -97,6 +95,6 @@ export default function SpecialLagnasView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }
