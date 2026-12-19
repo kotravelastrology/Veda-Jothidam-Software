@@ -43,4 +43,6 @@ const read = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8');
 assert.match(read('src/ui/AudienceSwitch.tsx'), /role="radiogroup"/);
 assert.match(read('app/HomeView.tsx'), /<AudienceSwitch/);
 assert.match(read('app/HomeView.tsx'), /simpleSections\(HOME_SECTIONS\)/);
+assert.match(read('src/navigation/MenuDrawer.tsx'), /data-testid="drawer-simple"/, 'the menu drawer follows the view');
+assert.match(read('src/navigation/MenuDrawer.tsx'), /simpleSections\(HOME_SECTIONS\)/);
 console.log('audience: ok');

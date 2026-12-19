@@ -3,6 +3,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { INTENTS } from './intents';
+import { HOME_SECTIONS } from './homeSections';
+import { simpleSections } from './simplePages';
+import { useAudience } from '@/src/ui/useAudience';
 
 /**
  * The menu drawer: the ☰ button opens it and every menu of the program is in it, top to bottom, one group each. A search
@@ -63,6 +66,9 @@ export function MenuDrawer({ menus, open, onClose, onSelect }: {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [openSub, setOpenSub] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+  const { audience, choose } = useAudience();
+  const simple = audience === 'simple';
+  const simpleLinks = useMemo(() => simpleSections(HOME_SECTIONS).flatMap((x) => x.links), []);
   const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -158,6 +164,23 @@ export function MenuDrawer({ menus, open, onClose, onSelect }: {
                 </li>
               ))}
             </ul>
+            {simple ? (
+              <div data-testid="drawer-simple">
+                <ul className="grid grid-cols-1 gap-1" aria-label="தேவையான பக்கங்கள்">
+                  {simpleLinks.map((l) => (
+                    <li key={l.route}>
+                      <Link href={l.route} onClick={onClose} className="flex items-center gap-3 rounded-xl px-3 py-2 hover:bg-saffron/10">
+                        <span aria-hidden className="text-lg">{l.icon}</span>
+                        <span className="text-sm text-ink">{l.ta}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <button type="button" onClick={() => choose('pro')} className="mt-3 w-full rounded-xl border border-line px-3 py-2 text-sm text-ink-soft hover:border-saffron hover:text-ink">
+                  எல்லா மெனுக்களும் — ஜோதிடர் பார்வைக்கு மாறு
+                </button>
+              </div>
+            ) : (
             <ul className="space-y-1">
               {menus.map((m) => {
                 const meta = MENU_META[m.key];
@@ -208,6 +231,7 @@ export function MenuDrawer({ menus, open, onClose, onSelect }: {
                 );
               })}
             </ul>
+            )}
             </>
           )}
         </nav>
