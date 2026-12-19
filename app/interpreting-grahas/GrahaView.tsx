@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useActiveBirthInput } from '@/src/workspace/useActiveBirthInput';
 import { interpretGrahas } from './actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 interface GrahaRow {
   planet: string;
@@ -53,14 +53,14 @@ export default function GrahaView() {
   }, [profileInput]);
 
   return (
-    <div className="min-h-screen p-6 max-w-6xl mx-auto">
-      <header className="mb-6">
-        <PageEyebrow fallback="Worksheet 020" />
-        <h1 className="text-3xl font-bold text-ink">கிரகங்களின் விளக்கம் (Interpreting Grahas)</h1>
-        <p className="text-sm text-ink-soft mt-1">
-          Each graha&apos;s place, dignity, avasthas and the parts of Shadbala for the open chart.
-        </p>
-      </header>
+    <PageShell
+      width="full"
+      eyebrowFallback="Worksheet 020"
+      title={'கிரகங்களின் விளக்கம் (Interpreting Grahas)'}
+      intro={<>
+            Each graha&apos;s place, dignity, avasthas and the parts of Shadbala for the open chart.
+      </>}
+    >
 
       {!profileInput && (
         <p className="text-sm text-ink-soft">Open a saved chart (File → Open) to see its grahas.</p>
@@ -124,6 +124,6 @@ export default function GrahaView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

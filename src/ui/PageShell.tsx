@@ -26,12 +26,12 @@ export function PageShell({
   loadingText?: string;
   error?: string | null;
   source?: ReactNode;
-  /** narrow = the calculation pages of one column (max-w-3xl); wide = the tables and the worksheet (max-w-5xl) */
-  width?: 'narrow' | 'wide';
+  /** narrow = the calculation pages of one column (max-w-3xl); wide = the tables and the worksheet (max-w-5xl); full = the widest tables (max-w-6xl) */
+  width?: 'narrow' | 'wide' | 'full';
   children?: ReactNode;
 }) {
   return (
-    <div className={`mx-auto min-h-screen px-4 py-6 ${width === 'narrow' ? 'max-w-3xl' : 'max-w-5xl'}`}>
+    <div className={`mx-auto min-h-screen px-4 py-6 ${width === 'narrow' ? 'max-w-3xl' : width === 'full' ? 'max-w-6xl' : 'max-w-5xl'}`}>
       <PageEyebrow fallback={eyebrowFallback} />
       <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">{title}</h1>
       {intro && <p className="mt-1 max-w-2xl text-sm text-ink-soft">{intro}</p>}

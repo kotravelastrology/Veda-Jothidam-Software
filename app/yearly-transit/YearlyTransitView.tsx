@@ -5,7 +5,7 @@ import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { VedicChartBox } from '@/src/charts/kattam/VedicChartBox';
 import { fromParashariChart } from '@/src/charts/kattam/rasiNames';
 import { computeYearlyTransit } from './actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * PL9's "Yearly transit overview (South Indian)": the birth chart in the middle, and around it, beside the sign it belongs to, the stays
@@ -42,15 +42,17 @@ export default function YearlyTransitView() {
 
   const field = 'px-2 py-1.5 text-sm bg-surface border border-line rounded text-ink';
   return (
-    <div className="min-h-screen p-6 max-w-6xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Yearly transit overview · South Indian" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">ஆண்டு கோசாரம் — தென்னிந்திய கட்டம்</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          நடுவில் ஜன்ம ராசிக் கட்டம்; சுற்றிலும் ஒவ்வொரு ராசிக்கும் அருகில், அந்த ஆண்டில் கிரகங்கள் அந்த ராசியில் இருக்கும் காலங்கள்.
-          ஒரு வரி = ஒரு ராசித் தங்கல் (ராசி மாற்றத்தில் மட்டுமே பிரிகிறது). வ = தங்கல் தொடங்கும்போது வக்ரம்; (நே) = அந்தத் தங்கலுக்குள் நேர்கதிக்குத் திரும்புகிறது.
-        </p>
-      </header>
+    <PageShell
+      width="full"
+      eyebrowFallback="Yearly transit overview · South Indian"
+      title={'ஆண்டு கோசாரம் — தென்னிந்திய கட்டம்'}
+      intro={<>
+            நடுவில் ஜன்ம ராசிக் கட்டம்; சுற்றிலும் ஒவ்வொரு ராசிக்கும் அருகில், அந்த ஆண்டில் கிரகங்கள் அந்த ராசியில் இருக்கும் காலங்கள்.
+            ஒரு வரி = ஒரு ராசித் தங்கல் (ராசி மாற்றத்தில் மட்டுமே பிரிகிறது). வ = தங்கல் தொடங்கும்போது வக்ரம்; (நே) = அந்தத் தங்கலுக்குள் நேர்கதிக்குத் திரும்புகிறது.
+      </>}
+      loading={loading}
+      error={error}
+    >
 
       <section className="bg-surface border border-line rounded-2xl p-4 mb-4 text-sm">
         <div className="flex flex-wrap gap-3 items-end">
@@ -67,8 +69,6 @@ export default function YearlyTransitView() {
       </section>
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <section className="bg-surface border border-line rounded-2xl p-4">
@@ -90,6 +90,6 @@ export default function YearlyTransitView() {
           <p className="text-[11px] text-ink-soft mt-3">வரிக்கு மேல் சுட்டியை வைத்தால் அந்தத் தங்கலுக்குள் நடக்கும் வக்ரம்/நேர்கதி நாட்கள் தெரியும். தேதிகள்: {result.dateBasis === 'UT' ? 'UT' : 'பிறந்த இடத்தின் நேரம்'}.</p>
         </section>
       )}
-    </div>
+    </PageShell>
   );
 }

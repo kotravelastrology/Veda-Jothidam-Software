@@ -6,7 +6,7 @@ import { usePartyInput } from '@/src/ui/chartParty';
 import { VedicChartBox } from '@/src/charts/kattam/VedicChartBox';
 import { fromParashariChart } from '@/src/charts/kattam/rasiNames';
 import { computeRectification } from './actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 type R = any;
 
@@ -39,15 +39,15 @@ export default function RectificationView() {
   }, [input]);
 
   return (
-    <div className="min-h-screen p-6 max-w-3xl mx-auto">
-      <header className="mb-6">
-        <PageEyebrow fallback="Birth-Time Rectification" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">ஜனன கால திருத்தம்</h1>
-        <p className="text-sm text-ink-soft mt-1">
-          Three classical cross-checks on a recorded birth time — Prāṇa/Deha daśā, Kunda Siddhānta (×81),
-          and Tattwa / Antar-Tattwa.
-        </p>
-      </header>
+    <PageShell
+      width="narrow"
+      eyebrowFallback="Birth-Time Rectification"
+      title={'ஜனன கால திருத்தம்'}
+      intro={<>
+            Three classical cross-checks on a recorded birth time — Prāṇa/Deha daśā, Kunda Siddhānta (×81),
+            and Tattwa / Antar-Tattwa.
+      </>}
+    >
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading || inputLoading} />
       {error && <p role="alert" className="text-rose text-sm mb-4">⚠️ {error}</p>}
@@ -120,6 +120,6 @@ export default function RectificationView() {
           </p>
         </div>
       )}
-    </div>
+    </PageShell>
   );
 }
