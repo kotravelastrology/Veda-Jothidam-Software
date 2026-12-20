@@ -10,7 +10,7 @@ import { listCharts, searchCharts, openChart } from '../library/actions';
 import { computePorutham, computePoruthamForProfiles } from './actions';
 import type { BirthFormInput } from '../report/actions';
 import { citeTa } from '@/src/sources/citeTa';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 const SIGN_TA = ['மேஷ', 'ரிஷப', 'மிது', 'கடக', 'சிம்', 'கன்னி', 'துலா', 'விரு', 'தனு', 'மகர', 'கும்ப', 'மீன'];
 
@@ -312,14 +312,14 @@ export default function PoruthamView() {
   const boyProfileId = boy?.kind === 'profile' ? boy.profileId : null;
 
   return (
-    <div className="min-h-screen p-6 max-w-4xl mx-auto">
-      <header className="mb-6">
-        <PageEyebrow fallback="Marriage Matching" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">திருமணப் பொருத்தம்</h1>
-        <p className="text-sm text-ink-soft mt-1">
-          10 தச கூட பொருத்தங்கள் — சந்திர நட்சத்திரம் / ராசி அடிப்படையில். இடதுபுறம் மணமகள், வலதுபுறம் மணமகன்.
-        </p>
-      </header>
+    <PageShell
+      width="wide"
+      eyebrowFallback="Marriage Matching"
+      title={'திருமணப் பொருத்தம்'}
+      intro={<>
+        10 தச கூட பொருத்தங்கள் — சந்திர நட்சத்திரம் / ராசி அடிப்படையில். இடதுபுறம் மணமகள், வலதுபுறம் மணமகன்.
+      </>}
+    >
 
       <input
         value={query}
@@ -470,7 +470,7 @@ export default function PoruthamView() {
       )}
 
       {result?.ashtakoota && <AshtakootaSection a={result.ashtakoota} />}
-    </div>
+    </PageShell>
   );
 }
 
