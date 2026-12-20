@@ -5,7 +5,7 @@ import { useSettings, toEngineOptions } from '@/src/ui/SettingsPanel';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { usePartyInput } from '@/src/ui/chartParty';
 import { analyzeHouses } from './actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 const HOUSE_NAMES = [
   'Tanu (self, body)', 'Dhana (wealth, speech)', 'Sahaja (siblings, courage)',
@@ -94,25 +94,19 @@ export default function HouseAnalysisView() {
   };
 
   return (
-    <div className="min-h-screen p-6 max-w-7xl mx-auto">
-      <header className="mb-6">
-        <PageEyebrow fallback="House Analysis" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">
-          பாவ பலம் (Sarvashtakavarga)
-        </h1>
-        <p className="text-sm text-ink-soft mt-1">
-          Swiss Ephemeris + Sarvashtakavarga பிந்துகள் — 12 பாவங்களின் ஒப்பீட்டு வலிமை.
-          {lagnaRasi && <> லக்னம்: <strong>{lagnaRasi}</strong></>}
-        </p>
-      </header>
+    <PageShell
+      title="பாவ பலம் (Sarvashtakavarga)"
+      eyebrowFallback="House Analysis"
+      width="xwide"
+      error={error}
+      intro={<>Swiss Ephemeris + Sarvashtakavarga பிந்துகள் — 12 பாவங்களின் ஒப்பீட்டு வலிமை.
+          {lagnaRasi && <> லக்னம்: <strong>{lagnaRasi}</strong></>}</>}
+    >
 
       <div className="mb-6">
         <PartyChooser party={party} setParty={setParty} loading={loading || partyLoading} />
       </div>
 
-      {error && (
-        <div role="alert" className="bg-rose/10 border border-rose rounded-lg p-4 mb-6 text-sm text-rose">{error}</div>
-      )}
 
       {houses.length > 0 && (
         <>
@@ -235,6 +229,6 @@ export default function HouseAnalysisView() {
           அந்த சராசரியை அடிப்படையாகக் கொண்டது, கண்டுபிடிக்கப்பட்ட சதவீதம் அல்ல.
         </p>
       </footer>
-    </div>
+    </PageShell>
   );
 }

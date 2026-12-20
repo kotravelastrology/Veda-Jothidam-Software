@@ -5,7 +5,7 @@ import {
   saveChart, updateChart, listCharts, searchCharts, deleteChart, listChartRevisions,
 } from '../library/actions';
 import type { BirthFormInput } from '../report/actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 interface Client {
   profileId: string;
@@ -164,16 +164,15 @@ export default function ClientManagementView() {
   };
 
   return (
-    <div className="min-h-screen p-6 max-w-7xl mx-auto">
-      <header className="mb-6">
-        <PageEyebrow fallback="Client Management" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">
-          வாடிக்கையாளர் நிர்வாகம்
-        </h1>
-        <p className="text-sm text-ink-soft mt-1">
-          உள்ளூர் ஜாதக நூலகத்தில் சேமிக்கப்படுகிறது — திருத்தங்கள் பழைய பதிப்பை அழிக்காமல் புதிய revision ஆக பதிவாகும்.
-        </p>
-      </header>
+    <PageShell
+      title="வாடிக்கையாளர் நிர்வாகம்"
+      eyebrowFallback="Client Management"
+      width="xwide"
+      error={error}
+      loading={loading}
+      loadingText="ஏற்றுகிறது…"
+      intro={<>உள்ளூர் ஜாதக நூலகத்தில் சேமிக்கப்படுகிறது — திருத்தங்கள் பழைய பதிப்பை அழிக்காமல் புதிய revision ஆக பதிவாகும்.</>}
+    >
 
       <div className="grid sm:grid-cols-2 gap-4 mb-6">
         <div className="bg-info/10 border border-info rounded-lg p-4">
@@ -269,12 +268,8 @@ export default function ClientManagementView() {
         )}
       </div>
 
-      {error && (
-        <div role="alert" className="bg-rose/10 border border-rose rounded-lg p-4 mb-6 text-sm text-rose">{error}</div>
-      )}
 
       <div className="space-y-3">
-        {loading && <p role="status" className="text-sm text-ink-soft text-center py-8">ஏற்றுகிறது…</p>}
 
         {!loading && clients.map((client) => (
           <div key={client.profileId}
@@ -330,6 +325,6 @@ export default function ClientManagementView() {
           திருத்தங்கள் revision ஆகப் பதிவாகும்; பழைய பதிப்புகள் அழிக்கப்படுவதில்லை.
         </p>
       </footer>
-    </div>
+    </PageShell>
   );
 }
