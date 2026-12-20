@@ -41,6 +41,7 @@ export default function DeclinationView() {
       </>}
       loading={loading}
       error={error}
+      source="ஆதாரம்: பிருஹத் பராசர ஹோரா சாஸ்திரம், ஆர். சந்தானம் (மொழிபெயர்ப்பு) — அத்.27 பா.15-17, ப.218. இந்தக் கிராந்தியை அந்நூலின் ஆயன பல விதி பயன்படுத்துகிறது; இங்கே அது கணக்கிடப்படவில்லை."
     >
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
