@@ -8,7 +8,7 @@ import { fromParashariChart } from '@/src/charts/kattam/rasiNames';
 import { computeVarshaphala } from './actions';
 import { citeTa } from '@/src/sources/citeTa';
 import { RASI_TA as SIGN_TA_V } from '@/src/sources/tamilNames';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 import { NativePlaceRow, useNativePlace } from '@/src/ui/NativePlace';
 
 interface VarshaResult {
@@ -70,16 +70,12 @@ export default function VarshaphalaView() {
   }, [input, age, castAt]);
 
   return (
-    <div className="min-h-screen p-6 max-w-4xl mx-auto">
-      <header className="mb-6">
-        <PageEyebrow fallback="Tajika · Annual Chart" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">
-          வருஷபலன் (Varshaphala)
-        </h1>
-        <p className="text-sm text-ink-soft mt-1">
-          Solar-return chart for a chosen year: Muntha, Varshesha (year lord) and the Patyayini (Mudda) dasha.
-        </p>
-      </header>
+    <PageShell
+      title="வருஷபலன் (Varshaphala)"
+      eyebrowFallback="Tajika · Annual Chart"
+      error={error}
+      intro="Solar-return chart for a chosen year: Muntha, Varshesha (year lord) and the Patyayini (Mudda) dasha."
+    >
 
       <div className="bg-surface border border-line rounded-2xl p-5 mb-6">
         <label className="block text-sm mb-4">
@@ -101,8 +97,6 @@ export default function VarshaphalaView() {
         <NativePlaceRow place={nativePlace} setPlace={setNativePlace} useCurrent={useCurrent} setUseCurrent={setUseCurrent}
           birthPlaceName={(input as any).placeName || undefined} />
       )}
-
-      {error && <p role="alert" className="text-rose text-sm mb-4">⚠️ {error}</p>}
 
       {result && (
         <div className="space-y-6">
@@ -420,7 +414,7 @@ export default function VarshaphalaView() {
           )}
         </div>
       )}
-    </div>
+    </PageShell>
   );
 }
 
