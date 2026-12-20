@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
 import { computeGems } from './actions';
 import type { BirthFormInput } from '../report/actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 /**
  * Gemstones — what three books say, side by side, the most-explained book first.
@@ -214,20 +214,19 @@ export default function GemstonesView() {
   };
 
   return (
-    <div className="min-h-screen p-6 max-w-5xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Gemstones" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">ரத்தினங்கள்</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
+    <PageShell
+      title="ரத்தினங்கள்"
+      eyebrowFallback="Gemstones"
+      loading={loading}
+      error={error}
+      intro={<>
           எந்த ரத்தினத்தை அணிவது என்பதற்கு நம்மிடம் உள்ள மூன்று நூல்கள் மூன்று வெவ்வேறு முறைகளைத் தருகின்றன, சில ரத்தினங்களில் முரண்படுகின்றன.
           அதனால் இங்கே எந்த ரத்தினமும் பரிந்துரைக்கப்படுவதில்லை. ஒவ்வொரு நூலின் பதிலும் அதன் பக்கத்துடன் காட்டப்படுகிறது — ரத்தினத் தேர்வை அதிகம் விளக்கும் நூல் முதலில்.
-        </p>
-      </header>
+        </>}
+    >
 
       <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading} />
 
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
-      {error && <p role="alert" className="text-rose text-sm mb-4 bg-rose-soft rounded-xl p-3">⚠️ {error}</p>}
 
       {result && (
         <>
@@ -389,7 +388,7 @@ export default function GemstonesView() {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }
 
