@@ -69,6 +69,7 @@ export default function AshtakavargaView() {
   return (
     <PageShell
       width="full"
+      source="ஆதாரம்: Practical Ashtakavarga, வினய் ஆதித்யா — அட்டவணை 1 (337 பிந்து முறை), ப.4. லக்ன அஷ்டகவர்க்கம்: ஜ்யோதிஷ அஷ்டகவர்க்கம், சி.எஸ். படேல் (1957) — ப.34."
       eyebrowFallback="Ashtakavarga"
       title={'அஷ்டகவர்க்கம்'}
       intro={<>
