@@ -98,6 +98,7 @@ export default function HouseAnalysisView() {
       title="பாவ பலம் (Sarvashtakavarga)"
       eyebrowFallback="House Analysis"
       width="xwide"
+      source="ஆதாரம்: பிந்துக்கள் — Practical Ashtakavarga, வினய் ஆதித்யா, அட்டவணை 1 (337 பிந்து முறை), ப.4. பாவங்களின் ஒப்பீடு இந்த மென்பொருளின் சராசரி ஒப்பீடு; நூலின் தீர்ப்பு அல்ல."
       error={error}
       intro={<>Swiss Ephemeris + Sarvashtakavarga பிந்துகள் — 12 பாவங்களின் ஒப்பீட்டு வலிமை.
           {lagnaRasi && <> லக்னம்: <strong>{lagnaRasi}</strong></>}</>}
