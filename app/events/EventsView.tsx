@@ -10,7 +10,7 @@ import { fromParashariChart } from '@/src/charts/kattam/rasiNames';
 import { computeEvents, indianToCivil, type EventInput } from './actions';
 import { saveEvent, listSavedEvents, updateSavedEvent, deleteSavedEvent } from '../library/actions';
 import { RASI_TA as SIGN_TA } from '@/src/sources/tamilNames';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 import { useSettings, toDashaOptions } from '@/src/ui/SettingsPanel';
 import { useHerePlace } from '@/src/ui/useHerePlace';
 
@@ -126,15 +126,14 @@ export default function EventsView() {
   const field = 'px-2 py-1.5 text-sm bg-surface border border-line rounded text-ink';
 
   return (
-    <div className="min-h-screen p-6 max-w-6xl mx-auto">
-      <header className="mb-5">
-        <PageEyebrow fallback="Events · worksheets 116-123" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">நிகழ்வு ஜாதகங்கள்{range === '1-10' ? ' — நிகழ்வுகள் 1–10' : range === '11-20' ? ' — நிகழ்வுகள் 11–20' : ''}</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
-          ஒரு தேதி-நேரம்-இடத்தை (நிகழ்வு) ஜன்ம ஜாதகத்துடன் வைத்துப் பார்க்கிறது: நிகழ்வு ஜாதகம், ஜன்ம அஷ்டகவர்க்கத்தில் நிகழ்வு கிரகங்களின் காக்ஷ்யா,
-          கோசார விவரங்கள், அந்த நேரத்தில் ஜன்ம ஜாதகத்தின் தசைகள், நிகழ்வு ஜாதகத்தின் விம்சோபகம். இதில் தீர்ப்பு எதுவும் இல்லை.
-        </p>
-      </header>
+    <PageShell
+      title={<>நிகழ்வு ஜாதகங்கள்{range === '1-10' ? ' — நிகழ்வுகள் 1–10' : range === '11-20' ? ' — நிகழ்வுகள் 11–20' : ''}</>}
+      eyebrowFallback="Events · worksheets 116-123"
+      width="full"
+      loading={loading}
+      intro={<>ஒரு தேதி-நேரம்-இடத்தை (நிகழ்வு) ஜன்ம ஜாதகத்துடன் வைத்துப் பார்க்கிறது: நிகழ்வு ஜாதகம், ஜன்ம அஷ்டகவர்க்கத்தில் நிகழ்வு கிரகங்களின் காக்ஷ்யா,
+          கோசார விவரங்கள், அந்த நேரத்தில் ஜன்ம ஜாதகத்தின் தசைகள், நிகழ்வு ஜாதகத்தின் விம்சோபகம். இதில் தீர்ப்பு எதுவும் இல்லை.</>}
+    >
 
       <PartyChooser party={party} setParty={choose} loading={loading} />
 
@@ -195,7 +194,6 @@ export default function EventsView() {
         {error && <p role="alert" className="text-rose text-sm mt-2">⚠️ {error}</p>}
       </section>
 
-      {loading && <p role="status" className="text-sm text-ink-soft mb-4">கணக்கிடப்படுகிறது…</p>}
       {result && (() => {
         const { from, to } = slotRange(range, result.events.length);
         const shown = result.events.slice(from, to);
@@ -210,7 +208,7 @@ export default function EventsView() {
           </>
         );
       })()}
-    </div>
+    </PageShell>
   );
 }
 

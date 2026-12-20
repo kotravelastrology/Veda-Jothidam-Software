@@ -111,20 +111,14 @@ export default function ConsultationToolsView() {
   };
 
   return (
-    <div className="min-h-screen p-6 max-w-6xl mx-auto">
-      <header className="mb-6">
-        <PageEyebrow fallback="Consultation Tools" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">
-          ஆலோசனைக் குறிப்புகள்
-        </h1>
-        <p className="text-sm text-ink-soft mt-1">
-          ஒவ்வொரு ஆலோசனையும் அப்போதிருந்த revision-உடன் பிணைக்கப்படுகிறது — பின்னர் பிறந்த நேரம் திருத்தப்பட்டாலும் பழைய பதிவு மாறாது.
-        </p>
-      </header>
+    <PageShell
+      title={<>ஆலோசனைக் குறிப்புகள்</>}
+      eyebrowFallback="Consultation Tools"
+      width="full"
+      error={error}
+      intro={<>ஒவ்வொரு ஆலோசனையும் அப்போதிருந்த revision-உடன் பிணைக்கப்படுகிறது — பின்னர் பிறந்த நேரம் திருத்தப்பட்டாலும் பழைய பதிவு மாறாது.</>}
+    >
 
-      {error && (
-        <div role="alert" className="bg-rose/10 border border-rose rounded-lg p-4 mb-6 text-sm text-rose">{error}</div>
-      )}
 
       <div className="bg-surface border border-line rounded-2xl p-5 mb-6">
         <p className="text-xs font-semibold text-ink-soft uppercase mb-2">வாடிக்கையாளர்</p>
@@ -300,8 +294,8 @@ export default function ConsultationToolsView() {
           குறிப்பைத் திருத்தினாலும் அந்தப் பிணைப்பு மாறாது.
         </p>
       </footer>
-    </div>
+    </PageShell>
   );
 }
 
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
