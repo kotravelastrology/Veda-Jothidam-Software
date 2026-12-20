@@ -10,7 +10,7 @@ import { houseFrom } from '@/src/report/transitHouse';
 import { VedicChartBox } from '@/src/charts/kattam/VedicChartBox';
 import { computeTransitMoment, stepTransitMoment, type PartyRef } from './actions';
 import { RASI_TA as SIGN_TA, NAKSHATRA_TA as NAK_TA } from '@/src/sources/tamilNames';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 import { useHerePlace } from '@/src/ui/useHerePlace';
 
 /**
@@ -220,15 +220,15 @@ export default function AnimatedTransitsView() {
   const field = 'px-2 py-1.5 text-sm bg-surface border border-line rounded text-ink';
 
   return (
-    <div className={`min-h-screen p-6 mx-auto ${usePartner ? 'max-w-[88rem]' : 'max-w-6xl'}`}>
-      <header className="mb-5">
-        <PageEyebrow fallback="Animated transits" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">{partnerMode ? 'அனிமேஷன் கோசாரம் — துணை (Partner)' : 'அனிமேஷன் கோசாரம்'}</h1>
-        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
+    <PageShell
+      title={partnerMode ? 'அனிமேஷன் கோசாரம் — துணை (Partner)' : 'அனிமேஷன் கோசாரம்'}
+      eyebrowFallback="Animated transits"
+      width={usePartner ? 'ultra' : 'full'}
+      intro={<>
           ஒரு தேதி-நேரத்தின் வானம் ஜன்ம ஜாதகத்துடன்: உள்வட்டத்தில் ஜன்ம கிரகங்கள், வெளிவட்டத்தில் கோசாரம். ஆண்டு, மாதம், நாள், மணி, லக்னம், நவாம்சம் என்ற அலகுகளில்
           முன்-பின் நகர்த்தலாம்; "நிகழ்நேரம்" தானாக இப்போதைக்கு வரும்; "அனிமேட்" தேர்ந்த அலகை ஒவ்வொரு அடியாகத் தானாக நகர்த்தும்.
-        </p>
-      </header>
+        </>}
+    >
 
       <PartyChooser party={party} setParty={setParty} loading={busy} />
       <label className="flex items-center gap-2 text-xs mb-2"><input type="checkbox" checked={usePartner} onChange={(e) => setUsePartner(e.target.checked)} /> துணையின் ஜாதகத்தையும் (093) அதே நேரத்தில் காட்டு</label>
@@ -294,6 +294,6 @@ export default function AnimatedTransitsView() {
           ))}
         </div>
       )}
-    </div>
+    </PageShell>
   );
 }
