@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { computeBabyNames, babyNameTables } from './actions';
-import { PageEyebrow } from '@/src/ui/PageEyebrow';
+import { PageShell } from '@/src/ui/PageShell';
 
 export default function BabyNamesView() {
   const [tables, setTables] = useState<{ nakshatras: string[]; syllables: string[][] } | null>(null);
@@ -18,16 +18,16 @@ export default function BabyNamesView() {
   }, [nakshatraIndex, pada, gender, search]);
 
   return (
-    <div className="min-h-screen p-6 max-w-2xl mx-auto">
-      <header className="mb-6">
-        <PageEyebrow fallback="Baby names" />
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">குழந்தை பெயர்</h1>
-        <p className="text-sm text-ink-soft mt-1">
+    <PageShell
+      title="குழந்தை பெயர்"
+      eyebrowFallback="Baby names"
+      width="narrow"
+      intro={<>
           108-பாத நாமகரண சக்கரப்படி ஜன்ம நட்சத்திரப் பாதத்தின் எழுத்தில் தொடங்கும் பெயர்கள்.
           உங்கள் ஜன்ம நட்சத்திரத்தை அறிக்கையின் &ldquo;நட்சத்திரக் கூறுகள்&rdquo; பகுதியில் காணலாம்.
           பெயர்ப் பட்டியல் ஒரு மாதிரி; முழுமையானது அல்ல.
-        </p>
-      </header>
+      </>}
+    >
 
       <div className="grid grid-cols-2 gap-3 mb-4">
         <label className="text-sm">
@@ -84,6 +84,6 @@ export default function BabyNamesView() {
           &ldquo;{result.syllable}&rdquo; எழுத்திற்கான பெயர்கள் இன்னும் சேர்க்கப்படவில்லை.
         </p>
       ))}
-    </div>
+    </PageShell>
   );
 }
