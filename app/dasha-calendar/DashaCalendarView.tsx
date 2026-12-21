@@ -55,6 +55,7 @@ export default function DashaCalendarView() {
   return (
     <PageShell
       width="wide"
+      source="ஆதாரம்: உதாரணத்தின் படி."
       eyebrowFallback="Calendar"
       title={'தசா நாட்காட்டி (Calendar)'}
       intro={<>

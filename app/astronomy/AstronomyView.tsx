@@ -51,6 +51,7 @@ export default function AstronomyView() {
   return (
     <PageShell
       width="wide"
+      source="ஆதாரம்: உதாரணத்தின் படி."
       eyebrowFallback="Astronomy"
       title={'வானியல் விவரம்'}
       intro={<>

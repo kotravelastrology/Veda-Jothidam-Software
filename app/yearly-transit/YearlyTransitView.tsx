@@ -44,6 +44,7 @@ export default function YearlyTransitView() {
   return (
     <PageShell
       width="full"
+      source="ஆதாரம்: உதாரணத்தின் படி."
       eyebrowFallback="Yearly transit overview · South Indian"
       title={'ஆண்டு கோசாரம் — தென்னிந்திய கட்டம்'}
       intro={<>

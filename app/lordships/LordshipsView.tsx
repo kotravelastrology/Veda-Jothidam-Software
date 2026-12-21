@@ -39,6 +39,7 @@ export default function LordshipsView() {
   return (
     <PageShell
       width="wide"
+      source="ஆதாரம்: உதாரணத்தின் படி."
       eyebrowFallback="Lordships"
       title={'பாவாதிபதிகள் (Lordships)'}
       intro={<>
