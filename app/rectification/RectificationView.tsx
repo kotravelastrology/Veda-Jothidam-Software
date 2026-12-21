@@ -41,6 +41,7 @@ export default function RectificationView() {
   return (
     <PageShell
       width="narrow"
+      source="ஆதாரம்: குண்ட முறை — பிரச்ன மார்க்கம் (பி.வி. ராமன் மொழிபெயர்ப்பு), செய்யுள் 8-9, ப.40. பிராண/தேஹ தசை, தத்துவ முறைகளுக்கு ஆதாரம் இன்னும் சேர்க்கப்படவில்லை."
       eyebrowFallback="Birth-Time Rectification"
       title={'ஜனன கால திருத்தம்'}
       intro={<>
