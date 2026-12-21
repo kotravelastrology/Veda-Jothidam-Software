@@ -55,6 +55,7 @@ export default function GrahaView() {
   return (
     <PageShell
       width="full"
+      source="ஆதாரம்: பிருஹத் பராசர ஹோரா சாஸ்திரம், ஆர். சந்தானம் (மொழிபெயர்ப்பு) — உச்சம், நீசம்: அத்.3 பா.49-50, ப.19; அவஸ்தைகள் (ஜாக்ரதாதி, லஜ்ஜிதாதி): அத்.45 பா.5, 11-18, ப.363-364; சப்தவர்க்கஜ பலம்: அத்.27 பா.2-4, ப.209."
       eyebrowFallback="Worksheet 020"
       title={'கிரகங்களின் விளக்கம் (Interpreting Grahas)'}
       intro={<>
