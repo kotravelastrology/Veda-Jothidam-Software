@@ -32,19 +32,29 @@ const DEFAULTS = Object.freeze({
   homeRoute: '/worksheet',
   /** The degrees and nakshatra beside each planet of the worksheet's main chart. */
   chartDegrees: true,
-  /** Planet colours by two-letter name, over the defaults. */
+  /** Planet colours by two-letter name, over the defaults (on the screen). */
   planetColors: Object.freeze({}),
+  /** The same, for the printed report: a separate set, so a pale colour that reads well on a dark screen can stay off the paper. */
+  printPlanetColors: Object.freeze({}),
 });
+
+/** A graha's English id (the names the report's charts carry) to its two-letter name. */
+const NAME_TO_ABBR = Object.freeze({ Sun: 'Su', Moon: 'Mo', Mars: 'Ma', Mercury: 'Me', Jupiter: 'Ju', Venus: 'Ve', Saturn: 'Sa', Rahu: 'Ra', Ketu: 'Ke' });
 
 const isHex = (v) => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v);
 
 /** A stored (or patched) object reduced to known keys of the right kind; the rest is the default. */
 function sanitize(raw) {
   const r = raw && typeof raw === 'object' ? raw : {};
-  const colors = {};
-  if (r.planetColors && typeof r.planetColors === 'object') {
-    for (const k of PLANET_KEYS) if (isHex(r.planetColors[k])) colors[k] = r.planetColors[k].toLowerCase();
-  }
+  const pickColors = (source) => {
+    const out = {};
+    if (source && typeof source === 'object') {
+      for (const k of PLANET_KEYS) if (isHex(source[k])) out[k] = source[k].toLowerCase();
+    }
+    return out;
+  };
+  const colors = pickColors(r.planetColors);
+  const printColors = pickColors(r.printPlanetColors);
   return {
     showToolbar: typeof r.showToolbar === 'boolean' ? r.showToolbar : DEFAULTS.showToolbar,
     iconSize: ICON_SIZES.includes(r.iconSize) ? r.iconSize : DEFAULTS.iconSize,
@@ -57,6 +67,7 @@ function sanitize(raw) {
     homeRoute: typeof r.homeRoute === 'string' && /^\/[a-z0-9\-/]*(\?[^\s]*)?$/i.test(r.homeRoute) ? r.homeRoute : DEFAULTS.homeRoute,
     chartDegrees: typeof r.chartDegrees === 'boolean' ? r.chartDegrees : DEFAULTS.chartDegrees,
     planetColors: colors,
+    printPlanetColors: printColors,
   };
 }
 
@@ -85,4 +96,10 @@ function planetColor(prefs, abbr, fallback) {
   return prefs.planetColors[abbr] ?? fallback;
 }
 
-module.exports = { KEY, CHANGE_EVENT, DEFAULTS, ICON_SIZES, LAYOUTS, PLANET_KEYS, sanitize, readPrefs, writePrefs, planetColor };
+/** A planet's colour on the printed report, by its English id (Sun, Moon, …): the user's print choice if set, else `fallback`. */
+function printPlanetColor(prefs, name, fallback) {
+  const abbr = NAME_TO_ABBR[name] ?? name;
+  return prefs.printPlanetColors[abbr] ?? fallback;
+}
+
+module.exports = { NAME_TO_ABBR, printPlanetColor, KEY, CHANGE_EVENT, DEFAULTS, ICON_SIZES, LAYOUTS, PLANET_KEYS, sanitize, readPrefs, writePrefs, planetColor };

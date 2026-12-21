@@ -2,6 +2,7 @@
 
 import React from 'react';
 import styles from './BhavaChakra.module.css';
+import { usePrintPlanetColor } from '@/src/ui/useScreenPrefs';
 
 interface HouseData {
   number: number;
@@ -27,6 +28,8 @@ interface BhavaChakraData {
 }
 
 export function BhavaChakraRenderer({ data }: { data: BhavaChakraData | null }) {
+  // the report is printed: its planet colours are the print set (Colors dialog), not the screen's
+  const printColor = usePrintPlanetColor();
   if (!data || !data.houses) {
     return <div className={styles.empty}>Bhava Chakra data unavailable</div>;
   }
@@ -38,17 +41,6 @@ export function BhavaChakraRenderer({ data }: { data: BhavaChakraData | null }) 
     return '#dc3545'; // Very weak
   };
 
-  const planetColors: Record<string, string> = {
-    Sun: '#FFD700',
-    Moon: '#E0E0E0',
-    Mars: '#FF6347',
-    Mercury: '#87CEEB',
-    Jupiter: '#FFB347',
-    Venus: '#FFB6C1',
-    Saturn: '#808080',
-    Rahu: '#8B4513',
-    Ketu: '#4B0082'
-  };
 
   return (
     <div className={styles.container}>
@@ -78,7 +70,7 @@ export function BhavaChakraRenderer({ data }: { data: BhavaChakraData | null }) 
                   <span
                     key={planet}
                     className={styles.planet}
-                    style={{ backgroundColor: planetColors[planet] || '#999' }}
+                    style={{ backgroundColor: printColor(planet, '#999') }}
                   >
                     {planet}
                   </span>
@@ -95,7 +87,7 @@ export function BhavaChakraRenderer({ data }: { data: BhavaChakraData | null }) 
           <div key={graha} className={styles.placementRow}>
             <span
               className={styles.grahaIndicator}
-              style={{ backgroundColor: planetColors[graha] || '#999' }}
+              style={{ backgroundColor: printColor(graha, '#999') }}
             />
             <div className={styles.placementInfo}>
               <strong>{graha}</strong>

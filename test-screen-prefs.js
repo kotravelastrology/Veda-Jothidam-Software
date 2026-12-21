@@ -10,7 +10,7 @@ const TT = require('./src/ui/timeToolStore');
 
 // --- the defaults, as the recording's dialogs open: toolbar shown, medium icons, hints on, name and birth data on
 const d = P.readPrefs();
-assert.deepStrictEqual(d, { ...P.DEFAULTS, planetColors: {} });
+assert.deepStrictEqual(d, { ...P.DEFAULTS, planetColors: {}, printPlanetColors: {} });
 assert.strictEqual(d.showToolbar, true);
 assert.strictEqual(d.iconSize, 'medium');
 assert.strictEqual(d.worksheetLayout, 'standard');
@@ -34,9 +34,9 @@ assert.strictEqual(P.sanitize({ worksheetTitle: 'x'.repeat(200) }).worksheetTitl
 assert.strictEqual(P.sanitize({ homeRoute: 'https://evil.example/' }).homeRoute, '/worksheet', 'only a path of this site');
 assert.strictEqual(P.sanitize({ homeRoute: '/lordships' }).homeRoute, '/lordships');
 assert.strictEqual(P.sanitize({ homeRoute: '/events?range=1-10' }).homeRoute, '/events?range=1-10');
-assert.deepStrictEqual(P.sanitize(null), { ...P.DEFAULTS, planetColors: {} });
-assert.deepStrictEqual(P.sanitize('junk'), { ...P.DEFAULTS, planetColors: {} });
-assert.deepStrictEqual(P.sanitize({ unknownKey: 1 }), { ...P.DEFAULTS, planetColors: {} }, 'unknown keys are dropped');
+assert.deepStrictEqual(P.sanitize(null), { ...P.DEFAULTS, planetColors: {}, printPlanetColors: {} });
+assert.deepStrictEqual(P.sanitize('junk'), { ...P.DEFAULTS, planetColors: {}, printPlanetColors: {} });
+assert.deepStrictEqual(P.sanitize({ unknownKey: 1 }), { ...P.DEFAULTS, planetColors: {}, printPlanetColors: {} }, 'unknown keys are dropped');
 
 // --- planet colours: known planets, six-digit hex only, lower-cased
 const c = P.sanitize({ planetColors: { Su: '#FF0000', Mo: 'red', Xx: '#00ff00', Ma: '#12345', Ju: '#00ff00' } });
@@ -57,7 +57,7 @@ delete globalThis.CustomEvent;
 
 // --- damaged or unavailable storage
 globalThis.localStorage = { getItem: () => '{broken', setItem: () => { throw new Error('quota'); } };
-assert.deepStrictEqual(P.readPrefs(), { ...P.DEFAULTS, planetColors: {} });
+assert.deepStrictEqual(P.readPrefs(), { ...P.DEFAULTS, planetColors: {}, printPlanetColors: {} });
 assert.strictEqual(P.writePrefs({ iconSize: 'small' }).iconSize, 'small', 'applied even when it cannot be saved');
 
 // --- the time tool: "now" until moved, then one moment for every page
@@ -88,5 +88,21 @@ assert.strictEqual(TT.localDateText(Date.UTC(2026, 9, 31, 20, 0), 330), '2026-11
 assert.strictEqual(TT.dateTextToMs('2026-10-31', 330, '12:00:15'), ms);
 assert.strictEqual(TT.dateTextToMs('2026-10-31', 330), Date.UTC(2026, 9, 31, 6, 30), 'noon when no time is given');
 assert.strictEqual(TT.dateTextToMs('garbage', 330), null);
+
+// --- the printed report has its own colours: a separate set, so the screen's choice never reaches the paper
+globalThis.localStorage = fakeStorage();
+const sc = P.writePrefs({ planetColors: { Su: '#112233' } });
+assert.strictEqual(sc.planetColors.Su, '#112233');
+assert.deepStrictEqual(sc.printPlanetColors, {}, 'a screen colour leaves the print set alone');
+const pc = P.writePrefs({ printPlanetColors: { Su: '#445566', Zz: '#000000', Mo: 'red' } });
+assert.deepStrictEqual(pc.printPlanetColors, { Su: '#445566' }, 'only known planets with a hex colour are kept');
+assert.strictEqual(pc.planetColors.Su, '#112233', 'a print colour leaves the screen set alone');
+assert.strictEqual(P.printPlanetColor(pc, 'Sun', '#abcdef'), '#445566', 'the report names a graha in English (Sun), the set by two letters (Su)');
+assert.strictEqual(P.printPlanetColor(pc, 'Moon', '#abcdef'), '#abcdef', 'no print choice: the default for paper');
+assert.strictEqual(P.NAME_TO_ABBR.Mercury, 'Me');
+P.writePrefs({ printPlanetColors: {} });
+assert.deepStrictEqual(P.readPrefs().printPlanetColors, {}, 'Reset clears only the print set');
+console.log('screen prefs: print colours ok');
+
 
 console.log('test-screen-prefs: all assertions passed');

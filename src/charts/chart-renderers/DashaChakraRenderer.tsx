@@ -2,6 +2,7 @@
 
 import React from 'react';
 import styles from './DashaChakra.module.css';
+import { usePrintPlanetColor } from '@/src/ui/useScreenPrefs';
 
 interface DashaChakraData {
   grid: Array<{
@@ -25,19 +26,12 @@ interface DashaChakraData {
   source: { title: string; author: string; pageLocus: string };
 }
 
-const DASHA_COLORS: Record<string, string> = {
-  Ketu: '#ff6b6b',
-  Venus: '#ff9f43',
-  Sun: '#f39c12',
-  Moon: '#3498db',
-  Mars: '#e74c3c',
-  Rahu: '#9b59b6',
-  Jupiter: '#2ecc71',
-  Saturn: '#95a5a6',
-  Mercury: '#1abc9c',
-};
+/** The nine dasha lords, in the order the legend shows them. */
+const DASHA_LORDS = ['Ketu', 'Venus', 'Sun', 'Moon', 'Mars', 'Rahu', 'Jupiter', 'Saturn', 'Mercury'];
 
 export function DashaChakraRenderer({ data }: { data: DashaChakraData | null }) {
+  // the report is printed: its dasha-lord colours are the print set (Colors dialog), not the screen's
+  const printColor = usePrintPlanetColor();
   if (!data || !data.grid || data.grid.length === 0) {
     return <div className={styles.empty}>Dasha Chakra data unavailable</div>;
   }
@@ -46,7 +40,7 @@ export function DashaChakraRenderer({ data }: { data: DashaChakraData | null }) 
 
   const getDashaColor = (dashaLord: string | undefined) => {
     if (!dashaLord || dashaLord === 'Mixed') return '';
-    return DASHA_COLORS[dashaLord] || '#ccc';
+    return printColor(dashaLord, '#ccc');
   };
 
   const renderGrid = () => {
@@ -129,7 +123,7 @@ export function DashaChakraRenderer({ data }: { data: DashaChakraData | null }) 
       <div className={styles.dashaLegend}>
         <div className={styles.dashaLegendTitle}>Vimshottari Dasha Lords:</div>
         <div className={styles.dashaItems}>
-          {Object.entries(DASHA_COLORS).map(([lord, color]) => (
+          {DASHA_LORDS.map((lord) => [lord, printColor(lord, '#ccc')] as const).map(([lord, color]) => (
             <div key={lord} className={styles.dashaItem}>
               <span className={styles.dashaDot} style={{ backgroundColor: color }}></span>
               {lord}

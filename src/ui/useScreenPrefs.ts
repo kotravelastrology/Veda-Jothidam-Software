@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
-import { KEY, CHANGE_EVENT, sanitize, writePrefs } from './screenPrefsStore';
+import { KEY, CHANGE_EVENT, NAME_TO_ABBR, sanitize, writePrefs } from './screenPrefsStore';
+import { PLANET_COLOR } from '../../app/worksheet/worksheetStyle';
 import * as TimeTool from './timeToolStore';
 import { CHANGE_EVENT as OPEN_CHART_EVENT, describeOpenChart, readStash } from './openChartStore';
 import { useWorkspace } from '../workspace/workspaceContext';
@@ -37,6 +38,18 @@ export function useScreenPrefs() {
 export function usePlanetColor() {
   const { prefs } = useScreenPrefs();
   return useCallback((abbr: string, fallback?: string) => prefs.planetColors[abbr as keyof typeof prefs.planetColors] ?? fallback, [prefs.planetColors]);
+}
+
+/**
+ * A graha's colour on the printed report (by its English id: Sun, Moon, …): the user's choice for the print set in the Colors dialog,
+ * else the default for paper (the dark set that reads on white, the same as the light screen). The screen's own choice does not reach the paper.
+ */
+export function usePrintPlanetColor() {
+  const { prefs } = useScreenPrefs();
+  return useCallback((name: string, fallback?: string) => {
+    const abbr = NAME_TO_ABBR[name as keyof typeof NAME_TO_ABBR] ?? name;
+    return prefs.printPlanetColors[abbr as keyof typeof prefs.printPlanetColors] ?? PLANET_COLOR[abbr] ?? fallback;
+  }, [prefs.printPlanetColors]);
 }
 
 /** The time tool's moment: null while it follows the clock, else the Unix time (ms) the user moved to. */

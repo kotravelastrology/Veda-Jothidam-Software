@@ -161,12 +161,32 @@ const COLOR_NAMES: Record<string, string> = {
 
 function ColorsDialog({ onClose }: { onClose: () => void }) {
   const { prefs, setPrefs } = useScreenPrefs();
+  // Two sets: the screen's, and the printed report's. A pale colour that reads on a dark screen need not go onto paper.
+  const [set, setSet] = useState<'screen' | 'print'>('screen');
+  const key = set === 'screen' ? 'planetColors' : 'printPlanetColors';
+  const chosen = prefs[key];
   return (
     <Shell title="Colors" ta="நிறங்கள்" onClose={onClose}>
-      <p className="text-xs text-ink-soft">The colour of each planet's name in the worksheet's charts and tables, and on the animated transits wheel.</p>
+      <div role="radiogroup" aria-label="Which colours" className="flex gap-2">
+        {([['screen', 'Screen · திரை'], ['print', 'Print · அச்சு']] as const).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            role="radio"
+            aria-checked={set === id}
+            onClick={() => setSet(id)}
+            className={`rounded-lg border px-3 py-1.5 text-sm ${set === id ? 'border-saffron bg-saffron/10 font-semibold text-ink' : 'border-line text-ink-soft'}`}
+          >{label}</button>
+        ))}
+      </div>
+      <p className="text-xs text-ink-soft">
+        {set === 'screen'
+          ? "The colour of each planet's name in the worksheet's charts and tables, and on the animated transits wheel."
+          : 'The colour of each planet in the printed report: the Bhava, Transit and Dasha chakras. These do not follow the screen colours; the default is the dark set that reads on white paper.'}
+      </p>
       <div className="grid grid-cols-1 gap-x-6 gap-y-1.5 sm:grid-cols-2">
         {(PLANET_KEYS as string[]).map((k) => {
-          const value = prefs.planetColors[k as keyof typeof prefs.planetColors] ?? PLANET_COLOR[k];
+          const value = chosen[k as keyof typeof chosen] ?? PLANET_COLOR[k];
           return (
             <label key={k} className="flex items-center justify-between gap-2 text-sm text-ink">
               <span><span className="font-semibold" style={{ color: value }}>{k}</span> <span className="text-ink-soft">{COLOR_NAMES[k]}</span></span>
@@ -174,7 +194,7 @@ function ColorsDialog({ onClose }: { onClose: () => void }) {
                 type="color"
                 value={value}
                 aria-label={COLOR_NAMES[k]}
-                onChange={(e) => setPrefs({ planetColors: { ...prefs.planetColors, [k]: e.target.value } })}
+                onChange={(e) => setPrefs({ [key]: { ...chosen, [k]: e.target.value } })}
                 className="h-7 w-10 cursor-pointer rounded border border-line bg-bg"
               />
             </label>
@@ -182,7 +202,7 @@ function ColorsDialog({ onClose }: { onClose: () => void }) {
         })}
       </div>
       <div className="flex items-center justify-between">
-        <button type="button" className={plainButton} onClick={() => setPrefs({ planetColors: {} })}>Reset the colours · இயல்பு நிறங்கள்</button>
+        <button type="button" className={plainButton} onClick={() => setPrefs({ [key]: {} })}>Reset the colours · இயல்பு நிறங்கள்</button>
         <button type="button" className={doneButton} onClick={onClose}>OK</button>
       </div>
     </Shell>

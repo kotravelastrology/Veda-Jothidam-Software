@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import styles from './TransitChakra.module.css';
+import { usePrintPlanetColor } from '@/src/ui/useScreenPrefs';
 
 interface Transit {
   planet: string;
@@ -47,23 +48,14 @@ interface TransitChakraData {
 }
 
 export function TransitChakraRenderer({ data }: { data: TransitChakraData | null }) {
+  // the report is printed: its planet colours are the print set (Colors dialog), not the screen's
+  const printColor = usePrintPlanetColor();
   const [showTab, setShowTab] = useState<'transits' | 'aspects' | 'houses' | 'bhukti'>('transits');
 
   if (!data) {
     return <div className={styles.empty}>Transit Chakra data unavailable</div>;
   }
 
-  const planetColors: Record<string, string> = {
-    Sun: '#FFD700',
-    Moon: '#E0E0E0',
-    Mars: '#FF6347',
-    Mercury: '#87CEEB',
-    Jupiter: '#FFB347',
-    Venus: '#FFB6C1',
-    Saturn: '#808080',
-    Rahu: '#8B4513',
-    Ketu: '#4B0082'
-  };
 
   const aspectColors: Record<string, string> = {
     conjunction: '#FF6347',
@@ -120,7 +112,7 @@ export function TransitChakraRenderer({ data }: { data: TransitChakraData | null
               <div key={idx} className={styles.transitRow}>
                 <div
                   className={styles.planetBadge}
-                  style={{ backgroundColor: planetColors[t.planet] || '#999' }}
+                  style={{ backgroundColor: printColor(t.planet, '#999') }}
                 >
                   {t.planet}
                 </div>
@@ -151,7 +143,7 @@ export function TransitChakraRenderer({ data }: { data: TransitChakraData | null
                 <div className={styles.aspectPlanets}>
                   <span
                     className={styles.tPlanet}
-                    style={{ backgroundColor: planetColors[a.transitPlanet] || '#999' }}
+                    style={{ backgroundColor: printColor(a.transitPlanet, '#999') }}
                   >
                     {a.transitPlanet}
                   </span>
@@ -163,7 +155,7 @@ export function TransitChakraRenderer({ data }: { data: TransitChakraData | null
                   </span>
                   <span
                     className={styles.nPlanet}
-                    style={{ backgroundColor: planetColors[a.natalPlanet] || '#999' }}
+                    style={{ backgroundColor: printColor(a.natalPlanet, '#999') }}
                   >
                     {a.natalPlanet}
                   </span>
@@ -198,7 +190,7 @@ export function TransitChakraRenderer({ data }: { data: TransitChakraData | null
                         <span
                           key={p}
                           className={styles.housePlanet}
-                          style={{ backgroundColor: planetColors[p] }}
+                          style={{ backgroundColor: printColor(p, '#999') }}
                         >
                           {p}
                         </span>
