@@ -59,6 +59,7 @@ function buildGrahaRows({ lagnaRasiIndex, longitudes, shadbala }) {
       jagradadi: avasthas[planet].jagradadi,
       baladi: avasthas[planet].baladi,
       deeptadi: avasthas[planet].deeptadi,
+      phaladeepika: avasthas[planet].phaladeepika,
       shadbala: {
         sthana: part.sthanaBala,
         dig: part.digBala,

@@ -55,6 +55,18 @@ for (const r of full.rows) {
   assert.ok(r.shayanadi && typeof r.lajjitadi === 'string', `${r.planet} full states`);
 }
 
+// ── Phaladeepika (ch.3 vv.18-20; percentages from Kapoor's note, printed p.33) ──
+const { phaladeepikaAvastha } = require('./src/report/avasthas');
+assert.deepEqual(phaladeepikaAvastha('Mars', PL), { key: 'Pradeepta', name: 'பிரதீப்த (ஒளிர்வு)', percent: 100 }); // exalted
+assert.equal(phaladeepikaAvastha('Saturn', PL).percent, 75);   // own sign: Swastha
+assert.equal(phaladeepikaAvastha('Sun', { ...PL, Sun: 130 }).key, 'Sukhita'); // Leo is the Sun's moolatrikona
+assert.equal(phaladeepikaAvastha('Mercury', { ...PL, Sun: 20, Mercury: 22 }).key, 'Vikala');   // combust
+assert.equal(phaladeepikaAvastha('Venus', { ...PL, Sun: 167.73, Venus: 160.57 }).key, 'Vikala'); // combust before debilitation
+assert.equal(phaladeepikaAvastha('Venus', { ...PL, Venus: 170 }).key, 'Atibheeta'); // debilitated
+assert.equal(phaladeepikaAvastha('Jupiter', { ...PL, Jupiter: 100.5, Venus: 100.0 }).key, 'Nipidita'); // war loser
+assert.equal(phaladeepikaAvastha('Rahu', { ...PL, Rahu: 280 }), null);
+for (const r of a.rows) assert.ok(r.phaladeepika && Math.abs(r.phaladeepika.percent) <= 100, `${r.planet} phaladeepika`);
+
 console.log(JSON.stringify({
   pass: true,
   mars: a.rows.find((r) => r.planet === 'Mars').deeptadi,

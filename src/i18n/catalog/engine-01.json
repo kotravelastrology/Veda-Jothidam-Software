@@ -6,7 +6,6 @@
  "ஸ்கேன்": "scan",
  "அத்": "ch",
  "ஸ்லோ": "sl",
-
  "ஜாக்ரத் (விழிப்பு)": "Jagrat (awake)",
  "ஸ்வப்ன (கனவு)": "Swapna (dreaming)",
  "சுஷுப்தி (உறக்கம்)": "Sushupti (deep sleep)",
@@ -50,7 +49,6 @@
  "த்ரிஷித (தாகம்)": "Trishita (thirsty)",
  "முதித (மகிழ்ச்சி)": "Mudita (delighted)",
  "க்ஷோபித (கொந்தளிப்பு)": "Kshobhita (agitated)",
-
  "வல்லூறு": "Vulture",
  "ஆந்தை": "Owl",
  "காகம்": "Crow",
@@ -98,7 +96,6 @@
  "சூரிய கிரகணத்தின் உள்ளூர் தெரிவு பார்வையாளர் இடத்தைப் பொறுத்தது. நேரம் UTC.": "A solar eclipse's local visibility depends on the observer's place. Times in UTC.",
  "சூரிய கிரகணம்": "Solar eclipse",
  "சந்திர கிரகணம்": "Lunar eclipse",
-
  "பிறப்பு விவரங்கள் · இந்து & தமிழ் நாள்காட்டி · அவகடா": "Birth details · Hindu & Tamil calendar · Avakahada",
  "ஜாதகக் கட்டங்கள்": "Horoscope charts",
  "பிறப்பு ஜாதகம் & கிரக அட்டவணை": "Birth chart & planet table",
@@ -153,7 +150,6 @@
  "கிரகங்களின் கதிர்கள் (பிருஹத் பராசரம், அத். 73)": "The planets' rays (Brihat Parashara, ch. 73)",
  "அஷ்டகவர்க்கம் அத். 70-இன் மீதிப் பகுதிகள் — சனி ஆண்டுகள், தந்தை, சுப மாதங்கள் (பிருஹத் பராசரம், அத். 70)": "The rest of Ashtakavarga ch. 70 — Saturn years, father, auspicious months (Brihat Parashara, ch. 70)",
  "சுபாவமும் குணமும் — லக்னம், சந்திர ராசி, நட்சத்திரம் (சரவளி, ஹோரா சாரம், ப்ருஹத் ஜாதகம், ப்ருகு சம்ஹிதை)": "Nature and character — Lagna, Moon sign, nakshatra (Saravali, Hora Sara, Brihat Jataka, Bhrigu Samhita)",
-
  "மங்களா": "Mangala",
  "பிங்களா": "Pingala",
  "தன்யா": "Dhanya",
@@ -163,7 +159,6 @@
  "சித்தா": "Siddha",
  "சங்கடா": "Sankata",
  "BPHS அத்.46 ஸ்லோ.17-23: {0}. இங்கே இந்த நிபந்தனை சரிபார்க்கப்படுவதில்லை; குறிப்பாக மட்டும்.": "BPHS ch.46 sl.17-23: {0}. This condition is not checked here; a note only.",
-
  "அடிப்படைக் கணக்குகள்": "Basic calculations",
  "மேம்பட்ட கணக்குகள்": "Advanced calculations",
  "பொது அறிக்கைகள்": "General reports",
@@ -177,12 +172,20 @@
  "நேரக் கருவி": "Time tool",
  "கர்ம (10)": "Karma (10)",
  "ஆதான (19)": "Adhana (19)",
-
  "இந்த ஜாதகத்தில் நூல் சொல்லும் பிரம்ம கிரகம் அமையவில்லை.": "In this chart the Brahma planet the book describes does not occur.",
  "இந்த லக்னத்தில் 9, 10, 11-ஆம் ராசிகளும் அவை பார்க்கும் ராசிகளும் சில ராசிகளை இருமுறை தொடுகின்றன; விடுபட்ட ராசிகளுக்கு நூல் வரிசை சொல்லவில்லை (நூலின் எடுத்துக்காட்டில் 9, 10, 11 முறையே சர, ஸ்திர, உபயம் என்பதால் 12-ம் வருகின்றன).": "For this Lagna the 9th, 10th and 11th signs and the signs they aspect touch some signs twice; the book gives no order for the signs left out (in the book's example the 9th, 10th and 11th are movable, fixed and dual respectively, so all 12 come in).",
  "ஸ்திர தசை (ஜைமினி — ராத் முறைப்படி பிரம்மம்)": "Sthira dasha (Jaimini — Brahma by Rath's method)",
  "ஸ்திர தசை (ராத் — பிரம்மமும் எடுத்துக்காட்டின் ராசி வரிசையும்)": "Sthira dasha (Rath — Brahma and the example's sign order)",
  "கேந்திராதி: \"பலத்தின் வரிசை\", \"பாணபர/அபோக்லிம\" ஆகியவற்றுக்கு நூல் அளவுகோல் தரவில்லை; எடுத்துக்காட்டு அட்டவணையின் ஆண்டுகள் அதன் உரையுடன் பொருந்தவில்லை.": "Kendradi: the book gives no measure for \"the order of strength\" or \"panaphara/apoklima\"; the years of the example table do not agree with its text.",
  "திரிகோண: எடுத்துக்காட்டு அட்டவணையின் ஆண்டுகள் (11, 11, 6, 10…) \"சர தசை போன்றது\" என்ற விதியுடன் பொருந்தவில்லை.": "Trikona: the years of the example table (11, 11, 6, 10…) do not agree with the rule \"like Chara dasha\".",
- "சூல: 2-ஆம்/8-ஆம் வீடுகளில் எது வலிது என்று தீர்மானிக்கும் முறையை நூல் எடுத்துக்காட்டில் மட்டுமே தருகிறது (அதிபதிகளின் ஒப்பீடு), விதியாக அல்ல.": "Shoola: the book gives the way to decide which of the 2nd/8th houses is stronger only in its example (comparing the lords), not as a rule."
+ "சூல: 2-ஆம்/8-ஆம் வீடுகளில் எது வலிது என்று தீர்மானிக்கும் முறையை நூல் எடுத்துக்காட்டில் மட்டுமே தருகிறது (அதிபதிகளின் ஒப்பீடு), விதியாக அல்ல.": "Shoola: the book gives the way to decide which of the 2nd/8th houses is stronger only in its example (comparing the lords), not as a rule.",
+ "பிரதீப்த (ஒளிர்வு)": "Pradeepta (blazing)",
+ "சுகித (இன்பம்)": "Sukhita (happy)",
+ "ஸ்வஸ்த (நலம்)": "Swastha (healthy)",
+ "சாந்த (அமைதி)": "Shanta (calm)",
+ "சக்த (ஆற்றல்)": "Shakta (capable)",
+ "நிபீடித (யுத்தத் தோல்வி)": "Nipidita (defeated in war)",
+ "கல (கீழ்மை)": "Khala (base)",
+ "சுதுக்கித (மிகுந்த துன்பம்)": "Sudukhita (greatly distressed)",
+ "அதிபீத (பெரும் அச்சம்)": "Atibheeta (very afraid)"
 }

@@ -16,6 +16,7 @@ interface GrahaRow {
   jagradadi: string;
   baladi: string;
   deeptadi: string;
+  phaladeepika: { name: string; percent: number } | null;
   shadbala: { sthana: unknown; dig: unknown; kaala: unknown; naisargika: unknown; cheshta: unknown; drik: unknown };
 }
 
@@ -55,7 +56,7 @@ export default function GrahaView() {
   return (
     <PageShell
       width="full"
-      source="ஆதாரம்: பிருஹத் பராசர ஹோரா சாஸ்திரம், ஆர். சந்தானம் (மொழிபெயர்ப்பு) — உச்சம், நீசம்: அத்.3 பா.49-50, ப.19; அவஸ்தைகள் (ஜாக்ரதாதி, லஜ்ஜிதாதி): அத்.45 பா.5, 11-18, ப.363-364; சப்தவர்க்கஜ பலம்: அத்.27 பா.2-4, ப.209."
+      source="ஆதாரம்: பிருஹத் பராசர ஹோரா சாஸ்திரம், ஆர். சந்தானம் (மொழிபெயர்ப்பு) — உச்சம், நீசம்: அத்.3 பா.49-50, ப.19; அவஸ்தைகள் (ஜாக்ரதாதி, லஜ்ஜிதாதி): அத்.45 பா.5, 11-18, ப.363-364; சப்தவர்க்கஜ பலம்: அத்.27 பா.2-4, ப.209. பலதீபிகை அவஸ்தைகள்: மந்த்ரேஸ்வரர், பலதீபிகை, அத்.3 பா.18-20 — ஜி.எஸ். கபூர் (மொழிபெயர்ப்பு) ப.33 (சதவீதங்கள் அவர் குறிப்பு); வி. சுப்ரமண்ய சாஸ்திரி (1950) ப.32-33; எம்.என். கேதார், Predictive Astrology ப.80."
       eyebrowFallback="Worksheet 020"
       title={'கிரகங்களின் விளக்கம் (Interpreting Grahas)'}
       intro={<>
@@ -86,6 +87,7 @@ export default function GrahaView() {
                   <th className="p-2">Jagradadi</th>
                   <th className="p-2">Baladi</th>
                   <th className="p-2">Deeptadi</th>
+                  <th className="p-2">Phaladeepika</th>
                   {SHADBALA_PARTS.map((part) => (
                     <th key={part.key} className="p-2">{part.label}</th>
                   ))}
@@ -103,7 +105,7 @@ export default function GrahaView() {
                     <td className="p-2">{r.exaltation ?? '—'}</td>
                     <td className="p-2">{r.jagradadi}</td>
                     <td className="p-2">{r.baladi}</td>
-                    <td className="p-2">{r.deeptadi}</td>
+                    <td className="p-2">{r.phaladeepika ? `${r.phaladeepika.name} · ${r.phaladeepika.percent > 0 ? '+' : '−'}${Math.abs(r.phaladeepika.percent)}%` : '—'}</td>
                     {SHADBALA_PARTS.map((part) => (
                       <td key={part.key} className="p-2 tabular-nums">{show(r.shadbala[part.key])}</td>
                     ))}

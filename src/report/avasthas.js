@@ -8,6 +8,9 @@
  */
 const { EXALTATION, MOOLATRIKONA, OWN_SIGNS } = require('../chart/shadbala');
 const { naturalRelation, compoundRelationship } = require('../chart/planetaryRelationship');
+const {
+  EQUAL_DIVISION_VARGAS, equalDivisionVarga, calculateHora, calculateTrimsamsa,
+} = require('../chart/vargaChart');
 
 const RASI_LORDS = ['Mars', 'Venus', 'Mercury', 'Moon', 'Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Saturn', 'Jupiter'];
 const CLASSICAL_7 = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
@@ -162,6 +165,69 @@ function lajjitadi(planet, lonByPlanet, lagnaRasi0) {
   return LAJJITADI_ORDER.filter((k) => states.includes(k)).map((k) => LAJJITADI[k]);
 }
 
+// ── Phaladeepika avasthas (Mantreswara, ch.3 vv.18-20). Verses 18-19 name eleven states; v.20 says Pradeepta gives the full good
+// effect, Vikala none, the rest in proportion. The percentages are G.S. Kapoor's note under v.20 (his translation, printed p.33);
+// Sastri's translation (1950, printed pp.32-33) has the verses without the percentages. Kedar, Predictive Astrology p.80, tabulates the
+// same states and figures. Sastri and Kedar put Sudukhita in an enemy's house and Atibheeta in debilitation; Kapoor's text reads
+// both as debilitation, so the enemy's-house reading is the one used here.
+// The books do not define "the varga of a benefic / malefic" (Shanta / Khala): here the lords of the six vargas (Rasi, Hora,
+// Drekkana, Navamsha, Dvadasamsha, Trimshamsha) are counted, four or more benefics (Jupiter, Venus, Mercury, Moon) = Shanta,
+// four or more malefics (Sun, Mars, Saturn) = Khala, and a planet in neither is Shakta.
+const PHALADEEPIKA = {
+  Pradeepta: { ta: 'பிரதீப்த (ஒளிர்வு)', percent: 100 },
+  Sukhita: { ta: 'சுகித (இன்பம்)', percent: 80 },
+  Swastha: { ta: 'ஸ்வஸ்த (நலம்)', percent: 75 },
+  Mudita: { ta: 'முதித (மகிழ்ச்சி)', percent: 60 },
+  Shanta: { ta: 'சாந்த (அமைதி)', percent: 50 },
+  Shakta: { ta: 'சக்த (ஆற்றல்)', percent: 40 },
+  Nipidita: { ta: 'நிபீடித (யுத்தத் தோல்வி)', percent: -40 },
+  Khala: { ta: 'கல (கீழ்மை)', percent: -50 },
+  Sudukhita: { ta: 'சுதுக்கித (மிகுந்த துன்பம்)', percent: -60 },
+  Atibheeta: { ta: 'அதிபீத (பெரும் அச்சம்)', percent: -75 },
+  Vikala: { ta: 'விகல (அஸ்தமனம்)', percent: -100 },
+};
+
+function vargaLords(lon) {
+  const s = sign0(lon);
+  const d = degInSign(lon);
+  return [
+    RASI_LORDS[s],
+    calculateHora(s, d),
+    RASI_LORDS[equalDivisionVarga(EQUAL_DIVISION_VARGAS.D3, s, d)],
+    RASI_LORDS[equalDivisionVarga(EQUAL_DIVISION_VARGAS.D9, s, d)],
+    RASI_LORDS[equalDivisionVarga(EQUAL_DIVISION_VARGAS.D12, s, d)],
+    RASI_LORDS[calculateTrimsamsa(s, d)],
+  ];
+}
+
+/** One of the eleven states of v.18-19 for a classical graha, with the figure of v.20 (+ good, - bad). */
+function phaladeepikaAvastha(planet, lonByPlanet) {
+  if (!isDignified(planet)) return null;
+  const lon = lonByPlanet[planet];
+  const s = sign0(lon);
+  let key;
+  const warLoser = WAR_PLANETS.has(planet) && CLASSICAL_7.some((o) => o !== planet && WAR_PLANETS.has(o)
+    && sign0(lonByPlanet[o]) === s && Math.abs(lon - lonByPlanet[o]) <= 1 && lon > lonByPlanet[o]);
+  if (planet !== 'Sun' && sign0(lonByPlanet.Sun) === s && Math.abs(lon - lonByPlanet.Sun) <= 10) key = 'Vikala';
+  else if (warLoser) key = 'Nipidita';
+  else if (s === exaltSign(planet)) key = 'Pradeepta';
+  else if (s === mtSign(planet)) key = 'Sukhita';
+  else if ((OWN_SIGNS[planet] || []).includes(s)) key = 'Swastha';
+  else if (s === debilSign(planet)) key = 'Atibheeta';
+  else {
+    const tier = tierTo(planet, RASI_LORDS[s], rasiPositions(lonByPlanet));
+    if (isFriendly(tier)) key = 'Mudita';
+    else if (isHostile(tier)) key = 'Sudukhita';
+    else {
+      const lords = vargaLords(lon);
+      const benefics = lords.filter((l) => BENEFICS.includes(l)).length;
+      const malefics = lords.filter((l) => MALEFICS.includes(l)).length;
+      key = benefics >= 4 ? 'Shanta' : malefics >= 4 ? 'Khala' : 'Shakta';
+    }
+  }
+  return { key, name: PHALADEEPIKA[key].ta, percent: PHALADEEPIKA[key].percent };
+}
+
 /**
  * @param grahaLongitudes { Sun..Saturn, and optionally Rahu, Ketu : sidereal longitude }
  * @param opts.moonNakSerial   janma-nakshatra serial (1-27), for Śayanādi
@@ -182,6 +248,7 @@ function calculateAvasthas(grahaLongitudes, opts = {}) {
         jagradadi: jagradadi(p, sign0(lon)),
         baladi: baladi(sign0(lon), degInSign(lon)),
         deeptadi: deeptadi(p, grahaLongitudes),
+        phaladeepika: phaladeepikaAvastha(p, grahaLongitudes),
       };
       if (canShayana) {
         const s = shayanadi(p, lon, moonNakSerial, ghatisSinceSunrise, lagnaRasi0 + 1);
@@ -197,6 +264,6 @@ function calculateAvasthas(grahaLongitudes, opts = {}) {
 }
 
 module.exports = {
-  calculateAvasthas, jagradadi, baladi, deeptadi, shayanadi, lajjitadi,
+  calculateAvasthas, jagradadi, baladi, deeptadi, shayanadi, lajjitadi, phaladeepikaAvastha, PHALADEEPIKA,
   JAGRADADI, BALADI, DEEPTADI, LAJJITADI, SHAYANADI_NAMES,
 };
