@@ -1,11 +1,12 @@
 'use client';
 
-import { useState } from 'react';
-import { BirthDataForm, type BirthData } from '@/src/ui/BirthDataForm';
+import { useEffect, useState } from 'react';
+import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
+import { usePartyInput } from '@/src/ui/chartParty';
 import { VedicChartBox } from '@/src/charts/kattam/VedicChartBox';
 import { fromParashariChart } from '@/src/charts/kattam/rasiNames';
 import { computeRectification } from './actions';
-import type { BirthFormInput } from '../report/actions';
+import { PageShell } from '@/src/ui/PageShell';
 
 type R = any;
 
@@ -18,47 +19,39 @@ function Verdict({ ok }: { ok: boolean }) {
 }
 
 export default function RectificationView() {
+  const [party, setParty] = useState<Party | null>(null);
+  const { input, loading: inputLoading } = usePartyInput(party);
   const [result, setResult] = useState<R | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const onSubmit = async (bd: BirthData) => {
+  // The person chosen (or the open chart, chosen by itself) is computed at once
+  useEffect(() => {
+    if (!input) { setResult(null); return; }
+    let cancelled = false;
     setLoading(true);
     setError(null);
-    try {
-      const input: BirthFormInput = {
-        name: bd.name, gender: bd.gender,
-        year: parseInt(bd.dateOfBirth.split('-')[0]),
-        month: parseInt(bd.dateOfBirth.split('-')[1]),
-        day: parseInt(bd.dateOfBirth.split('-')[2]),
-        hour: parseInt(bd.timeOfBirth.split(':')[0]),
-        minute: parseInt(bd.timeOfBirth.split(':')[1]),
-        placeName: bd.place, latitude: bd.latitude, longitude: bd.longitude,
-        utcOffsetMinutes: bd.utcOffset, ianaTimeZone: 'Asia/Kolkata',
-      };
-      setResult(await computeRectification(input));
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setLoading(false);
-    }
-  };
+    computeRectification(input)
+      .then((r) => { if (!cancelled) setResult(r); })
+      .catch((e) => { if (!cancelled) { setError(e instanceof Error ? e.message : String(e)); setResult(null); } })
+      .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
+  }, [input]);
 
   return (
-    <main className="min-h-screen p-6 max-w-3xl mx-auto">
-      <header className="mb-6">
-        <p className="font-mono text-xs uppercase tracking-widest text-ink-soft mb-1">Birth-Time Rectification</p>
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">ஜனன கால திருத்தம்</h1>
-        <p className="text-sm text-ink-soft mt-1">
-          Three classical cross-checks on a recorded birth time — Prāṇa/Deha daśā, Kunda Siddhānta (×81),
-          and Tattwa / Antar-Tattwa.
-        </p>
-      </header>
+    <PageShell
+      width="narrow"
+      source="ஆதாரம்: குண்ட முறை — பிரச்ன மார்க்கம் (பி.வி. ராமன் மொழிபெயர்ப்பு), செய்யுள் 8-9, ப.40. பிராண/தேஹ தசை, தத்துவ முறைகளுக்கு ஆதாரம் இன்னும் சேர்க்கப்படவில்லை."
+      eyebrowFallback="Birth-Time Rectification"
+      title={'ஜனன கால திருத்தம்'}
+      intro={<>
+            Three classical cross-checks on a recorded birth time — Prāṇa/Deha daśā, Kunda Siddhānta (×81),
+            and Tattwa / Antar-Tattwa.
+      </>}
+    >
 
-      <div className="bg-surface border border-line rounded-2xl p-5 mb-6">
-        <BirthDataForm onSubmit={onSubmit} isLoading={loading} />
-      </div>
-      {error && <p className="text-rose text-sm mb-4">⚠️ {error}</p>}
+      <PartyChooser party={party} setParty={(x) => { setParty(x); if (!x) setResult(null); }} loading={loading || inputLoading} />
+      {error && <p role="alert" className="text-rose text-sm mb-4">⚠️ {error}</p>}
 
       {result && (
         <div className="space-y-6">
@@ -128,6 +121,6 @@ export default function RectificationView() {
           </p>
         </div>
       )}
-    </main>
+    </PageShell>
   );
 }

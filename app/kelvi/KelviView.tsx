@@ -1,24 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { BirthDataForm, type BirthData } from '@/src/ui/BirthDataForm';
+import { PartyChooser, type Party } from '@/src/ui/PartyChooser';
+import { usePartyInput } from '@/src/ui/chartParty';
 import { VedicChartBox } from '@/src/charts/kattam/VedicChartBox';
 import { fromParashariChart } from '@/src/charts/kattam/rasiNames';
 import { computeAnswer } from './actions';
 import type { BirthFormInput } from '../report/actions';
-
-function toInput(bd: BirthData): BirthFormInput {
-  return {
-    name: bd.name, gender: bd.gender,
-    year: parseInt(bd.dateOfBirth.split('-')[0]),
-    month: parseInt(bd.dateOfBirth.split('-')[1]),
-    day: parseInt(bd.dateOfBirth.split('-')[2]),
-    hour: parseInt(bd.timeOfBirth.split(':')[0]),
-    minute: parseInt(bd.timeOfBirth.split(':')[1]),
-    placeName: bd.place, latitude: bd.latitude, longitude: bd.longitude,
-    utcOffsetMinutes: bd.utcOffset, ianaTimeZone: 'Asia/Kolkata',
-  };
-}
+import { PageShell } from '@/src/ui/PageShell';
 
 const SUGGESTIONS = [
   'இந்த வருடம் வேலை கிடைக்குமா?',
@@ -46,7 +35,8 @@ const STANDING_COLOR: Record<string, string> = {
 };
 
 export default function KelviView() {
-  const [input, setInput] = useState<BirthFormInput | null>(null);
+  const [party, setParty] = useState<Party | null>(null);
+  const { input } = usePartyInput(party);
   const [question, setQuestion] = useState('');
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
@@ -68,25 +58,21 @@ export default function KelviView() {
   };
 
   return (
-    <main className="min-h-screen p-6 max-w-3xl mx-auto">
-      <header className="mb-6">
-        <p className="font-mono text-xs uppercase tracking-widest text-ink-soft mb-1">Prashna reading</p>
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">கேள்வி–விடை</h1>
-        <p className="text-sm text-ink-soft mt-1">
-          ஒரு கேள்வியை பாரம்பரிய நியாய முறையில் ஆராய்கிறது: ஜாதகம் என்ன <strong>வாக்குறுதி</strong> தருகிறது,
-          நடக்கும் <strong>தசை</strong> அதைக் கொடுக்குமா, இப்போதைய <strong>கோசாரம்</strong> உறுதிப்படுத்துகிறதா
-          (BPHS 11, 32, 46-47 · பலதீபிகா 2, 19, 26). ஆம்/இல்லை என்று தீர்ப்பு சொல்லாது — சாட்சியங்கள் எப்படி
-          நின்றன என்பதை மட்டுமே காட்டும்.
-        </p>
-      </header>
+    <PageShell
+      width="narrow"
+      eyebrowFallback="Prashna reading"
+      title={'கேள்வி–விடை'}
+      intro={<>
+            ஒரு கேள்வியை பாரம்பரிய நியாய முறையில் ஆராய்கிறது: ஜாதகம் என்ன <strong>வாக்குறுதி</strong> தருகிறது,
+            நடக்கும் <strong>தசை</strong> அதைக் கொடுக்குமா, இப்போதைய <strong>கோசாரம்</strong> உறுதிப்படுத்துகிறதா
+            (BPHS 11, 32, 46-47 · பலதீபிகா 2, 19, 26). ஆம்/இல்லை என்று தீர்ப்பு சொல்லாது — சாட்சியங்கள் எப்படி
+            நின்றன என்பதை மட்டுமே காட்டும்.
+      </>}
+    >
 
       <section className="mb-6">
         <h2 className="font-semibold text-ink mb-2">பிறப்பு விவரம்</h2>
-        <BirthDataForm
-          onSubmit={(bd) => { setInput(toInput(bd)); setError(null); }}
-          isLoading={loading}
-        />
-        {input && <p className="text-xs text-emerald-700 mt-1">✓ {input.name || 'ஜாதகர்'} — {input.placeName}</p>}
+        <PartyChooser party={party} setParty={(x) => { setParty(x); setError(null); }} loading={loading} />
       </section>
 
       <section className="mb-6">
@@ -121,7 +107,7 @@ export default function KelviView() {
         </div>
       </section>
 
-      {error && <p className="text-rose-700 text-sm mb-4">⚠️ {error}</p>}
+      {error && <p role="alert" className="text-rose-700 text-sm mb-4">⚠️ {error}</p>}
 
       {result && result.chart && (
         <section className="mb-6 flex flex-col items-center bg-surface-soft border border-line rounded-lg p-5">
@@ -191,6 +177,6 @@ export default function KelviView() {
           </div>
         </article>
       ))}
-    </main>
+    </PageShell>
   );
 }

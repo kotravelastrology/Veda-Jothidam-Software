@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { computeTamilCalendar } from './actions';
+import { PageShell } from '@/src/ui/PageShell';
 
 const PLACES: Record<string, { lat: number; lon: number }> = {
   'சென்னை (Chennai)': { lat: 13.0827, lon: 80.2707 },
@@ -39,16 +40,16 @@ export default function TamilCalendarView() {
   const todayStr = now.toISOString().slice(0, 10);
 
   return (
-    <main className="min-h-screen p-6 max-w-3xl mx-auto">
-      <header className="mb-6">
-        <p className="font-mono text-xs uppercase tracking-widest text-ink-soft mb-1">Tamil calendar</p>
-        <h1 className="font-[family-name:var(--font-tamil-serif)] text-3xl font-bold text-ink">தமிழ் நாட்காட்டி</h1>
-        <p className="text-sm text-ink-soft mt-1">
-          தமிழ் சௌரமான மாதம் · 60 வருட சம்வத்சரம் · அயனம் / ருது · இன்றைய பஞ்சாங்கம், மற்றும்
-          இந்த ஆண்டின் பண்டிகைகள். தேதிகள் திருக்கணித சுவிஸ் எபிமெரிஸிலிருந்து குறிப்பிட்ட
-          காலவிதி மூலம் கணக்கிடப்படுகின்றன.
-        </p>
-      </header>
+    <PageShell
+      width="narrow"
+      eyebrowFallback="Tamil calendar"
+      title={'தமிழ் நாட்காட்டி'}
+      intro={<>
+            தமிழ் சௌரமான மாதம் · 60 வருட சம்வத்சரம் · அயனம் / ருது · இன்றைய பஞ்சாங்கம், மற்றும்
+            இந்த ஆண்டின் பண்டிகைகள். தேதிகள் திருக்கணித சுவிஸ் எபிமெரிஸிலிருந்து குறிப்பிட்ட
+            காலவிதி மூலம் கணக்கிடப்படுகின்றன.
+      </>}
+    >
 
       <div className="flex gap-2 mb-6">
         <select value={place} onChange={(e) => { setPlace(e.target.value); load(year, e.target.value); }}
@@ -61,8 +62,8 @@ export default function TamilCalendarView() {
         </select>
       </div>
 
-      {loading && <p className="text-sm text-ink-soft">கணக்கிடுகிறது…</p>}
-      {error && <p className="text-rose-700 text-sm">⚠️ {error}</p>}
+      {loading && <p role="status" className="text-sm text-ink-soft">கணக்கிடுகிறது…</p>}
+      {error && <p role="alert" className="text-rose-700 text-sm">⚠️ {error}</p>}
 
       {t && (
         <section className="mb-8 bg-surface-soft border border-line rounded-lg p-5">
@@ -116,6 +117,6 @@ export default function TamilCalendarView() {
           </p>
         </section>
       )}
-    </main>
+    </PageShell>
   );
 }
