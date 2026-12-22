@@ -252,7 +252,7 @@ const PANELS = [BIRTH, VARSHA, COMPAT, TRANSITS, KP, REPORTS];
 
 /**
  * The wrench's tiles (PL9's "Tools" panel): each opens a settings dialog. `opens` says what ours does: a dialog of its own
- * ('worksheet', 'screen', 'chartstyle', 'colors', 'time', 'place'), or the Settings panel at a section ('settings:display',
+ * ('worksheet', 'screen', 'chartstyle', 'colors', 'fonts', 'time', 'place'), or the Settings panel at a section ('settings:display',
  * 'settings:calculations').
  */
 const TOOL_TILES = [
@@ -260,7 +260,7 @@ const TOOL_TILES = [
   { key: 'screen', icon: '🖥️', label: 'Screen', ta: 'திரை', opens: 'screen' },
   { key: 'language', icon: '🗣️', label: 'Language', ta: 'மொழி', opens: 'settings:display' },
   { key: 'locale', icon: '🌍', label: 'Locale', ta: 'வட்டாரம்', opens: 'settings:display' },
-  { key: 'fonts', icon: '🔤', label: 'Fonts', ta: 'எழுத்துருக்கள்', opens: 'settings:display' },
+  { key: 'fonts', icon: '🔤', label: 'Fonts', ta: 'எழுத்துருக்கள்', opens: 'fonts' },
   { key: 'chartstyle', icon: '▦', label: 'Chart style', ta: 'கட்ட வடிவம்', opens: 'chartstyle' },
   { key: 'colors', icon: '🎨', label: 'Colors', ta: 'நிறங்கள்', opens: 'colors' },
   { key: 'calculations', icon: '🧮', label: 'Calculations', ta: 'கணக்கீடுகள்', opens: 'settings:calculations' },

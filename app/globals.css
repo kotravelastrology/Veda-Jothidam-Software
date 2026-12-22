@@ -70,6 +70,7 @@
 /* Settings > Font size: every size in the program is in rem, so the root size scales the whole screen. */
 :root[data-font="small"] { font-size: 14px; }
 :root[data-font="large"] { font-size: 18px; }
+:root[data-font="xlarge"] { font-size: 22px; }
 /* Meeting mode (src/ui/useMeetingMode.ts): the chart is shown to the client; the menus and bars go, the text grows */
 :root[data-meeting="1"] { font-size: 20px; }
 :root[data-meeting="1"] [data-chrome] { display: none; }

@@ -5,7 +5,7 @@ import { PlaceSearchInput } from './PlaceSearchInput';
 
 export interface Settings {
   theme: 'light' | 'dark' | 'system';
-  fontSize: 'small' | 'medium' | 'large';
+  fontSize: 'small' | 'medium' | 'large' | 'xlarge';
   ayanamsha: 'lahiri' | 'raman' | 'krishnamurti' | 'truecitra';
   houseSystem: 'porphyrius' | 'placidus' | 'whole' | 'equal' | 'koch';
   nodeType: 'mean' | 'true';
@@ -321,6 +321,7 @@ export function SettingsForm() {
             <option value="small">சிறியது (Small)</option>
             <option value="medium">நடுத்தரம் (Medium)</option>
             <option value="large">பெரியது (Large)</option>
+            <option value="xlarge">மிகப் பெரியது (Extra large)</option>
           </select>
         </Row>
         <label className="flex items-center gap-2 cursor-pointer">

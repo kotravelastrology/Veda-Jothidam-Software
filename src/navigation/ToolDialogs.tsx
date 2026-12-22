@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { TOOL_TILES, BIRTH } from './toolbarPanels';
 import { useScreenPrefs, useTimeTool, useOpenChart, openChartPlace } from '../ui/useScreenPrefs';
 import { PLANET_KEYS } from '../ui/screenPrefsStore';
+import { useSettings, type Settings } from '../ui/SettingsPanel';
 import * as TimeTool from '../ui/timeToolStore';
 import { loadChartStyle, saveChartStyle, type ChartStyle } from '../charts/kattam/rasiNames';
 import { PLANET_COLOR } from '../../app/worksheet/worksheetStyle';
@@ -15,7 +16,7 @@ import { stepTransitMoment } from '../../app/animated-transits/actions';
  * panel at the right section; the Place Tool (the lagna map of the world) is not built yet and says so.
  */
 
-export type ToolView = null | 'tiles' | 'worksheet' | 'screen' | 'chartstyle' | 'colors' | 'time' | 'place';
+export type ToolView = null | 'tiles' | 'worksheet' | 'screen' | 'chartstyle' | 'colors' | 'fonts' | 'time' | 'place';
 
 const CHOICES_KEY = 'kotravel-worksheet-cells';
 
@@ -209,6 +210,41 @@ function ColorsDialog({ onClose }: { onClose: () => void }) {
   );
 }
 
+const FONT_SIZES: { id: Settings['fontSize']; label: string; ta: string; px: number }[] = [
+  { id: 'small', label: 'Small', ta: 'சிறியது', px: 14 },
+  { id: 'medium', label: 'Medium', ta: 'நடுத்தரம்', px: 16 },
+  { id: 'large', label: 'Large', ta: 'பெரியது', px: 18 },
+  { id: 'xlarge', label: 'Extra large', ta: 'மிகப் பெரியது', px: 22 },
+];
+
+/** The text size of the whole program: the same setting as Settings > Font size (every size in the program is in rem). */
+function FontsDialog({ onClose }: { onClose: () => void }) {
+  const { settings, updateSettings } = useSettings();
+  return (
+    <Shell title="Fonts" ta="எழுத்துருக்கள்" onClose={onClose}>
+      <div role="radiogroup" aria-label="Text size" className="grid grid-cols-2 gap-2">
+        {FONT_SIZES.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            role="radio"
+            aria-checked={settings.fontSize === f.id}
+            onClick={() => updateSettings({ fontSize: f.id })}
+            className={`rounded-lg border px-3 py-2 text-left text-sm ${settings.fontSize === f.id ? 'border-saffron bg-saffron/10 font-semibold text-ink' : 'border-line text-ink-soft'}`}
+          >
+            {f.label} <span className="text-xs">· {f.ta}</span>
+            <span className="block text-xs text-ink-soft">{f.px} px</span>
+          </button>
+        ))}
+      </div>
+      <p className="text-xs text-ink-soft">The text size of every page, menu and table.</p>
+      <div className="flex justify-end">
+        <button type="button" className={doneButton} onClick={onClose}>OK</button>
+      </div>
+    </Shell>
+  );
+}
+
 function PlaceDialog({ onClose }: { onClose: () => void }) {
   return (
     <Shell title="Place Tool" ta="இடக் கருவி" onClose={onClose}>
@@ -338,6 +374,7 @@ export function ToolDialogs({ view, setView, openSettingsAt }: { view: ToolView;
   if (view === 'screen') return <ScreenDialog onClose={close} />;
   if (view === 'chartstyle') return <ChartStyleDialog onClose={close} />;
   if (view === 'colors') return <ColorsDialog onClose={close} />;
+  if (view === 'fonts') return <FontsDialog onClose={close} />;
   if (view === 'place') return <PlaceDialog onClose={close} />;
   if (view === 'time' || alwaysOn) return <TimeToolPanel onClose={() => { close(); setDismissed(true); }} />;
 
