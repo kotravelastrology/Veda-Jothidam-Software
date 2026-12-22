@@ -2,6 +2,7 @@
 
 import { useState, useEffect, type ReactNode } from 'react';
 import { PlaceSearchInput } from './PlaceSearchInput';
+import { readPrefs, CHANGE_EVENT as SCREEN_PREFS_EVENT } from './screenPrefsStore';
 
 export interface Settings {
   theme: 'light' | 'dark' | 'system';
@@ -212,6 +213,17 @@ export function useApplyAppearance() {
     if (settings.fontSize === 'medium') delete root.dataset.font;
     else root.dataset.font = settings.fontSize;
   }, [settings.theme, settings.fontSize]);
+  // The charts' letter face (Tools > Fonts): globals.css reads data-chart-font on the root element.
+  useEffect(() => {
+    const apply = () => {
+      const root = document.documentElement;
+      if (readPrefs().chartFont === 'serif') root.dataset.chartFont = 'serif';
+      else delete root.dataset.chartFont;
+    };
+    apply();
+    window.addEventListener(SCREEN_PREFS_EVENT, apply);
+    return () => window.removeEventListener(SCREEN_PREFS_EVENT, apply);
+  }, []);
 }
 
 const selectClass = 'px-3 py-1.5 text-sm bg-bg border border-line rounded-lg max-w-[60%]';

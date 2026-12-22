@@ -220,6 +220,7 @@ const FONT_SIZES: { id: Settings['fontSize']; label: string; ta: string; px: num
 /** The text size of the whole program: the same setting as Settings > Font size (every size in the program is in rem). */
 function FontsDialog({ onClose }: { onClose: () => void }) {
   const { settings, updateSettings } = useSettings();
+  const { prefs, setPrefs } = useScreenPrefs();
   return (
     <Shell title="Fonts" ta="எழுத்துருக்கள்" onClose={onClose}>
       <div role="radiogroup" aria-label="Text size" className="grid grid-cols-2 gap-2">
@@ -234,6 +235,20 @@ function FontsDialog({ onClose }: { onClose: () => void }) {
           >
             {f.label} <span className="text-xs">· {f.ta}</span>
             <span className="block text-xs text-ink-soft">{f.px} px</span>
+          </button>
+        ))}
+      </div>
+      <div role="radiogroup" aria-label="Chart letters" className="grid grid-cols-2 gap-2">
+        {([['sans', 'Sans', 'சான்ஸ்'], ['serif', 'Serif', 'செரிஃப்']] as const).map(([id, label, ta]) => (
+          <button
+            key={id}
+            type="button"
+            role="radio"
+            aria-checked={prefs.chartFont === id}
+            onClick={() => setPrefs({ chartFont: id })}
+            className={`rounded-lg border px-3 py-2 text-left text-sm ${prefs.chartFont === id ? 'border-saffron bg-saffron/10 font-semibold text-ink' : 'border-line text-ink-soft'}`}
+          >
+            Chart letters: {label} <span className="text-xs">· {ta}</span>
           </button>
         ))}
       </div>

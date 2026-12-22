@@ -105,4 +105,9 @@ assert.deepStrictEqual(P.readPrefs().printPlanetColors, {}, 'Reset clears only t
 console.log('screen prefs: print colours ok');
 
 
+// the charts' letter face: sans by default, serif when chosen, anything else falls back
+assert.equal(P.sanitize(null).chartFont, 'sans');
+assert.equal(P.sanitize({ chartFont: 'serif' }).chartFont, 'serif');
+assert.equal(P.sanitize({ chartFont: 'comic' }).chartFont, 'sans');
+
 console.log('test-screen-prefs: all assertions passed');

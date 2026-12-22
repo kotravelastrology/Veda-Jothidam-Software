@@ -10,6 +10,7 @@ const CHANGE_EVENT = 'kotravel:screen-prefs';
 
 const ICON_SIZES = ['small', 'medium', 'large'];
 const LAYOUTS = ['standard', 'single', 'compact'];
+const CHART_FONTS = ['sans', 'serif'];
 const PLANET_KEYS = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke', 'As', 'Gk'];
 
 const DEFAULTS = Object.freeze({
@@ -36,6 +37,8 @@ const DEFAULTS = Object.freeze({
   planetColors: Object.freeze({}),
   /** The same, for the printed report: a separate set, so a pale colour that reads well on a dark screen can stay off the paper. */
   printPlanetColors: Object.freeze({}),
+  /** The letters inside the charts (the planet names, signs and house numbers): the sans or the serif Tamil face. */
+  chartFont: 'sans',
 });
 
 /** A graha's English id (the names the report's charts carry) to its two-letter name. */
@@ -68,6 +71,7 @@ function sanitize(raw) {
     chartDegrees: typeof r.chartDegrees === 'boolean' ? r.chartDegrees : DEFAULTS.chartDegrees,
     planetColors: colors,
     printPlanetColors: printColors,
+    chartFont: CHART_FONTS.includes(r.chartFont) ? r.chartFont : DEFAULTS.chartFont,
   };
 }
 
@@ -102,4 +106,4 @@ function printPlanetColor(prefs, name, fallback) {
   return prefs.printPlanetColors[abbr] ?? fallback;
 }
 
-module.exports = { NAME_TO_ABBR, printPlanetColor, KEY, CHANGE_EVENT, DEFAULTS, ICON_SIZES, LAYOUTS, PLANET_KEYS, sanitize, readPrefs, writePrefs, planetColor };
+module.exports = { NAME_TO_ABBR, printPlanetColor, KEY, CHANGE_EVENT, DEFAULTS, CHART_FONTS, ICON_SIZES, LAYOUTS, PLANET_KEYS, sanitize, readPrefs, writePrefs, planetColor };
