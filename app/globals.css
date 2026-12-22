@@ -71,8 +71,8 @@
 :root[data-font="small"] { font-size: 14px; }
 :root[data-font="large"] { font-size: 18px; }
 :root[data-font="xlarge"] { font-size: 22px; }
-/* Tools > Fonts > Chart letters: the serif Tamil face inside every chart drawn as SVG */
-:root[data-chart-font="serif"] svg text { font-family: var(--font-noto-serif-tamil), serif; } /* defined on <body> by next/font, so read here, below it */
+/* Tools > Fonts > Chart letters: the serif Tamil face inside every chart (SVG text and the South Indian grid) */
+:root[data-chart-font="serif"] svg text, :root[data-chart-font="serif"] .kattam { font-family: var(--font-noto-serif-tamil), serif; } /* defined on <body> by next/font, so read here, below it */
 /* Meeting mode (src/ui/useMeetingMode.ts): the chart is shown to the client; the menus and bars go, the text grows */
 :root[data-meeting="1"] { font-size: 20px; }
 :root[data-meeting="1"] [data-chrome] { display: none; }
