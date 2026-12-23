@@ -76,6 +76,8 @@ for (const j of r.jamas) {
 // Fixed classical constants, spot-checked against the source table.
 assert.equal(r.jamas.find((j) => j.lord === 'Moon').grahaKadir, 21);
 assert.equal(r.jamas.find((j) => j.lord === 'Saturn').grahaKadir, 4);
+// the rasi kadir of S. Vaidyanathan's Samakkol Arudam p.20 (Mesha 7 … Meena 27), read from the printed page
+for (const j of r.jamas) assert.equal(j.rasiKadir, [7, 8, 5, 3, 7, 11, 2, 4, 6, 8, 8, 27][j.rasi], `jama ${j.jamaNum} rasiKadir`);
 
 // Rahu/Ketu are always exactly opposite.
 const rahu = r.transitPlanets.find((p) => p.id === 'Rahu');

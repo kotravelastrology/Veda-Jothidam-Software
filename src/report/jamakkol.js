@@ -18,10 +18,13 @@ const { kpChain } = require('./kpSystem');
 const { computeTransitPositions } = require('./transitPositions');
 const { RASI_TA } = require('../sources/tamilNames');
 
-// கிரககதிர் / ராசிகதிர் — Jamakkol-Arudam-Project's source-engine.js (the same
-// verified reference used for the rest of this port), JK_GRAHA_KADIR / JK_RASI_KADIR.
+// கிரககதிர் / ராசிகதிர் — S. வைத்தியநாதன், சாமக்கோள் ஆருடம்: கோள்களின் கதிர் ப.24 (சூரியன் 5, சந்திரன் 21,
+// செவ்வாய் 7, புதன் 9, குரு 10, சுக்கிரன் 16, சனி 4, பாம்பு 4); ராசிகளின் கதிர்கள் ப.20
+// (மேஷம் 7, ரிஷபம் 8, மிதுனம் 5, கடகம் 3, சிம்மம் 7, கன்னி 11, துலாம் 2, விருச்சிகம் 4, தனுசு 6, மகரம் 8, கும்பம் 8, மீனம் 27).
+// The earlier port had 8 for Mesha and Simha; the printed page (read from the scan, 2026-12-23) says 7 for both.
+// Ketu has no entry in the book (Rahu/Ketu are one "பாம்பு"), so it carries the same 4.
 const JK_GRAHA_KADIR = { Sun: 5, Moon: 21, Mars: 7, Mercury: 9, Jupiter: 10, Venus: 16, Saturn: 4, Rahu: 4, Ketu: 4 };
-const JK_RASI_KADIR = [8, 8, 5, 3, 8, 11, 2, 4, 6, 8, 8, 27];
+const JK_RASI_KADIR = [7, 8, 5, 3, 7, 11, 2, 4, 6, 8, 8, 27];
 
 const norm = (n) => ((n % 360) + 360) % 360;
 
