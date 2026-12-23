@@ -23,11 +23,25 @@ const CHOG_DAY_START = [0, 3, 6, 2, 5, 1, 4];
 const CHOG_NIGHT_START = [5, 1, 4, 0, 3, 6, 2];
 
 // ── Gowri ───────────────────────────────────────────────────────────────
-const GOWRI_CYCLE = ['uthi', 'amudham', 'rogam', 'soram', 'laabam', 'dhanam', 'visham', 'sugam'];
 const GOWRI_TA = { uthi: 'உத்தி', amudham: 'அமுதம்', rogam: 'ரோகம்', soram: 'சோரம்', laabam: 'இலாபம்', dhanam: 'தனம்', visham: 'விஷம்', sugam: 'சுகம்' };
 const GOWRI_AUSPICIOUS = { uthi: true, amudham: true, laabam: true, dhanam: true, sugam: true, rogam: false, soram: false, visham: false };
-const GOWRI_DAY_START = [0, 1, 2, 3, 4, 5, 6];
-const GOWRI_NIGHT_START = [1, 5, 3, 0, 7, 2, 4];
+/**
+ * Each weekday has its own order of the eight (it is not one cycle entered at a different point): the table
+ * "கௌரி பஞ்சாங்கம்", printed p.128 of the panchangam chapter 8 (read from the scan, 2026-12-23; the chapter's printed pages
+ * run 113-130 and its title page is not in the scan). Index 0 = Sunday; day = sunrise to sunset in eight parts, night = sunset to
+ * next sunrise in eight. The book prints Thursday's seventh day slot as சோர (a second one); every other row holds all
+ * eight names once, so it is ரோகம், and is entered so.
+ */
+const U = 'uthi', A = 'amudham', R = 'rogam', S = 'soram', L = 'laabam', D = 'dhanam', V = 'visham', G = 'sugam';
+const GOWRI_TABLE = [
+  { day: [U, A, R, L, D, G, S, V], night: [D, G, S, V, U, A, R, L] }, // ஞாயிறு
+  { day: [A, V, R, L, D, G, S, U], night: [G, S, U, A, V, R, L, D] }, // திங்கள்
+  { day: [R, L, D, G, S, U, V, A], night: [S, U, V, A, R, L, D, G] }, // செவ்வாய்
+  { day: [L, D, G, S, V, U, A, R], night: [U, A, R, L, D, G, S, V] }, // புதன்
+  { day: [D, G, S, U, A, V, R, L], night: [A, V, R, L, D, G, S, U] }, // வியாழன்
+  { day: [G, S, U, V, A, R, L, D], night: [R, L, D, G, S, U, V, A] }, // வெள்ளி
+  { day: [S, U, V, A, R, L, D, G], night: [L, D, G, S, U, V, A, R] }, // சனி
+];
 
 // ── Hōrai ───────────────────────────────────────────────────────────────
 const CHALDEAN = ['Saturn', 'Jupiter', 'Mars', 'Sun', 'Venus', 'Mercury', 'Moon'];
@@ -192,8 +206,8 @@ function calculateDailyMuhurta(q) {
       night: buildEqual(ssHr, nsrHr, 8, CHOG_NIGHT_START[wd], CHOGHADIYA_CYCLE, chogMap, 'night'),
     },
     gowri: {
-      day: buildEqual(srHr, ssHr, 8, GOWRI_DAY_START[wd], GOWRI_CYCLE, gowriMap, 'day'),
-      night: buildEqual(ssHr, nsrHr, 8, GOWRI_NIGHT_START[wd], GOWRI_CYCLE, gowriMap, 'night'),
+      day: buildEqual(srHr, ssHr, 8, 0, GOWRI_TABLE[wd].day, gowriMap, 'day'),
+      night: buildEqual(ssHr, nsrHr, 8, 0, GOWRI_TABLE[wd].night, gowriMap, 'night'),
     },
     hora: {
       day: buildEqual(srHr, ssHr, 12, horaStartIdx, CHALDEAN, horaMap, 'day'),

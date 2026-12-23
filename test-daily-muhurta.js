@@ -15,12 +15,21 @@ assert.equal(r.choghadiya.day[1].name, 'Rog');         // next in cycle
 // each slot's [from,to] are HH:MM strings and consecutive
 for (const s of r.choghadiya.day) assert.ok(/^\d\d:\d\d$/.test(s.from) && /^\d\d:\d\d$/.test(s.to));
 
-// ── Gowri: Thursday day starts at laabam ──────────────────────────────
+// ── Gowri: the book's own row for Thursday (panchangam chapter 8, p.128): தனம், சுகம், சோரம், உத்தி, அமுதம், விஷம், ரோகம், இலாபம் ──
 assert.equal(r.gowri.day.length, 8);
-assert.equal(r.gowri.day[0].gowri, 'laabam');          // GOWRI_DAY_START[4] = 4
+assert.deepEqual(r.gowri.day.map((s) => s.gowri), ['dhanam', 'sugam', 'soram', 'uthi', 'amudham', 'visham', 'rogam', 'laabam']);
 assert.equal(r.gowri.day[0].auspicious, true);
-assert.equal(r.gowri.day[2].gowri, 'visham');
 assert.equal(r.gowri.day[2].auspicious, false);
+assert.deepEqual(r.gowri.night.map((s) => s.gowri), ['amudham', 'visham', 'rogam', 'laabam', 'dhanam', 'sugam', 'soram', 'uthi']);
+
+// every weekday's day and night rows hold each of the eight names once (the book's table, p.128, has no repeats once Thursday's misprint is read as ரோகம்)
+for (let day = 6; day <= 12; day += 1) {
+  const w = calculateDailyMuhurta({ year: 2026, month: 9, day, latitude: 13.0827, longitude: 80.2707, utcOffsetMinutes: 330 });
+  for (const part of ['day', 'night']) assert.equal(new Set(w.gowri[part].map((s) => s.gowri)).size, 8, `weekday ${w.weekday} ${part}`);
+}
+// Sunday (2026-09-06): the table's first Sunday row, உத்தி, அமுதம், ரோகம், இலாபம், தனம், சுகம், சோரம், விஷம்
+assert.deepEqual(calculateDailyMuhurta({ year: 2026, month: 9, day: 6, latitude: 13.0827, longitude: 80.2707, utcOffsetMinutes: 330 }).gowri.day.map((s) => s.gowri),
+  ['uthi', 'amudham', 'rogam', 'laabam', 'dhanam', 'sugam', 'soram', 'visham']);
 
 // ── Hora: 12 day + 12 night; Thursday's first hora = Jupiter ─────────
 assert.equal(r.hora.day.length, 12);
