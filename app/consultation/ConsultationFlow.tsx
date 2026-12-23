@@ -56,6 +56,18 @@ function downloadIcs(name: string, dateStr: string, timeStr: string) {
   URL.revokeObjectURL(url);
 }
 
+/** A link that opens Google Calendar's "new event" form already filled in (no sign-in handled here, nothing stored): the name and time leave only when the user clicks it. */
+function googleCalendarUrl(name: string, dateStr: string, timeStr: string) {
+  if (!dateStr || !timeStr) return '';
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const [h, min] = timeStr.split(':').map(Number);
+  const start = new Date(y, m - 1, d, h, min);
+  const end = new Date(start.getTime() + 60 * 60 * 1000);
+  const f = (dt: Date) => `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
+  const q = new URLSearchParams({ action: 'TEMPLATE', text: `Kotravel Vedic Astrology — Consultation (${name})`, dates: `${f(start)}/${f(end)}`, details: 'ஜோதிட ஆலோசனை அப்பாயின்ட்மென்ட்' });
+  return `https://calendar.google.com/calendar/render?${q.toString()}`;
+}
+
 export default function ConsultationFlow({ config }: { config: Config }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -142,6 +154,12 @@ export default function ConsultationFlow({ config }: { config: Config }) {
             className="rounded-lg bg-saffron text-white font-semibold px-4 py-2 disabled:opacity-40">
             நாள்காட்டியில் சேர் (.ics)
           </button>
+          {date && time && (
+            <a href={googleCalendarUrl(name || 'Client', date, time)} target="_blank" rel="noopener noreferrer"
+              className="ml-2 inline-block rounded-lg border border-saffron text-saffron font-semibold px-4 py-2">
+              Google Calendar-ல் சேர்
+            </a>
+          )}
           <p className="text-xs text-ink-soft mt-2">
             குறிப்பு: குறிப்பிட்ட நேரத்தில் தானாக WhatsApp நினைவூட்டல் அனுப்ப WhatsApp Business API தேவை (இன்னும் அமைக்கப்படவில்லை) — தற்போது இரு தரப்பினரும் இந்த நாள்காட்டி நினைவூட்டலைப் பயன்படுத்தலாம்.
           </p>
