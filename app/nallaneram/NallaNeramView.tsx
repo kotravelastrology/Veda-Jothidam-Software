@@ -48,7 +48,7 @@ export default function NallaNeramView() {
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [tab, setTab] = useState<'chog' | 'gowri' | 'hora' | 'kala'>('gowri');
+  const [tab, setTab] = useState<'chog' | 'gowri' | 'hora' | 'kala' | 'guna'>('gowri');
 
   const run = async () => {
     setLoading(true);
@@ -73,7 +73,7 @@ export default function NallaNeramView() {
       width="narrow"
       eyebrowFallback="Nalla Neram"
       title={'நல்ல நேரம்'}
-      source="ஆதாரம்: ஜோதிடப் பாடநூல், பாடம் 8 பஞ்சாங்கம் (தலைப்புப் பக்கம் ஸ்கேனில் இல்லை) — குளிகன் உதயம் ப.124, ராகு காலம், எமகண்டம், அர்த்தப் பிரகரணன் ப.125, காலன், மிருத்யு ப.126-127, கௌரி பஞ்சாங்கம் ப.127-128, ஓரை ப.128-130. சோகதியாவுக்கு இதில் ஆதாரம் இல்லை."
+      source="ஆதாரம்: ஜோதிடப் பாடநூல், பாடம் 8 பஞ்சாங்கம் (தலைப்புப் பக்கம் ஸ்கேனில் இல்லை) — குளிகன் உதயம் ப.124, ராகு காலம், எமகண்டம், அர்த்தப் பிரகரணன் ப.125, காலன், மிருத்யு ப.126-127, கௌரி பஞ்சாங்கம் ப.127-128, ஓரை ப.128-130, முக்குண வேளை ப.130. சோகதியாவுக்கு இதில் ஆதாரம் இல்லை."
       intro={<>
             கௌரி பஞ்சாங்கம் · ராகு காலம் முதலியன · சோகதியா · ஹோரை — சூரிய உதயம்/அஸ்தமனம் அடிப்படையில் 8+8 (ஹோரை 12+12) பகுதிகள்.
       </>}
@@ -144,7 +144,7 @@ export default function NallaNeramView() {
             </div>
           )}
           <div className="flex gap-1 mb-3 text-xs">
-            {([['gowri', 'கௌரி'], ['kala', 'ராகு காலம் முதலியன'], ['chog', 'சோகதியா'], ['hora', 'ஹோரை']] as const).map(([k, l]) => (
+            {([['gowri', 'கௌரி'], ['kala', 'ராகு காலம் முதலியன'], ['guna', 'முக்குண வேளை'], ['chog', 'சோகதியா'], ['hora', 'ஹோரை']] as const).map(([k, l]) => (
               <button key={k} onClick={() => setTab(k)}
                 className={`px-2 py-1 rounded ${tab === k ? 'bg-saffron text-ink' : 'bg-surface border border-line text-ink-soft'}`}>{l}</button>
             ))}
@@ -171,6 +171,13 @@ export default function NallaNeramView() {
                 நூலின் ப.127 எடுத்துக்காட்டு மட்டும் அதை இரண்டாம் பகுதியின் முடிவில் வைக்கிறது.
               </>
             )}
+            {tab === 'guna' && (
+              <>
+                <strong className="text-ink">முக்குண வேளை</strong> — சூரிய உதயம் முதல் 3¾ நாழிகைக்கு ஒன்றாக
+                தாமசம் · சாத்வீகம் · ராட்சசம் என்று சுழல்கிறது. திங்கள், வியாழன் சாத்வீகத்திலும், செவ்வாய், வெள்ளி
+                ராட்சசத்திலும், ஞாயிறு, புதன், சனி தாமசத்திலும் தொடங்குகின்றன (ப.130). இங்கே பகலும் இரவும் தலா 8 பகுதிகள்.
+              </>
+            )}
             {tab === 'chog' && (
               <>
                 <strong className="text-ink">சோகதியா</strong> — அதே 8+8 பிரிவு, ஆனால் ஒவ்வொரு
@@ -184,8 +191,8 @@ export default function NallaNeramView() {
                 <strong className="text-ink">ஹோரை</strong> — பகலும் இரவும் தலா 12 பகுதிகள்.
                 {result.context && <> {result.context.weekdayTa} கிழமையின் அதிபதி
                 {' '}{POINT_TA[result.context.weekdayLord] ?? result.context.weekdayLord} முதல் ஹோரையை ஆள்கிறது;</>}
-                {' '}அதிலிருந்து சனி · குரு · செவ்வாய் · சூரியன் · சுக்கிரன் · புதன் · சந்திரன் என்ற
-                கல்தேய (Chaldean) வரிசையில் தொடர்கிறது.
+                {' '}அதிலிருந்து சூரியன் · சுக்கிரன் · புதன் · சந்திரன் · சனி · குரு · செவ்வாய் என்ற
+                வரிசையில் தொடர்கிறது (ப.129). ஒவ்வொரு ஓரைக்கும் நூல் தரும் பயன்கள் அட்டவணைக்குக் கீழே உள்ளன (ப.130).
               </>
             )}
           </p>
@@ -232,15 +239,32 @@ export default function NallaNeramView() {
                 </tbody>
               </table>
             )}
+            {tab === 'guna' && result.guna && <>
+              <SlotTable title="பகல்" rows={result.guna.day} render={(r) => <span>{r.nameTa}</span>} />
+              <SlotTable title="இரவு" rows={result.guna.night} render={(r) => <span>{r.nameTa}</span>} />
+            </>}
             {tab === 'hora' && <>
               <SlotTable title="பகல்" rows={result.hora.day} render={(r) => (
-                <span className={Q_CLASS[r.quality]}>{POINT_TA[r.lord] ?? r.lord} <span className="text-ink-soft text-[10px]">{r.note}</span></span>
+                <span className={Q_CLASS[r.quality]}>{POINT_TA[r.lord] ?? r.lord}</span>
               )} />
               <SlotTable title="இரவு" rows={result.hora.night} render={(r) => (
                 <span className={Q_CLASS[r.quality]}>{POINT_TA[r.lord] ?? r.lord}</span>
               )} />
             </>}
           </div>
+          {tab === 'hora' && (
+            <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-xs border-t border-line pt-3">
+              {['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'].map((lord) => {
+                const h = result.hora.day.find((x: any) => x.lord === lord) ?? result.hora.night.find((x: any) => x.lord === lord);
+                return h ? (
+                  <div key={lord} className="contents">
+                    <dt className={`font-medium ${Q_CLASS[h.quality]}`}>{POINT_TA[lord]} ஓரை</dt>
+                    <dd className="text-ink-soft">{h.note}</dd>
+                  </div>
+                ) : null;
+              })}
+            </dl>
+          )}
         </div>
       )}
     </PageShell>

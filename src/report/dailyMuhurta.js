@@ -55,12 +55,28 @@ const WEEKDAY_LORD = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Sat
  * only if what is shown is what ran.
  */
 const PANCHANGAM_AYANAMSHA = 'Lahiri';
-const HORA_QUALITY = { Jupiter: 'good', Venus: 'good', Mercury: 'good', Moon: 'good', Sun: 'neutral', Saturn: 'bad', Mars: 'bad' };
+// Hora uses, panchangam textbook p.130 (8-4-11), in the book's words. Mars and Saturn horas carry
+// "சுபம் நீக்கவும்" / "சுப காரியங்களை நீக்கவும்" → 'bad'; the other five list only uses (with a few
+// "ஆகாது" for Moon and Mercury) → 'good'.
+const HORA_QUALITY = { Jupiter: 'good', Venus: 'good', Mercury: 'good', Moon: 'good', Sun: 'good', Saturn: 'bad', Mars: 'bad' };
 const HORA_NOTE = {
-  Sun: 'அரசு/அதிகாரப் பணி', Moon: 'பயணம், நீர்/விவசாயம்', Mars: 'வழக்கு/போட்டி (சுபம் தவிர்)',
-  Mercury: 'கல்வி, வியாபாரம்', Jupiter: 'அனைத்து சுப காரியங்களுக்கும் உத்தமம்', Venus: 'திருமணம், கலை',
-  Saturn: 'நிலம்/கடின உழைப்பு (சுபம் தவிர்)',
+  Sun: 'வேலைக்கு முயற்சி செய்ய, வேலையைப் பற்றிக் கவனிக்க, அதிகாரிகளைச் சந்திக்க, பெரியோர்கள் ஆதரவு பெற, மருந்துண்ண, சொத்து எழுதி வைக்க, அரசு உதவி பெற, பதவி ஏற்க உகந்தது.',
+  Moon: 'பிரயாணம் செய்ய, பாஸ்போர்ட் வாங்க, பெண் பார்க்க, வெள்ளி, முத்து ஆபரணங்கள் அணிய, பசு, கன்று வாங்க, வியாபாரம் செய்ய, சங்கீதம் போன்ற கலைகள் பயில உகந்தது. கல்வி புகட்ட நலம். புது வீடு கட்டலாகாது.',
+  Mars: 'மருந்துண்ண, அடுப்புகட்ட, பயன்படுத்த, அணைகட்ட, போர்க்கருவிகள், கூரிய ஆயுதங்கள் தயாரிக்க, போர் தொடங்க, கருத்தை மாற்றிப் பேச, பூமி சம்பந்தமான விவகாரங்களைப் பேச நலம். சூளைக்கு தீ மூட்ட நெருப்பு வேலை. இன்னும் மற்ற அழிவு வேலைகளுக்கு உகந்தது. கடன் தீர்க்க உகந்தது. மௌனம் நல்லது. சுபம் நீக்கவும்.',
+  Mercury: 'கடித வேலை செய்ய, தந்தி அனுப்ப, விலை பேச, மனுப்போட, புதிய கணக்கு ஆரம்பிக்க. சோதிடம், விஞ்ஞானம் ஆராய்ச்சியில் ஈடுபட, பரீட்சை எழுத, போட்டிப் பந்தயங்களில் பங்கு கொள்ள உகந்தது. தரகு வேலைக்குச் சிறந்தது, பெண் பார்க்க, பேச ஆகாது, நிலம் வாங்கலாகாது.',
+  Jupiter: 'பெரிய மனிதர்களைச் சந்திக்க, பொருளுதவி பெற, முதலீடு வைக்க, சேமிப்பு நிதியில் பணம் வைக்க, புத்தாடை உடுத்த, விதை விதைக்க, நாற்றுநட, எல்லா சுபகாரியங்களும் துவக்க உகந்தது. குரு உபதேசம் பெறச் சிறந்தது.',
+  Venus: 'பெண்களை நேசிக்க, சந்திக்க, ஆபரணம் அணிய, வாகனம், பசு, கன்று வாங்க, கலை பயில, விருந்துண்ண, விவாகம் பேச, வீரிய விருத்திக்கு மருந்துண்ண, பொருள் சேர்க்க, கடன் வசூல் செய்ய, சுப காரியங்களில் ஈடுபட, அரங்கேற்றத்திற்கும் உகந்தவை.',
+  Saturn: 'நிலம் உழ, எருப்போட, இரும்பு சாமான்கள் வாங்க, மின்சாரத்தில் இயங்கும் இயந்திரத் தொழில் ஆரம்பிக்க, காடு குத்தகை எடுக்க உகந்தது. சுப காரியங்களை நீக்கவும், பிரயாணம் ஆகாது.',
 };
+
+// Mukkuna vela, p.130 (8-4-12): sixteen 3¾-nāḻikai parts from sunrise, cycling தாமசம் → சாத்வீகம்
+// → ராட்சசம். Monday and Thursday begin with சாத்வீகம், Tuesday and Friday with ராட்சசம், Sunday,
+// Wednesday and Saturday with தாமசம் (the book's text and every column of its table). The table
+// runs 0-60 nāḻikai, 8 parts by day and 8 by night for a 6.00 sunrise and sunset; here the day
+// and the night are each cut in eight by their real lengths, as for the other tables (p.126).
+const GUNA_CYCLE = ['thamasam', 'sathvikam', 'rajasam'];
+const GUNA_TA = { thamasam: 'தாமசம்', sathvikam: 'சாத்வீகம்', rajasam: 'ராட்சசம்' };
+const GUNA_DAY_START = [0, 1, 2, 0, 1, 2, 0];
 
 // ── Panchaka (Moon in the last 5 nakshatras) ───────────────────────────
 const PANCHAK_NAKS = new Set([22, 23, 24, 25, 26]); // Dhanishtha..Revati
@@ -206,6 +222,7 @@ function calculateDailyMuhurta(q) {
 
   const chogMap = (name) => ({ name, nameTa: CHOGHADIYA_TA[name], lord: CHOGHADIYA_LORD[name], quality: CHOGHADIYA_QUALITY[name] });
   const gowriMap = (g) => ({ gowri: g, nameTa: GOWRI_TA[g], auspicious: GOWRI_AUSPICIOUS[g] });
+  const gunaMap = (g) => ({ guna: g, nameTa: GUNA_TA[g] });
   const horaMap = (lord) => ({ lord, quality: HORA_QUALITY[lord], note: HORA_NOTE[lord] });
 
   // Hōra starts at the weekday lord, then successive hōras in Chaldean order.
@@ -254,6 +271,10 @@ function calculateDailyMuhurta(q) {
       night: buildEqual(ssHr, nsrHr, 8, 0, GOWRI_TABLE[wd].night, gowriMap, 'night'),
     },
     kala: kalaWindows(srHr, ssHr, nsrHr, wd),
+    guna: {
+      day: buildEqual(srHr, ssHr, 8, GUNA_DAY_START[wd], GUNA_CYCLE, gunaMap, 'day'),
+      night: buildEqual(ssHr, nsrHr, 8, (GUNA_DAY_START[wd] + 8) % 3, GUNA_CYCLE, gunaMap, 'night'),
+    },
     hora: {
       day: buildEqual(srHr, ssHr, 12, horaStartIdx, CHALDEAN, horaMap, 'day'),
       night: buildEqual(ssHr, nsrHr, 12, (horaStartIdx + 12) % 7, CHALDEAN, horaMap, 'night'),
@@ -261,4 +282,4 @@ function calculateDailyMuhurta(q) {
   };
 }
 
-module.exports = { calculateDailyMuhurta, kalaWindows, KALA_EIGHTHS, YAMAGANDAM_NIGHT_EIGHTHS, GULIKAN_UDAYAM_NAZHIKA };
+module.exports = { calculateDailyMuhurta, kalaWindows, GUNA_DAY_START, GUNA_CYCLE, KALA_EIGHTHS, YAMAGANDAM_NIGHT_EIGHTHS, GULIKAN_UDAYAM_NAZHIKA };

@@ -96,3 +96,18 @@ console.log(JSON.stringify({ panchakaExtrasPass: true }, null, 2));
   // a real day carries the block
   assert.ok(/^\d\d:\d\d$/.test(r.kala.rahu.from) && /^\d\d:\d\d$/.test(r.kala.gulikanUdayam.night.at));
 }
+
+// Mukkuna vela, p.130: the book's 16-row table, columns Sunday..Saturday (T தாமசம், S சாத்வீகம், R ராட்சசம்)
+{
+  const book = {
+    0: 'TSRTSRTSRTSRTSRT', 1: 'SRTSRTSRTSRTSRTS', 2: 'RTSRTSRTSRTSRTSR', 3: 'TSRTSRTSRTSRTSRT',
+    4: 'SRTSRTSRTSRTSRTS', 5: 'RTSRTSRTSRTSRTSR', 6: 'TSRTSRTSRTSRTSRT',
+  };
+  const code = { thamasam: 'T', sathvikam: 'S', rajasam: 'R' };
+  for (let d = 6; d <= 12; d++) {
+    const x = calculateDailyMuhurta({ year: 2026, month: 9, day: d, latitude: 13.0827, longitude: 80.2707, utcOffsetMinutes: 330 });
+    const got = [...x.guna.day, ...x.guna.night].map((s) => code[s.guna]).join('');
+    assert.equal(got, book[x.weekday], `guna weekday ${x.weekday}`);
+  }
+  assert.ok(r.hora.day.every((h) => typeof h.note === 'string' && h.note.length > 0));
+}

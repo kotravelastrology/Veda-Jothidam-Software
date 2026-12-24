@@ -168,5 +168,11 @@
  "{0}-ஆம் பகுதி": "part {0}",
  "-ஆம் பகுதி": " (part)",
  "குளிகன் உதயம்": "Gulika udaya",
- "பகல் {0} நாழிகை · இரவு {1} நாழிகை": "day {0} nazhika · night {1} nazhika"
+ "பகல் {0} நாழிகை · இரவு {1} நாழிகை": "day {0} nazhika · night {1} nazhika",
+ "{0} ஓரை": "{0} hora",
+ "ஓரை": "hora",
+ "முக்குண வேளை": "Three-guna vela",
+ "அதிலிருந்து சூரியன் · சுக்கிரன் · புதன் · சந்திரன் · சனி · குரு · செவ்வாய் என்ற வரிசையில் தொடர்கிறது (ப.129). ஒவ்வொரு ஓரைக்கும் நூல் தரும் பயன்கள் அட்டவணைக்குக் கீழே உள்ளன (ப.130).": "from there it runs Sun · Venus · Mercury · Moon · Saturn · Jupiter · Mars (p.129). The uses the book gives for each hora are below the table (p.130).",
+ "ஆதாரம்: ஜோதிடப் பாடநூல், பாடம் 8 பஞ்சாங்கம் (தலைப்புப் பக்கம் ஸ்கேனில் இல்லை) — குளிகன் உதயம் ப.124, ராகு காலம், எமகண்டம், அர்த்தப் பிரகரணன் ப.125, காலன், மிருத்யு ப.126-127, கௌரி பஞ்சாங்கம் ப.127-128, ஓரை ப.128-130, முக்குண வேளை ப.130. சோகதியாவுக்கு இதில் ஆதாரம் இல்லை.": "Source: an astrology textbook, lesson 8 Panchangam (the title page is not in the scan) — Gulika udaya p.124; Rahu kalam, Yamagandam, Ardha-prahara p.125; Kala, Mrityu pp.126-127; Gowri panchangam pp.127-128; hora pp.128-130; three-guna vela p.130. It gives no source for Choghadiya.",
+ "— சூரிய உதயம் முதல் 3¾ நாழிகைக்கு ஒன்றாக தாமசம் · சாத்வீகம் · ராட்சசம் என்று சுழல்கிறது. திங்கள், வியாழன் சாத்வீகத்திலும், செவ்வாய், வெள்ளி ராட்சசத்திலும், ஞாயிறு, புதன், சனி தாமசத்திலும் தொடங்குகின்றன (ப.130). இங்கே பகலும் இரவும் தலா 8 பகுதிகள்.": "— from sunrise, one every 3¾ nazhika, it cycles Tamasa · Sattvika · Rajasa. Monday and Thursday begin with Sattvika, Tuesday and Friday with Rajasa, Sunday, Wednesday and Saturday with Tamasa (p.130). Here the day and the night are 8 parts each."
 }
