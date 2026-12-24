@@ -12,7 +12,8 @@ const { julianDay } = require('@swisseph/node');
 const { sunriseJulianDay, sunsetJulianDay, sunMoonLongitudes } = require('../ephemeris/siderealPositions');
 const { siderealAscendant } = require('../ephemeris/swissEphemeris');
 const { formatOffset, formatLatitude, formatLongitude } = require('./matchParties');
-const { WEEKDAY_TA } = require('../sources/tamilNames');
+const { WEEKDAY_TA, NAKSHATRA_TA, YOGA_TA, tithiTa } = require('../sources/tamilNames');
+const TP = require('../panchangam/tirukanitaPanchangam');
 
 // ── Choghaḍiyā ──────────────────────────────────────────────────────────
 const CHOGHADIYA_CYCLE = ['Udveg', 'Chal', 'Labh', 'Amrit', 'Kaal', 'Shubh', 'Rog'];
@@ -158,6 +159,74 @@ const PANCHAKA_RAHITAM = {
   0: { ta: 'நிஷ்பஞ்சகம் (அமிர்த)', ok: true, effect: 'தோஷமற்ற மிகத் தூய்மையான முகூர்த்தம்' },
 };
 
+// ── The panchangam textbook, lesson 8, pp.116-118 (its title page is not in the scan) ──
+/**
+ * Netram, Jeevan and the Vivaha chakra (8-2-2, 8-2-3, pp.116-117): count the nakshatras from the Sun's to the Moon's at
+ * sunrise (the Sun's own counts as 1; the book's example: Sun in Karthigai, Moon in Rohini = 2). Index = count - 1:
+ * [netram, jeevan, direction], copied cell by cell from the p.117 table (counts 10 and 19 have jeevan 0 as printed).
+ */
+const NETRA_JEEVAN = [
+  [0, 0, 'நடு'], [0, 0, 'நடு'], [0, 0.5, 'கிழக்கு'], [0, 0.5, 'கிழக்கு'], [1, 0.5, 'கிழக்கு'],
+  [1, 0.5, 'தென்கிழக்கு'], [1, 0.5, 'தென்கிழக்கு'], [1, 0.5, 'தென்கிழக்கு'], [2, 0.5, 'தெற்கு'], [2, 0, 'தெற்கு'],
+  [2, 1, 'தெற்கு'], [2, 1, 'தென்மேற்கு'], [2, 1, 'தென்மேற்கு'], [2, 1, 'தென்மேற்கு'], [2, 1, 'மேற்கு'],
+  [2, 1, 'மேற்கு'], [2, 1, 'மேற்கு'], [2, 1, 'வடமேற்கு'], [2, 0, 'வடமேற்கு'], [2, 0.5, 'வடமேற்கு'],
+  [1, 0.5, 'வடக்கு'], [1, 0.5, 'வடக்கு'], [1, 0.5, 'வடக்கு'], [1, 0.5, 'வடகிழக்கு'], [0, 0.5, 'வடகிழக்கு'],
+  [0, 0.5, 'வடகிழக்கு'], [0, 0, 'நடு'],
+];
+/** The book names only these three pairs (p.116); any other pair is shown without a grade. */
+const NETRA_JEEVAN_GRADE = { '2-1': 'உத்தமம்', '1-0.5': 'மத்திமம்', '0-0': 'அதமம்' };
+/** p.117: "நடு, மேற்கு, தெற்கு, தென்கிழக்கு, வடமேற்கு என்று குறிப்பிடப்பட்டிருக்கும் நாட்களில் திருமணம் நடைபெறுவது தவிர்க்கப்பட வேண்டும்." */
+const VIVAHA_AVOID = new Set(['நடு', 'மேற்கு', 'தெற்கு', 'தென்கிழக்கு', 'வடமேற்கு']);
+/** Vara soolai (8-2-6, p.118), by weekday (0 = Sunday): the direction not to travel in, and the book's remedy to take before going. */
+const VARA_SOOLAI = [
+  { direction: 'மேற்கு', remedy: 'வெல்லம்' }, { direction: 'கிழக்கு', remedy: 'தயிர்' }, { direction: 'வடக்கு', remedy: 'பால்' },
+  { direction: 'வடக்கு', remedy: 'பால்' }, { direction: 'தெற்கு', remedy: 'எண்ணெய்' }, { direction: 'மேற்கு', remedy: 'வெல்லம்' },
+  { direction: 'கிழக்கு', remedy: 'தயிர்' },
+];
+/** nāḻikai.vināḍi after `fromJd` ("02 நா 38 வி" in the book). */
+const nazhikaOf = (jd, fromJd) => {
+  const v = Math.round((jd - fromJd) * 60 * 60);
+  const n = Math.floor(Math.abs(v) / 60);
+  return `${v < 0 ? '-' : ''}${String(n).padStart(2, '0')}.${String(Math.abs(v) % 60).padStart(2, '0')}`;
+};
+/** Every limb of one kind that runs at some time between two sunrises. */
+function limbsBetween(fn, fromJd, toJd) {
+  const out = [];
+  let w = TP.findLimbWindow(fn, fromJd, PANCHANGAM_AYANAMSHA);
+  out.push(w);
+  while (w.endJulianDay < toJd) {
+    w = TP.findLimbWindow(fn, w.endJulianDay + 1e-6, PANCHANGAM_AYANAMSHA);
+    out.push(w);
+  }
+  return out;
+}
+/**
+ * Avamagam and Tiridina spirik (p.116): more than two of a tithi, nakshatra or yoga in one day (sunrise to sunrise) is
+ * avamagam; one of them running on three days together is tiridina spirik, that is, it holds across two sunrises
+ * (the book's Poorattathi: from 54.03 on Vaikasi 21, all of the 22nd, to 00.45 on the 23rd). Auspicious acts are avoided
+ * on both (p.116).
+ */
+function limbAnomalies(sunrises, off) {
+  const [srPrev, sr, srNext, srNext2] = sunrises;
+  const KINDS = [
+    ['tithi', 'திதி', TP.tithiIndexAt, (i) => { const t = tithiTa(i); return `${t.paksha} ${t.name}`; }],
+    ['nakshatra', 'நட்சத்திரம்', TP.nakshatraIndexAt, (i) => NAKSHATRA_TA[i]],
+    ['yoga', 'யோகம்', TP.yogaIndexAt, (i) => YOGA_TA[i]],
+  ];
+  return KINDS.map(([key, kindTa, fn, nameOf]) => {
+    const limbs = limbsBetween(fn, sr, srNext).map((w) => ({
+      index: w.index,
+      nameTa: nameOf(w.index),
+      startLocal: TP.formatLocalDateTime(w.startJulianDay, off),
+      endLocal: TP.formatLocalDateTime(w.endJulianDay, off),
+      endNazhika: w.endJulianDay < srNext ? nazhikaOf(w.endJulianDay, sr) : null,
+      sunrisesCrossed: [srPrev, sr, srNext, srNext2].filter((s) => w.startJulianDay < s && s < w.endJulianDay).length,
+    }));
+    const tiridina = limbs.find((l) => l.sunrisesCrossed >= 2) || null;
+    return { key, kindTa, limbs, avamagam: limbs.length > 2, tiridina: tiridina && tiridina.nameTa };
+  });
+}
+
 const toLocalHr = (jd, offMin) => ((((jd - 2440587.5) * 86400000 + offMin * 60000) % 86400000) + 86400000) % 86400000 / 3600000;
 /**
  * Rounds to whole minutes *first*, then splits into hours and minutes.
@@ -275,6 +344,27 @@ function calculateDailyMuhurta(q) {
       day: buildEqual(srHr, ssHr, 8, GUNA_DAY_START[wd], GUNA_CYCLE, gunaMap, 'day'),
       night: buildEqual(ssHr, nsrHr, 8, (GUNA_DAY_START[wd] + 8) % 3, GUNA_CYCLE, gunaMap, 'night'),
     },
+    textbookDay: (() => {
+      const sunNak = Math.floor(norm(sunLongitude) / (360 / 27)) % 27;
+      const count = ((moonNak - sunNak + 27) % 27) + 1;
+      const [netram, jeevan, vivahaDirection] = NETRA_JEEVAN[count - 1];
+      const ahasNazhika = (ssHr - srHr) * 2.5;
+      const srPrev = sunriseJulianDay(jdMid - 1, q.latitude, q.longitude);
+      const srNext2 = sunriseJulianDay(nextSunrise + 0.5, q.latitude, q.longitude);
+      const limbs = limbAnomalies([srPrev, sunrise, nextSunrise, srNext2], off);
+      return {
+        sunNakshatraTa: NAKSHATRA_TA[sunNak],
+        moonNakshatraTa: NAKSHATRA_TA[moonNak],
+        count, netram, jeevan,
+        grade: NETRA_JEEVAN_GRADE[`${netram}-${jeevan}`] || null,
+        vivahaDirection,
+        vivahaAvoid: VIVAHA_AVOID.has(vivahaDirection),
+        varaSoolai: VARA_SOOLAI[wd],
+        ahas: (() => { const v = Math.round(ahasNazhika * 60); return `${Math.floor(v / 60)}.${String(v % 60).padStart(2, '0')}`; })(),
+        limbs,
+        avoidAuspicious: limbs.some((l) => l.avamagam || l.tiridina),
+      };
+    })(),
     hora: {
       day: buildEqual(srHr, ssHr, 12, horaStartIdx, CHALDEAN, horaMap, 'day'),
       night: buildEqual(ssHr, nsrHr, 12, (horaStartIdx + 12) % 7, CHALDEAN, horaMap, 'night'),
@@ -282,4 +372,4 @@ function calculateDailyMuhurta(q) {
   };
 }
 
-module.exports = { calculateDailyMuhurta, kalaWindows, GUNA_DAY_START, GUNA_CYCLE, KALA_EIGHTHS, YAMAGANDAM_NIGHT_EIGHTHS, GULIKAN_UDAYAM_NAZHIKA };
+module.exports = { calculateDailyMuhurta, NETRA_JEEVAN, VARA_SOOLAI, kalaWindows, GUNA_DAY_START, GUNA_CYCLE, KALA_EIGHTHS, YAMAGANDAM_NIGHT_EIGHTHS, GULIKAN_UDAYAM_NAZHIKA };

@@ -111,3 +111,34 @@ console.log(JSON.stringify({ panchakaExtrasPass: true }, null, 2));
   }
   assert.ok(r.hora.day.every((h) => typeof h.note === 'string' && h.note.length > 0));
 }
+
+// Lesson 8-2, pp.116-118: the book's own example days (its panchangam is for Salem; Vikruti year, 2010)
+{
+  const { NETRA_JEEVAN, VARA_SOOLAI } = require('./src/report/dailyMuhurta');
+  const salem = (y, m, d) => calculateDailyMuhurta({ year: y, month: m, day: d, latitude: 11.65, longitude: 78.16, utcOffsetMinutes: 330 }).textbookDay;
+  // the p.117 table: 27 rows, directions in threes from count 3, both ends நடு
+  assert.equal(NETRA_JEEVAN.length, 27);
+  // every row, as printed: netram and jeevan (H = ½), then the direction
+  const P117 = '00நடு 00நடு 0Hகி 0Hகி 1Hகி 1Hதெகி 1Hதெகி 1Hதெகி 2Hதெ 20தெ 21தெ 21தெமே 21தெமே 21தெமே 21மே 21மே 21மே 21வமே 20வமே 2Hவமே 1Hவ 1Hவ 1Hவ 1Hவகி 0Hவகி 0Hவகி 00நடு'.split(' ');
+  const ABBR = { நடு: 'நடு', கி: 'கிழக்கு', தெகி: 'தென்கிழக்கு', தெ: 'தெற்கு', தெமே: 'தென்மேற்கு', மே: 'மேற்கு', வமே: 'வடமேற்கு', வ: 'வடக்கு', வகி: 'வடகிழக்கு' };
+  P117.forEach((c, i) => assert.deepEqual(NETRA_JEEVAN[i], [Number(c[0]), c[1] === 'H' ? 0.5 : Number(c[1]), ABBR[c.slice(2)]], `p.117 row ${i + 1}`));
+  assert.deepEqual(NETRA_JEEVAN[9], [2, 0, 'தெற்கு']);
+  assert.deepEqual(NETRA_JEEVAN[18], [2, 0, 'வடமேற்கு']);
+  assert.deepEqual([NETRA_JEEVAN[0][2], NETRA_JEEVAN[1][2], NETRA_JEEVAN[26][2]], ['நடு', 'நடு', 'நடு']);
+  // p.118 table: east Mon, Sat · west Sun, Fri · north Tue, Wed · south Thu
+  assert.deepEqual(VARA_SOOLAI.map((v) => v.direction), ['மேற்கு', 'கிழக்கு', 'வடக்கு', 'வடக்கு', 'தெற்கு', 'மேற்கு', 'கிழக்கு']);
+  // p.117 example, Vaikasi 1 (15-5-2010): Sun in Karthigai, Moon in Rohini = 2 -> netram 0, jeevan 0, நடு
+  const v1 = salem(2010, 5, 15);
+  assert.equal(v1.count, 2);
+  assert.deepEqual([v1.netram, v1.jeevan, v1.vivahaDirection, v1.vivahaAvoid], [0, 0, 'நடு', true]);
+  // p.116 avamagam: 14-6-2010 Thiruvathirai to 02.38, Punarpoosam to 58.03, then Poosam — three nakshatras in one day
+  const av = salem(2010, 6, 14).limbs.find((l) => l.key === 'nakshatra');
+  assert.equal(av.avamagam, true);
+  assert.deepEqual(av.limbs.map((l) => l.nameTa), ['திருவாதிரை', 'புனர்பூசம்', 'பூசம்']);
+  // p.116 tiridina spirik: Poorattathi from 54.03 on Vaikasi 21 (4-6-2010), all of the 22nd, to 00.45 on the 23rd
+  for (const d of [4, 5, 6]) assert.equal(salem(2010, 6, d).limbs.find((l) => l.key === 'nakshatra').tiridina, 'பூரட்டாதி', `tiridina ${d}`);
+  assert.equal(salem(2010, 6, 7).limbs.find((l) => l.key === 'nakshatra').tiridina, null);
+  // p.118: Vaikasi 21 is a Friday, its soolai west
+  assert.equal(salem(2010, 6, 4).varaSoolai.direction, 'மேற்கு');
+}
+console.log('daily muhurta: textbook day notes ok');

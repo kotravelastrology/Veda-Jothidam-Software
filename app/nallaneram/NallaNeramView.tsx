@@ -73,7 +73,7 @@ export default function NallaNeramView() {
       width="narrow"
       eyebrowFallback="Nalla Neram"
       title={'நல்ல நேரம்'}
-      source="ஆதாரம்: ஜோதிடப் பாடநூல், பாடம் 8 பஞ்சாங்கம் (தலைப்புப் பக்கம் ஸ்கேனில் இல்லை) — குளிகன் உதயம் ப.124, ராகு காலம், எமகண்டம், அர்த்தப் பிரகரணன் ப.125, காலன், மிருத்யு ப.126-127, கௌரி பஞ்சாங்கம் ப.127-128, ஓரை ப.128-130, முக்குண வேளை ப.130. சோகதியாவுக்கு இதில் ஆதாரம் இல்லை."
+      source="ஆதாரம்: ஜோதிடப் பாடநூல், பாடம் 8 பஞ்சாங்கம் (தலைப்புப் பக்கம் ஸ்கேனில் இல்லை) — அவமாகம், திரிதின ஸ்பிரிக் ப.116, நேத்திரம்–ஜீவன், விவாகச் சக்கரம் ப.116-117, அகஸ் ப.117, வார சூலை ப.118, குளிகன் உதயம் ப.124, ராகு காலம், எமகண்டம், அர்த்தப் பிரகரணன் ப.125, காலன், மிருத்யு ப.126-127, கௌரி பஞ்சாங்கம் ப.127-128, ஓரை ப.128-130, முக்குண வேளை ப.130. சோகதியாவுக்கு இதில் ஆதாரம் இல்லை."
       intro={<>
             கௌரி பஞ்சாங்கம் · ராகு காலம் முதலியன · சோகதியா · ஹோரை — சூரிய உதயம்/அஸ்தமனம் அடிப்படையில் 8+8 (ஹோரை 12+12) பகுதிகள்.
       </>}
@@ -143,6 +143,50 @@ export default function NallaNeramView() {
               </div>
             </div>
           )}
+          {result.textbookDay && (() => {
+            const t = result.textbookDay;
+            const half = (v: number) => (v === 0.5 ? '½' : String(v));
+            return (
+              <div className="mb-4 border border-line rounded-lg p-3 text-sm">
+                <p className="text-xs font-semibold text-ink-soft mb-2">அன்றைய நாள் (பாடம் 8-2, ப.116-118)</p>
+                <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-xs">
+                  <dt className="text-ink-soft">நேத்திரம் – ஜீவன்</dt>
+                  <dd>
+                    <span className="font-medium">{t.netram} – {half(t.jeevan)}</span>{t.grade && <> = {t.grade}</>}
+                    <span className="text-ink-soft"> · சூரியன் {t.sunNakshatraTa} முதல் சந்திரன் {t.moonNakshatraTa} வரை {t.count}</span>
+                  </dd>
+                  <dt className="text-ink-soft">விவாகச் சக்கரம்</dt>
+                  <dd className={t.vivahaAvoid ? 'text-rose' : ''}>
+                    {t.vivahaDirection}{t.vivahaAvoid && <> — இந்த நாளில் திருமணம் நடைபெறுவது தவிர்க்கப்பட வேண்டும் (ப.117)</>}
+                  </dd>
+                  <dt className="text-ink-soft">வார சூலை</dt>
+                  <dd>
+                    {t.varaSoolai.direction}
+                    <span className="text-ink-soft"> · தவிர்க்க முடியாமல் பயணம் செய்தால் பரிகாரம்: {t.varaSoolai.remedy} அருந்திவிட்டுச் செல்ல (ப.118)</span>
+                  </dd>
+                  <dt className="text-ink-soft">அகஸ்</dt>
+                  <dd>{t.ahas} நாழிகை <span className="text-ink-soft">(உதயம் முதல் அஸ்தமனம் வரை; ஒரு மணிக்கு 2½ நாழிகை, ப.117)</span></dd>
+                  {t.limbs.map((l: any) => (
+                    <div key={l.key} className="contents">
+                      <dt className="text-ink-soft">{l.kindTa}</dt>
+                      <dd className={l.avamagam || l.tiridina ? 'text-rose' : ''}>
+                        {l.limbs.map((x: any) => `${x.nameTa}${x.endNazhika ? ` ${x.endNazhika} நாழிகை வரை` : ''}`).join(' · ')}
+                        {l.avamagam && <> — அவமாகம்</>}
+                        {l.tiridina && <> — {l.tiridina}: திரிதின ஸ்பிரிக்</>}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                {t.avoidAuspicious && (
+                  <p className="text-xs text-rose mt-2">அவமாகம் மற்றும் திரிதின ஸ்பிரிக் நாட்களில் சுபகாரியங்கள் தவிர்க்கப்பட வேண்டும் (ப.116).</p>
+                )}
+                <p className="text-[11px] text-ink-soft mt-2">
+                  ஒரே நாளில் இரண்டுக்கு மேற்பட்ட திதி, நட்சத்திரம், யோகம் நடப்பில் இருப்பது அவமாகம்; ஒன்று மூன்று நாட்கள் தொடர்ந்து
+                  நடப்பில் இருப்பது திரிதின ஸ்பிரிக் (ப.116). நாழிகை சூரிய உதயத்திலிருந்து (நாழிகை.விநாடி).
+                </p>
+              </div>
+            );
+          })()}
           <div className="flex gap-1 mb-3 text-xs">
             {([['gowri', 'கௌரி'], ['kala', 'ராகு காலம் முதலியன'], ['guna', 'முக்குண வேளை'], ['chog', 'சோகதியா'], ['hora', 'ஹோரை']] as const).map(([k, l]) => (
               <button key={k} onClick={() => setTab(k)}
