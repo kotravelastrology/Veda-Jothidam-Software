@@ -85,6 +85,50 @@ const NAK_KARMA = [
 ];
 const NAK_KARMA_BY_INDEX = (() => { const a = new Array(27); for (const c of NAK_KARMA) for (const n of c.naks) a[n] = c; return a; })();
 
+// ── Rahu kalam and the other day-eighths (panchangam textbook, pāṭam 8, pp.124-127) ──
+// The book tabulates each as a start in nāḻikai for a 6:00 sunrise and a 30-nāḻikai day,
+// each 3¾ nāḻikai (one eighth) long, and says on p.126 to rescale by the day's real length
+// (its worked example, Friday 4.6.2010, divides the day by 8). Index = eighth of the day
+// (0-7) at which the window starts; Sunday first.
+//   Rahu kalam p.125: 26¼ 3¾ 22½ 15 18¾ 11¼ 7½      (same as src/panchangam/kalams.js)
+//   Yamagandam p.125, day: 15 11¼ 7½ 3¾ 0 22½ 18¾  (same as kalams.js); night from 6 p.m.
+//   Ardha-prakaranan p.125: 11¼ 7½ 3¾ 0 22½ 18¾ 15
+//   Kalan p.126: 0 22½ 18¾ 15 11¼ 7½ 3¾
+//   Mrityu p.126: 7½ 3¾ 0 22½ 18¾ 15 11¼  (Sunday is printed 07¼; its clock time 9.00 a.m. and
+//     its end 11¼ give 7½)
+const KALA_EIGHTHS = {
+  rahu: [7, 1, 6, 4, 5, 3, 2],
+  yamagandam: [4, 3, 2, 1, 0, 6, 5],
+  ardhaPrakaranan: [3, 2, 1, 0, 6, 5, 4],
+  kalan: [0, 6, 5, 4, 3, 2, 1],
+  mrityu: [2, 1, 0, 6, 5, 4, 3],
+};
+// Yamagandam at night, p.125 (clock times from a 6 p.m. sunset): 6.00 p.m., 3.00 a.m., 1.30, 12.00,
+// 10.30 p.m., 9.00, 7.30 → eighths of the night.
+const YAMAGANDAM_NIGHT_EIGHTHS = [0, 6, 5, 4, 3, 2, 1];
+// Gulikan udayam, p.124: a moment, not a window, in nāḻikai from sunrise (day) and sunset (night).
+// Printed clock misprints there (Wednesday day "11-36 P.M.", Saturday night "01-36 P.M.") do not
+// change the nāḻikai. The book's own worked example on p.127 (Friday) puts the udayam at the end
+// of the second eighth instead (9.08 for a 94-minute eighth), not at 6 nāḻikai.
+const GULIKAN_UDAYAM_NAZHIKA = { day: [26, 22, 18, 14, 10, 6, 2], night: [10, 6, 2, 26, 22, 18, 14] };
+
+/** The windows and the Gulikan moment for one weekday, from local sunrise/sunset/next-sunrise hours. */
+function kalaWindows(srHr, ssHr, nsrHr, wd) {
+  const day = (ssHr - srHr) / 8;
+  const night = (nsrHr - ssHr) / 8;
+  const win = (from, eighth, span) => ({ eighth: eighth + 1, from: fmtHr(from + eighth * span), to: fmtHr(from + (eighth + 1) * span) });
+  const out = {};
+  for (const [k, row] of Object.entries(KALA_EIGHTHS)) out[k] = win(srHr, row[wd], day);
+  out.yamagandamNight = win(ssHr, YAMAGANDAM_NIGHT_EIGHTHS[wd], night);
+  const gd = GULIKAN_UDAYAM_NAZHIKA.day[wd];
+  const gn = GULIKAN_UDAYAM_NAZHIKA.night[wd];
+  out.gulikanUdayam = {
+    day: { nazhika: gd, at: fmtHr(srHr + (gd / 30) * (ssHr - srHr)) },
+    night: { nazhika: gn, at: fmtHr(ssHr + (gn / 30) * (nsrHr - ssHr)) },
+  };
+  return out;
+}
+
 // ── Panchaka Rahitam (Muhurta Chintamani lagna-shuddhi remainder) ──────
 const PANCHAKA_RAHITAM = {
   1: { ta: 'மிருத்யு பஞ்சகம்', ok: false, effect: 'மரண பயம், பெரும் ஆபத்து' },
@@ -209,6 +253,7 @@ function calculateDailyMuhurta(q) {
       day: buildEqual(srHr, ssHr, 8, 0, GOWRI_TABLE[wd].day, gowriMap, 'day'),
       night: buildEqual(ssHr, nsrHr, 8, 0, GOWRI_TABLE[wd].night, gowriMap, 'night'),
     },
+    kala: kalaWindows(srHr, ssHr, nsrHr, wd),
     hora: {
       day: buildEqual(srHr, ssHr, 12, horaStartIdx, CHALDEAN, horaMap, 'day'),
       night: buildEqual(ssHr, nsrHr, 12, (horaStartIdx + 12) % 7, CHALDEAN, horaMap, 'night'),
@@ -216,4 +261,4 @@ function calculateDailyMuhurta(q) {
   };
 }
 
-module.exports = { calculateDailyMuhurta };
+module.exports = { calculateDailyMuhurta, kalaWindows, KALA_EIGHTHS, YAMAGANDAM_NIGHT_EIGHTHS, GULIKAN_UDAYAM_NAZHIKA };

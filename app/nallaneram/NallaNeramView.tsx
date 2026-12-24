@@ -48,7 +48,7 @@ export default function NallaNeramView() {
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [tab, setTab] = useState<'chog' | 'gowri' | 'hora'>('gowri');
+  const [tab, setTab] = useState<'chog' | 'gowri' | 'hora' | 'kala'>('gowri');
 
   const run = async () => {
     setLoading(true);
@@ -73,9 +73,9 @@ export default function NallaNeramView() {
       width="narrow"
       eyebrowFallback="Nalla Neram"
       title={'நல்ல நேரம்'}
-      source="ஆதாரம்: ஜோதிடப் பாடநூல், பாடம் 8 பஞ்சாங்கம் (தலைப்புப் பக்கம் ஸ்கேனில் இல்லை) — கௌரி பஞ்சாங்கம் ப.127-128, ஓரை ப.128-130. சோகதியாவுக்கு இதில் ஆதாரம் இல்லை."
+      source="ஆதாரம்: ஜோதிடப் பாடநூல், பாடம் 8 பஞ்சாங்கம் (தலைப்புப் பக்கம் ஸ்கேனில் இல்லை) — குளிகன் உதயம் ப.124, ராகு காலம், எமகண்டம், அர்த்தப் பிரகரணன் ப.125, காலன், மிருத்யு ப.126-127, கௌரி பஞ்சாங்கம் ப.127-128, ஓரை ப.128-130. சோகதியாவுக்கு இதில் ஆதாரம் இல்லை."
       intro={<>
-            கௌரி பஞ்சாங்கம் · சோகதியா · ஹோரை — சூரிய உதயம்/அஸ்தமனம் அடிப்படையில் 8+8 (ஹோரை 12+12) பகுதிகள்.
+            கௌரி பஞ்சாங்கம் · ராகு காலம் முதலியன · சோகதியா · ஹோரை — சூரிய உதயம்/அஸ்தமனம் அடிப்படையில் 8+8 (ஹோரை 12+12) பகுதிகள்.
       </>}
     >
 
@@ -144,7 +144,7 @@ export default function NallaNeramView() {
             </div>
           )}
           <div className="flex gap-1 mb-3 text-xs">
-            {([['gowri', 'கௌரி'], ['chog', 'சோகதியா'], ['hora', 'ஹோரை']] as const).map(([k, l]) => (
+            {([['gowri', 'கௌரி'], ['kala', 'ராகு காலம் முதலியன'], ['chog', 'சோகதியா'], ['hora', 'ஹோரை']] as const).map(([k, l]) => (
               <button key={k} onClick={() => setTab(k)}
                 className={`px-2 py-1 rounded ${tab === k ? 'bg-saffron text-ink' : 'bg-surface border border-line text-ink-soft'}`}>{l}</button>
             ))}
@@ -160,6 +160,15 @@ export default function NallaNeramView() {
                 ஒன்றைத் தருகிறது. இவற்றுள் உத்தி, அமுதம், இலாபம், தனம், சுகம் நல்லவை.
                 {result.context && <> ஒவ்வொரு கிழமைக்கும் நூல் தனி வரிசையைத் தருகிறது; இந்த {result.context.weekdayTa} அன்றைய வரிசையே
                 இங்குள்ளது — எனவே வேறு கிழமையில் இதே நேரம் வேறு பெயரைப் பெறும்.</>}
+              </>
+            )}
+            {tab === 'kala' && (
+              <>
+                <strong className="text-ink">ராகு காலம் முதலியன</strong> — பகலை 8 சம பகுதிகளாகப் பிரித்து,
+                கிழமைக்கு ஏற்ப ஒரு பகுதி ராகு காலம், எமகண்டம், அர்த்தப் பிரகரணன், காலன், மிருத்யு எனக் கொள்ளப்படுகிறது.
+                நூலின் அட்டவணை உதயம் 6.00, பகல் 30 நாழிகை என்று கணக்கிட்டது; அன்றைய உண்மையான பகல் அளவால்
+                மாற்றிக் கணக்கிட வேண்டும் என்று நூல் சொல்கிறது (ப.126). குளிகன் உதயம் ஒரு கணம் மட்டுமே (ப.124);
+                நூலின் ப.127 எடுத்துக்காட்டு மட்டும் அதை இரண்டாம் பகுதியின் முடிவில் வைக்கிறது.
               </>
             )}
             {tab === 'chog' && (
@@ -198,6 +207,31 @@ export default function NallaNeramView() {
                 <span className={Q_CLASS[r.quality]}>{r.nameTa} <span className="text-ink-soft">({POINT_TA[r.lord] ?? r.lord})</span></span>
               )} />
             </>}
+            {tab === 'kala' && result.kala && (
+              <table className="w-full text-xs sm:col-span-2">
+                <tbody>
+                  {([
+                    ['ராகு காலம்', result.kala.rahu],
+                    ['எமகண்டம் (பகல்)', result.kala.yamagandam],
+                    ['எமகண்டம் (இரவு)', result.kala.yamagandamNight],
+                    ['அர்த்தப் பிரகரணன்', result.kala.ardhaPrakaranan],
+                    ['காலன்', result.kala.kalan],
+                    ['மிருத்யு', result.kala.mrityu],
+                  ] as const).map(([label, w]) => (
+                    <tr key={label} className="border-b border-line/40">
+                      <td className="py-1 pr-2 text-rose">{label}</td>
+                      <td className="py-1 pr-2 whitespace-nowrap">{w.from}–{w.to}</td>
+                      <td className="py-1 text-ink-soft">{w.eighth}-ஆம் பகுதி</td>
+                    </tr>
+                  ))}
+                  <tr className="border-b border-line/40">
+                    <td className="py-1 pr-2 text-rose">குளிகன் உதயம்</td>
+                    <td className="py-1 pr-2 whitespace-nowrap">{result.kala.gulikanUdayam.day.at} · {result.kala.gulikanUdayam.night.at}</td>
+                    <td className="py-1 text-ink-soft">பகல் {result.kala.gulikanUdayam.day.nazhika} நாழிகை · இரவு {result.kala.gulikanUdayam.night.nazhika} நாழிகை</td>
+                  </tr>
+                </tbody>
+              </table>
+            )}
             {tab === 'hora' && <>
               <SlotTable title="பகல்" rows={result.hora.day} render={(r) => (
                 <span className={Q_CLASS[r.quality]}>{POINT_TA[r.lord] ?? r.lord} <span className="text-ink-soft text-[10px]">{r.note}</span></span>
@@ -207,10 +241,6 @@ export default function NallaNeramView() {
               )} />
             </>}
           </div>
-          <p className="text-[11px] text-ink-soft mt-3">
-            கௌரி: ஜாதக அலங்காரம் + அகத்தியர் கௌரி · சோகதியா: F03 doctrine · ஹோரை: Chaldean வரிசை.
-            முந்தைய AstrologicLab timing suite-லிருந்து port.
-          </p>
         </div>
       )}
     </PageShell>

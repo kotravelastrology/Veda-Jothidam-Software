@@ -69,3 +69,30 @@ console.log(JSON.stringify({
   assert.equal(d.panchakaRahitam.ok, [0, 3, 5, 7].includes(d.panchakaRahitam.remainder));
 }
 console.log(JSON.stringify({ panchakaExtrasPass: true }, null, 2));
+
+// Rahu kalam etc. from the panchangam textbook pp.124-127
+{
+  const { kalaWindows, KALA_EIGHTHS, YAMAGANDAM_NIGHT_EIGHTHS } = require('./src/report/dailyMuhurta');
+  const K = require('./src/panchangam/kalams');
+  // Rahu kalam and day Yamagandam agree with the existing kalams.js tables (Karanam Ramakumar)
+  assert.deepEqual(KALA_EIGHTHS.rahu.map((e) => e / 8), K.RAHU_KALAM_MULTIPLIERS);
+  assert.deepEqual(KALA_EIGHTHS.yamagandam.map((e) => e / 8), K.YAMAGANDAM_MULTIPLIERS);
+  // every row is a different eighth each weekday (the book's weekday orders, pp.125-126)
+  for (const row of [...Object.values(KALA_EIGHTHS), YAMAGANDAM_NIGHT_EIGHTHS]) assert.equal(new Set(row).size, 7);
+  // the book's nominal day (6:00 sunrise, 6:00 sunset): its clock-time columns
+  const sun = kalaWindows(6, 18, 30, 0);
+  assert.deepEqual([sun.rahu.from, sun.rahu.to], ['16:30', '18:00']);
+  assert.deepEqual([sun.yamagandam.from, sun.yamagandam.to], ['12:00', '13:30']);
+  assert.deepEqual([sun.ardhaPrakaranan.from, sun.kalan.from, sun.mrityu.from], ['10:30', '06:00', '09:00']);
+  assert.equal(sun.gulikanUdayam.day.at, '16:24');   // 26 nazhika, p.124 "04-24 P.M."
+  assert.equal(sun.gulikanUdayam.night.at, '22:00'); // 10 nazhika, "10-00 P.M."
+  const mon = kalaWindows(6, 18, 30, 1);
+  assert.deepEqual([mon.yamagandamNight.from, mon.yamagandamNight.to], ['03:00', '04:30']); // p.125
+  // the worked example p.126-127: Friday 4.6.2010, sunrise 6.00, sunset 6.30 p.m. → eighth = 94 min (93¾)
+  const fri = kalaWindows(6, 18.5, 30, 5);
+  assert.deepEqual([fri.rahu.from, fri.rahu.to], ['10:41', '12:15']);   // book 10.42-12.16 (it rounds the eighth to 94 min)
+  assert.deepEqual([fri.kalan.from, fri.kalan.to], ['09:08', '10:41']); // book 9.08-10.42
+  assert.deepEqual([fri.ardhaPrakaranan.from, fri.ardhaPrakaranan.to], ['13:49', '15:23']); // book 1.50-3.24
+  // a real day carries the block
+  assert.ok(/^\d\d:\d\d$/.test(r.kala.rahu.from) && /^\d\d:\d\d$/.test(r.kala.gulikanUdayam.night.at));
+}
