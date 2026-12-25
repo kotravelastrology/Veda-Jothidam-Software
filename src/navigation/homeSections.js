@@ -91,6 +91,7 @@ const HOME_SECTIONS = [
       link('/nakshatra-deeds', '📋', 'நட்சத்திரமும் காரியமும்', 'Deeds by nakshatra'),
       link('/roga-arambha', '🤒', 'நோய்த் தொடக்கம்', 'Onset of illness'),
       link('/tamil-calendar', '📆', 'தமிழ் நாட்காட்டி', 'Tamil calendar'),
+      link('/pada-saram', '👣', 'கோள்களின் பாத சாரம்', 'Planets by nakshatra pada'),
     ],
   },
   {
