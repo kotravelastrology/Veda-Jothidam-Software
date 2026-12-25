@@ -213,6 +213,13 @@ function yoginiOf(tithi) {
   };
 }
 
+/**
+ * Kooda naal, the unfit nakshatras (8-4-3, p.124): the twelve named in the prose under the verse ("ஆதிரை பரணி
+ * கார்த்திகை ..."), as 0-based nakshatra indices: Bharani, Krittika, Thiruvathirai, Ayilyam, Magam, Pooram, Chithirai,
+ * Swathi, Visakam, Kettai, Pooradam, Poorattathi.
+ */
+const KOODA_NAAL = new Set([1, 2, 5, 8, 9, 10, 13, 14, 15, 17, 19, 24]);
+
 /** nāḻikai.vināḍi after `fromJd` ("02 நா 38 வி" in the book). */
 const nazhikaOf = (jd, fromJd) => {
   const v = Math.round((jd - fromJd) * 60 * 60);
@@ -249,6 +256,7 @@ function limbAnomalies(sunrises, off) {
       nameTa: nameOf(w.index),
       startLocal: TP.formatLocalDateTime(w.startJulianDay, off),
       endLocal: TP.formatLocalDateTime(w.endJulianDay, off),
+      startNazhika: w.startJulianDay > sr ? nazhikaOf(w.startJulianDay, sr) : null,
       endNazhika: w.endJulianDay < srNext ? nazhikaOf(w.endJulianDay, sr) : null,
       sunrisesCrossed: [srPrev, sr, srNext, srNext2].filter((s) => w.startJulianDay < s && s < w.endJulianDay).length,
     }));
@@ -393,6 +401,7 @@ function calculateDailyMuhurta(q) {
         ahas: (() => { const v = Math.round(ahasNazhika * 60); return `${Math.floor(v / 60)}.${String(v % 60).padStart(2, '0')}`; })(),
         limbs,
         avoidAuspicious: limbs.some((l) => l.avamagam || l.tiridina),
+        koodaNaal: limbs.find((l) => l.key === 'nakshatra').limbs.filter((l) => KOODA_NAAL.has(l.index)).map((l) => ({ nameTa: l.nameTa, startNazhika: l.startNazhika, endNazhika: l.endNazhika })),
         yogini: limbs.find((l) => l.key === 'tithi').limbs.map((l) => ({ ...yoginiOf(l.index + 1), tithiTa: l.nameTa, endNazhika: l.endNazhika })),
       };
     })(),
@@ -403,4 +412,4 @@ function calculateDailyMuhurta(q) {
   };
 }
 
-module.exports = { calculateDailyMuhurta, NETRA_JEEVAN, VARA_SOOLAI, yoginiOf, kalaWindows, GUNA_DAY_START, GUNA_CYCLE, KALA_EIGHTHS, YAMAGANDAM_NIGHT_EIGHTHS, GULIKAN_UDAYAM_NAZHIKA };
+module.exports = { calculateDailyMuhurta, NETRA_JEEVAN, VARA_SOOLAI, KOODA_NAAL, yoginiOf, kalaWindows, GUNA_DAY_START, GUNA_CYCLE, KALA_EIGHTHS, YAMAGANDAM_NIGHT_EIGHTHS, GULIKAN_UDAYAM_NAZHIKA };

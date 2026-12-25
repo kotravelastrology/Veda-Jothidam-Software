@@ -154,5 +154,14 @@ console.log(JSON.stringify({ panchakaExtrasPass: true }, null, 2));
   }
   for (const t of [9, 19, 29]) assert.equal(yoginiOf(t).placeTa, 'ஆகாயம்');
   for (const t of [10, 20, 30]) assert.equal(yoginiOf(t).placeTa, 'பூமி');
+  // p.124 kooda naal: the twelve of the prose, by name
+  const { KOODA_NAAL } = require('./src/report/dailyMuhurta');
+  const { NAKSHATRA_TA } = require('./src/sources/tamilNames');
+  assert.deepEqual([...KOODA_NAAL].sort((a, b) => a - b).map((i) => NAKSHATRA_TA[i]),
+    ['பரணி', 'கார்த்திகை', 'திருவாதிரை', 'ஆயில்யம்', 'மகம்', 'பூரம்', 'சித்திரை', 'சுவாதி', 'விசாகம்', 'கேட்டை', 'பூராடம்', 'பூரட்டாதி']);
+  assert.deepEqual(salem(2010, 6, 4).koodaNaal.map((k) => k.nameTa), ['பூரட்டாதி']); // Sathayam, then Poorattathi from 53.46
+  assert.equal(salem(2010, 6, 4).koodaNaal[0].startNazhika, '53.46'); // the book prints 54.03: our times run ~17 vinadi early
+  assert.deepEqual(salem(2010, 6, 14).koodaNaal.map((k) => k.nameTa), ['திருவாதிரை']);
+  assert.deepEqual(salem(2010, 6, 7).koodaNaal, []); // Uthirattathi / Revathi
 }
 console.log('daily muhurta: textbook day notes ok');
