@@ -88,3 +88,52 @@ console.log(JSON.stringify({
   assert2.equal(C.tamilDate(Date.UTC(2026, 10, 1), 13.08, 80.28, 'Lahiri').samvatsara.ta, 'பராபவ');
   console.log('test-tamil-calendar: sixty Tamil year names ok');
 }
+
+// The month turns by the Sun's sign at sunset (this file's rule): a sankranti before sunset starts the new month that day.
+{
+  const assert2 = require('node:assert/strict');
+  const C = require('./src/report/tamilCalendar');
+  const P = require('./src/panchangam/padaSaram');
+  const at = (y, m, d) => { const t = C.tamilDate(Date.UTC(y, m - 1, d), 13.08, 80.28, 'Lahiri'); return `${t.month.ta} ${t.monthDay}`; };
+  // Vrishabha sankranti 2024-05-14 17:53 IST, before Chennai's sunset: Vaikasi 1 that day (by the sunrise sign it was Chittirai)
+  assert2.equal(at(2024, 5, 13), 'சித்திரை 30');
+  assert2.equal(at(2024, 5, 14), 'வைகாசி 1');
+  // Mithuna sankranti 2026-06-15 12:53 IST: Aani 1 that day
+  assert2.equal(at(2026, 6, 14), 'வைகாசி 31');
+  assert2.equal(at(2026, 6, 15), 'ஆனி 1');
+  // the panchangam textbook, lesson 8, pp.116-117: Vaikasi 1 of Vikruti is 15-5-2010, Vaikasi 21 is 4-6-2010
+  assert2.equal(at(2010, 5, 15), 'வைகாசி 1');
+  assert2.equal(at(2010, 6, 4), 'வைகாசி 21');
+  // the horoscope book's Tamil date counts the same way
+  const page1 = require('./src/report/horoscopeBook/page1');
+  assert2.equal(page1.tamilDayOfMonth([2024, 5, 14], 1, 13.08, 80.28, 'Lahiri'), 1);
+  assert2.throws(() => page1.tamilDayOfMonth([2024, 5, 14], 0, 13.08, 80.28, 'Lahiri'));
+  // and the pada saram page's month days agree with tamilDate across a year
+  let n = 0;
+  for (let m = 1; m <= 12; m += 1) {
+    const r = P.calculatePadaSaram({ year: 2024, month: m, day: 15, latitude: 13.08, longitude: 80.28, utcOffsetMinutes: 330 });
+    for (const d of r.days) {
+      const [y, mm, dd] = d.civil.split('-').map(Number);
+      const t = C.tamilDate(Date.UTC(y, mm - 1, dd), 13.08, 80.28, 'Lahiri');
+      assert2.deepEqual([t.month.index, t.monthDay], [r.monthIndex, d.tamilDay], d.civil);
+      n += 1;
+    }
+  }
+  assert2.ok(n >= 360);
+  // far east of India the local sunrise comes before 00:00 UT; the day's frame must still be the local day's. Sydney: Makara
+  // sankranti 2024-01-14 ~21:12 UT is after that day's local sunset, so the 14th is still Margazhi and Thai 1 is the 15th
+  const syd = (d) => { const t = C.tamilDate(Date.UTC(2024, 0, d), -33.87, 151.21, 'Lahiri'); return `${t.month.ta} ${t.monthDay}`; };
+  assert2.equal(syd(14), 'மார்கழி 29');
+  assert2.equal(syd(15), 'தை 1');
+  for (const [la, lo, off] of [[1.35, 103.82, 480], [-33.87, 151.21, 600], [22.57, 88.36, 330]]) {
+    for (const m of [1, 4, 5, 6]) {
+      const r = P.calculatePadaSaram({ year: 2024, month: m, day: 15, latitude: la, longitude: lo, utcOffsetMinutes: off });
+      for (const d of r.days) {
+        const [y, mm, dd] = d.civil.split('-').map(Number);
+        const t = C.tamilDate(Date.UTC(y, mm - 1, dd), la, lo, 'Lahiri');
+        assert2.deepEqual([t.month.index, t.monthDay], [r.monthIndex, d.tamilDay], `${la},${lo} ${d.civil}`);
+      }
+    }
+  }
+  console.log('test-tamil-calendar: month turns at sunset ok');
+}

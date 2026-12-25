@@ -15,7 +15,7 @@ const { withEphemeris } = require('../../ephemeris/isolation');
 const { trueAyanamsa } = require('../../ephemeris/swissEphemeris');
 const { sunriseJulianDay, sunsetJulianDay, planetLongitude } = require('../../ephemeris/siderealPositions');
 const { indianFromJd, LUNAR_MONTHS_TA } = require('../../panchangam/indianCalendar');
-const { tamilDate, panchangaAtJd } = require('../tamilCalendar');
+const { tamilDate, tamilMonthDay, panchangaAtJd } = require('../tamilCalendar');
 const { birthNakshatraAndBalance } = require('../../dasha/vimshottariDasha');
 const { RASI_LORD } = require('../../chart/karaka');
 const T = require('../ashtakootaTables');
@@ -109,18 +109,15 @@ const bilingual = (v) => {
   return v.en ? `${v.ta} (${v.en})` : v.ta;
 };
 
-/** Day of the Tamil month for a civil date: the count of days since the sun entered this sign (sunrise sign). */
+/**
+ * Day of the Tamil month for a civil date, by tamilCalendar's month rule (the Sun's sign at sunset). It used to count by the
+ * sunrise sign, which put a sankranti between sunrise and sunset on the old month's last day instead of the new month's 1st.
+ * `monthIndex` is kept for the callers; it must be the month tamilDate gives for the same date.
+ */
 function tamilDayOfMonth(civil, monthIndex, lat, lon, ayanamsha) {
-  const signOn = (date) => panchangaAtJd(sunriseJulianDay(utcMidnightJd(date), lat, lon), ayanamsha).sunSign;
-  let day = 1;
-  let cursor = civil;
-  for (;;) {
-    const previous = addDays(cursor, -1);
-    if (day >= 40 || signOn(previous) !== monthIndex) break;
-    day += 1;
-    cursor = previous;
-  }
-  return day;
+  const t = tamilMonthDay(civil[0], civil[1], civil[2], lat, lon, ayanamsha);
+  if (t.monthIndex !== monthIndex) throw new Error(`tamilDayOfMonth: month ${monthIndex} is not the month of ${civil.join('-')} (${t.monthIndex})`);
+  return t.day;
 }
 
 /**

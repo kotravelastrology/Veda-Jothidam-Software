@@ -6,8 +6,9 @@
  * the book) gets a row at the station. A planet that enters no new pada in the month is listed with its pada and no date,
  * as the book lists Rahu and Ketu. The Moon is left out, as in the book (it moves a nakshatra a day; p.119).
  *
- * The Tamil month runs from the day whose sunset already has the Sun in the new sign (the sankranti-before-sunset rule of
- * tamilCalendar.js's festival resolver; note that its tamilDate() takes the month from the Sun's sign at sunrise instead);
+ * The Tamil month runs from the day whose sunset already has the Sun in the new sign (tamilCalendar.js's rule; its
+ * tamilMonthDay() gives the same month and day, which test-tamil-calendar.js checks over a year at Chennai and on
+ * ingress months at Singapore, Sydney and Kolkata);
  * a moment belongs to the Tamil day whose sunrise is the last one before it.
  *
  * Compared with the book's own table (Vaikasi 2010): the Sun's dates and the true node's Rahu-Ketu agree; Mars, Jupiter,

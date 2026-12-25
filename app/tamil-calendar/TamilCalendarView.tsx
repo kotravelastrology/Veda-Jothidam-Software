@@ -70,7 +70,7 @@ export default function TamilCalendarView() {
           <h2 className="font-semibold text-ink mb-3">இன்று — {t.gregorian}</h2>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
             <div><dt className="text-ink-soft text-xs uppercase">வருடம்</dt><dd className="text-ink">{t.samvatsara.ta || t.samvatsara.name} ({t.samvatsara.name})</dd></div>
-            <div><dt className="text-ink-soft text-xs uppercase">மாதம்</dt><dd className="text-ink">{t.month.ta} ({t.month.en})</dd></div>
+            <div><dt className="text-ink-soft text-xs uppercase">மாதம்</dt><dd className="text-ink">{t.month.ta} {t.monthDay} ({t.month.en})</dd></div>
             <div><dt className="text-ink-soft text-xs uppercase">அயனம் / ருது</dt><dd className="text-ink">{t.ayana.ta} · {t.ritu.ta}</dd></div>
             <div><dt className="text-ink-soft text-xs uppercase">பக்ஷம் / திதி</dt><dd className="text-ink">{t.paksha.ta} {t.tithi.name}</dd></div>
             <div><dt className="text-ink-soft text-xs uppercase">நட்சத்திரம்</dt><dd className="text-ink">{t.nakshatra.name}</dd></div>

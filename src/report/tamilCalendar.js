@@ -146,12 +146,16 @@ const jdNoonUt = (y, m, d) => julianDay(y, m, d, 12);
 const iso = (y, m1, d) => `${y}-${String(m1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 const daysInMonth = (y, m1) => new Date(Date.UTC(y, m1, 0)).getUTCDate();
 
-/** Per-day solar-day frame (all Julian Days). */
+/**
+ * Per-day solar-day frame (all Julian Days) of the civil date y-m1-d at the place. The sunrise is searched from the
+ * place's local mean midnight (UT midnight less longitude/15 hours), not from UT midnight: east of about +5:30 the local
+ * sunrise comes before 00:00 UT, and a search from UT midnight found the next day's sunrise (and sunset).
+ */
 function solarFrame(y, m1, d, lat, lon) {
-  const jn = jdNoonUt(y, m1, d);
-  const sunrise = sunriseJulianDay(jn - 0.5, lat, lon);
+  const localMidnight = jdNoonUt(y, m1, d) - 0.5 - lon / 360;
+  const sunrise = sunriseJulianDay(localMidnight, lat, lon);
   const sunset = sunsetJulianDay(sunrise, lat, lon);
-  const nextSunrise = sunriseJulianDay(jn + 0.5, lat, lon);
+  const nextSunrise = sunriseJulianDay(localMidnight + 1, lat, lon);
   return { sunrise, sunset, nextSunrise };
 }
 
@@ -223,6 +227,25 @@ function samvatsaraFor(gYear, sunSignAtDate, gMonth) {
   return { name: SAMVATSARA[idx], ta: SAMVATSARA_TA[SAMVATSARA[idx]] || SAMVATSARA[idx], startYear, index: idx };
 }
 
+/**
+ * The Tamil solar month and its day number for a civil date, by the rule in this file's header: the month is the Sun's
+ * sign at that day's sunset (a sankranti before sunset starts the month that day, one after it the next day), and the
+ * day counts back to the first day whose sunset had the Sun in that sign. The festival resolver's sankranti rule, the
+ * pada saram page (src/panchangam/padaSaram.js) and the horoscope book's Tamil date all use this.
+ * (The panchangam textbook, lesson 8, p.117: Vaikasi 1 of Vikruti is 15-5-2010.)
+ */
+function tamilMonthDay(y, m1, d, lat, lon, ayanamsha = 'Lahiri') {
+  const signAt = (ms) => {
+    const t = new Date(ms);
+    return panchangaAtJd(solarFrame(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate(), lat, lon).sunset, ayanamsha).sunSign;
+  };
+  let cursor = Date.UTC(y, m1 - 1, d);
+  const monthIndex = signAt(cursor);
+  let day = 1;
+  while (day < 40 && signAt(cursor - 86400000) === monthIndex) { day += 1; cursor -= 86400000; }
+  return { monthIndex, day };
+}
+
 /** Full Tamil-calendar panel for an instant. `dateMs` = epoch ms. */
 function tamilDate(dateMs, lat, lon, ayanamsha = 'Lahiri') {
   const dt = new Date(dateMs);
@@ -233,7 +256,7 @@ function tamilDate(dateMs, lat, lon, ayanamsha = 'Lahiri') {
   const atSunrise = panchangaAtJd(f.sunrise, ayanamsha);
   const jd = jdNoonUt(y, m1, d);
   const weekday = ((Math.floor(jd + 0.5) % 7) + 7 + 1) % 7;  // JD 0 = Monday → +1 to make Sun=0
-  const monthIdx = atSunrise.sunSign;
+  const { monthIndex: monthIdx, day: monthDay } = tamilMonthDay(y, m1, d, lat, lon, ayanamsha);
   const paksha = atSunrise.tithiIndex < 15 ? { ta: 'சுக்ல பக்ஷம்', en: 'Shukla' } : { ta: 'கிருஷ்ண பக்ஷம்', en: 'Krishna' };
   const tithiInPaksha = atSunrise.tithiIndex % 15;
   const tithiName = atSunrise.tithiIndex === 29 ? 'அமாவாசை' : atSunrise.tithiIndex === 14 ? 'பௌர்ணமி' : TITHI_TA[tithiInPaksha];
@@ -244,6 +267,7 @@ function tamilDate(dateMs, lat, lon, ayanamsha = 'Lahiri') {
     ayana: monthIdx >= 9 || monthIdx <= 2 ? { ta: 'உத்தராயணம்', en: 'Uttarāyaṇa' } : { ta: 'தட்சிணாயனம்', en: 'Dakṣiṇāyana' },
     ritu: RITU[Math.floor(monthIdx / 2)],
     month: { index: monthIdx, ...TAMIL_MONTHS[monthIdx] },
+    monthDay,
     paksha,
     tithi: { index: atSunrise.tithiIndex, name: tithiName },
     nakshatra: { index: atSunrise.nakshatraIndex, name: NAKSHATRA_TA[atSunrise.nakshatraIndex] },
@@ -275,12 +299,17 @@ function buildTamilCalendar(q) {
     available: true,
     year: q.year,
     place: { latitude: lat, longitude: lon },
-    today: tamilDate(q.todayMs || Date.now(), lat, lon, ayan),
+    // today's civil date at the place (local mean time from the longitude), not the UT date: in India the UT date is
+    // still yesterday until 05:30
+    today: (() => {
+      const local = new Date((q.todayMs || Date.now()) + (lon / 15) * 3600000);
+      return tamilDate(Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate()), lat, lon, ayan);
+    })(),
     festivals,
   };
 }
 
 module.exports = {
-  buildTamilCalendar, resolveAllFestivals, tamilDate, panchangaAtJd, kalaReferenceJd,
+  buildTamilCalendar, resolveAllFestivals, tamilDate, tamilMonthDay, panchangaAtJd, kalaReferenceJd,
   FESTIVAL_RULES, TAMIL_MONTHS, SAMVATSARA,
 };
