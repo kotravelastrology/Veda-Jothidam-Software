@@ -14,6 +14,7 @@ const { siderealAscendant } = require('../ephemeris/swissEphemeris');
 const { formatOffset, formatLatitude, formatLongitude } = require('./matchParties');
 const { WEEKDAY_TA, NAKSHATRA_TA, YOGA_TA, tithiTa } = require('../sources/tamilNames');
 const TP = require('../panchangam/tirukanitaPanchangam');
+const { YOGINI_KP } = require('./eventMuhurtaTables');
 
 // ── Choghaḍiyā ──────────────────────────────────────────────────────────
 const CHOGHADIYA_CYCLE = ['Udveg', 'Chal', 'Labh', 'Amrit', 'Kaal', 'Shubh', 'Rog'];
@@ -183,6 +184,35 @@ const VARA_SOOLAI = [
   { direction: 'வடக்கு', remedy: 'பால்' }, { direction: 'தெற்கு', remedy: 'எண்ணெய்' }, { direction: 'மேற்கு', remedy: 'வெல்லம்' },
   { direction: 'கிழக்கு', remedy: 'தயிர்' },
 ];
+/**
+ * Yogini (8-2-7, p.118). The book gives the rule but not the table: "யோகினி நிற்கும் திசைக்கு எதிர்திசையும், வலது திசையும்
+ * பிரயாணத்திற்கு தவிர்க்க வேண்டும்", with one example: Vaikasi 21, Krishna saptami, yogini north; north's opposite is south and
+ * "வடக்கிற்கு வலதுதிசை மேற்கு", so south and west are avoided. Its north → west fixes which side is "right": the yogini faces
+ * the centre, so her right is 90° anticlockwise (two steps back in E, SE, S ... NE). The place for each tithi is
+ * Kalaprakasika's, as Wilhelm tabulates it (Classical Muhurta pp.318-319), which agrees with the book's example
+ * (YOGINI_KP: tithi 22 → N). Wilhelm's own rule there is the reverse side: unfavourable in front or on the left.
+ */
+const DIR8_TA = ['கிழக்கு', 'தென்கிழக்கு', 'தெற்கு', 'தென்மேற்கு', 'மேற்கு', 'வடமேற்கு', 'வடக்கு', 'வடகிழக்கு'];
+const YOGINI_PLACE = (() => {
+  const keys = ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE'];
+  const out = {};
+  keys.forEach((k, i) => YOGINI_KP[k].forEach((t) => { out[t] = i; }));
+  [9, 19, 29].forEach((t) => { out[t] = 'sky'; });
+  [10, 20, 30].forEach((t) => { out[t] = 'earth'; });
+  return out;
+})();
+/** @param tithi 1-30 */
+function yoginiOf(tithi) {
+  const at = YOGINI_PLACE[tithi];
+  if (typeof at !== 'number') return { tithi, placeTa: at === 'sky' ? 'ஆகாயம்' : 'பூமி', textbookAvoid: [], wilhelmAvoid: [] };
+  return {
+    tithi,
+    placeTa: DIR8_TA[at],
+    textbookAvoid: [DIR8_TA[(at + 4) % 8], DIR8_TA[(at + 6) % 8]],
+    wilhelmAvoid: [DIR8_TA[at], DIR8_TA[(at + 2) % 8]],
+  };
+}
+
 /** nāḻikai.vināḍi after `fromJd` ("02 நா 38 வி" in the book). */
 const nazhikaOf = (jd, fromJd) => {
   const v = Math.round((jd - fromJd) * 60 * 60);
@@ -363,6 +393,7 @@ function calculateDailyMuhurta(q) {
         ahas: (() => { const v = Math.round(ahasNazhika * 60); return `${Math.floor(v / 60)}.${String(v % 60).padStart(2, '0')}`; })(),
         limbs,
         avoidAuspicious: limbs.some((l) => l.avamagam || l.tiridina),
+        yogini: limbs.find((l) => l.key === 'tithi').limbs.map((l) => ({ ...yoginiOf(l.index + 1), tithiTa: l.nameTa, endNazhika: l.endNazhika })),
       };
     })(),
     hora: {
@@ -372,4 +403,4 @@ function calculateDailyMuhurta(q) {
   };
 }
 
-module.exports = { calculateDailyMuhurta, NETRA_JEEVAN, VARA_SOOLAI, kalaWindows, GUNA_DAY_START, GUNA_CYCLE, KALA_EIGHTHS, YAMAGANDAM_NIGHT_EIGHTHS, GULIKAN_UDAYAM_NAZHIKA };
+module.exports = { calculateDailyMuhurta, NETRA_JEEVAN, VARA_SOOLAI, yoginiOf, kalaWindows, GUNA_DAY_START, GUNA_CYCLE, KALA_EIGHTHS, YAMAGANDAM_NIGHT_EIGHTHS, GULIKAN_UDAYAM_NAZHIKA };

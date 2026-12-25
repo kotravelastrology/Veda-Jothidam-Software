@@ -140,5 +140,19 @@ console.log(JSON.stringify({ panchakaExtrasPass: true }, null, 2));
   assert.equal(salem(2010, 6, 7).limbs.find((l) => l.key === 'nakshatra').tiridina, null);
   // p.118: Vaikasi 21 is a Friday, its soolai west
   assert.equal(salem(2010, 6, 4).varaSoolai.direction, 'மேற்கு');
+  // p.118 yogini: Vaikasi 21, Krishna saptami -> north; avoid south (opposite) and west (north's right)
+  const yg = salem(2010, 6, 4).yogini[0];
+  assert.deepEqual([yg.tithiTa, yg.placeTa, yg.textbookAvoid], ['தேய்பிறை சப்தமி', 'வடக்கு', ['தெற்கு', 'மேற்கு']]);
+  // Wilhelm pp.318-319, Kalaprakasika column, every row: place, then his unfavourable pair (the place and the next clockwise)
+  const { yoginiOf } = require('./src/report/dailyMuhurta');
+  const W = [[[1, 11, 21], 'E'], [[3, 13, 23], 'SE'], [[5, 15, 25], 'S'], [[4, 14, 24], 'SW'], [[6, 16, 26], 'W'], [[7, 17, 27], 'NW'], [[2, 12, 22], 'N'], [[8, 18, 28], 'NE']];
+  const D8 = { E: 'கிழக்கு', SE: 'தென்கிழக்கு', S: 'தெற்கு', SW: 'தென்மேற்கு', W: 'மேற்கு', NW: 'வடமேற்கு', N: 'வடக்கு', NE: 'வடகிழக்கு' };
+  const NEXT = { E: 'S', SE: 'SW', S: 'W', SW: 'NW', W: 'N', NW: 'NE', N: 'E', NE: 'SE' };
+  for (const [tithis, k] of W) for (const t of tithis) {
+    assert.equal(yoginiOf(t).placeTa, D8[k], `yogini ${t}`);
+    assert.deepEqual(yoginiOf(t).wilhelmAvoid, [D8[k], D8[NEXT[k]]], `wilhelm avoid ${t}`);
+  }
+  for (const t of [9, 19, 29]) assert.equal(yoginiOf(t).placeTa, 'ஆகாயம்');
+  for (const t of [10, 20, 30]) assert.equal(yoginiOf(t).placeTa, 'பூமி');
 }
 console.log('daily muhurta: textbook day notes ok');
